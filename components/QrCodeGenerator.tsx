@@ -623,7 +623,7 @@ export default function QrCodeGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <QrCode className="h-6 w-6 text-blue-600" />
+              <QrCode className="h-6 w-6 text-blue-400" />
               <h3 className="font-semibold">Multiple Types</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -635,7 +635,7 @@ export default function QrCodeGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Palette className="h-6 w-6 text-purple-600" />
+              <Palette className="h-6 w-6 text-purple-400" />
               <h3 className="font-semibold">Customizable</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -647,7 +647,7 @@ export default function QrCodeGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Download className="h-6 w-6 text-green-600" />
+              <Download className="h-6 w-6 text-green-400" />
               <h3 className="font-semibold">Instant Download</h3>
             </div>
             <p className="text-sm text-muted-foreground">

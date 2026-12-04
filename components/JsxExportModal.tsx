@@ -242,7 +242,7 @@ function App() {
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-green-600">Advanced Component</h4>
+                  <h4 className="font-semibold text-green-400">Advanced Component</h4>
                   <ul className="space-y-1 text-muted-foreground">
                     <li>• TypeScript interfaces</li>
                     <li>• Configurable color props</li>
@@ -251,7 +251,7 @@ function App() {
                   </ul>
                 </div>
                 <div className="space-y-2">
-                  <h4 className="font-semibold text-blue-600">Simple Component</h4>
+                  <h4 className="font-semibold text-blue-400">Simple Component</h4>
                   <ul className="space-y-1 text-muted-foreground">
                     <li>• Minimal boilerplate</li>
                     <li>• Easy to customize</li>

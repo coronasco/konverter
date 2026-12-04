@@ -164,7 +164,7 @@ export default function JsonFormatter() {
               <span className="flex items-center gap-2">
                 <FileText className="h-5 w-5" />
                 Output
-                {outputMode === 'yaml' && <span className="text-sm text-blue-600">(YAML)</span>}
+                {outputMode === 'yaml' && <span className="text-sm text-blue-400">(YAML)</span>}
               </span>
               {output && (
                 <Button
@@ -217,7 +217,7 @@ export default function JsonFormatter() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <FileText className="h-6 w-6 text-blue-600" />
+              <FileText className="h-6 w-6 text-blue-400" />
               <h3 className="font-semibold">Beautify</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -229,7 +229,7 @@ export default function JsonFormatter() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Minus className="h-6 w-6 text-green-600" />
+              <Minus className="h-6 w-6 text-green-400" />
               <h3 className="font-semibold">Minify</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -241,7 +241,7 @@ export default function JsonFormatter() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <ArrowRight className="h-6 w-6 text-purple-600" />
+              <ArrowRight className="h-6 w-6 text-purple-400" />
               <h3 className="font-semibold">Convert</h3>
             </div>
             <p className="text-sm text-muted-foreground">

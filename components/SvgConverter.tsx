@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo, useCallback } from 'react'
-import { AlertCircle, ChevronDown } from 'lucide-react'
+import { AlertCircle, ChevronDown, ShieldCheck } from 'lucide-react'
 import SvgInputArea from './SvgInputArea'
 import OptionsPanel from './OptionsPanel'
 import SvgPreview from './SvgPreview'
@@ -82,11 +82,11 @@ export default function SvgConverter() {
   return (
     <div className="space-y-4">
       {visibleError && <Alert variant="destructive"><AlertCircle className="h-4 w-4" /><AlertDescription>{visibleError}</AlertDescription></Alert>}
-      <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2">
         <SvgInputArea value={inputSvg} onChange={handleSvgChange} footer={
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            <label htmlFor="optimize-svg">Optimize SVG</label>
             <Switch id="optimize-svg" checked={isOptimized} onCheckedChange={setIsOptimized} />
+            <label htmlFor="optimize-svg">Optimize SVG</label>
             {isOptimizing && <span role="status" className="text-muted-foreground">Optimizing…</span>}
             {isOptimized && fileStats && <span className="text-xs text-muted-foreground">{optimizedSize.toLocaleString()} bytes · {Math.abs(fileStats.reduction).toFixed(1)}% {fileStats.reduction >= 0 ? 'smaller' : 'larger'}</span>}
           </div>
@@ -95,9 +95,9 @@ export default function SvgConverter() {
           <SvgPreview compact svgString={activeSvg} originalSvg={safeSvg} isOptimized={isOptimized} onSvgChange={handleSvgChange} />
         </OutputTabs>
       </div>
-      <p className="text-xs text-muted-foreground">SVG processing stays in your browser. Active content and external references are removed from the output.</p>
-      {activeSvg && <details className="group rounded-xl border border-border bg-card">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-medium">More options: image export, colors & optimization<ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" /></summary>
+      {!activeSvg && <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-xs leading-6 text-muted-foreground sm:text-sm"><ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" /><p>SVG processing stays in your browser.<span className="hidden xl:inline"> Active content and external references are removed from the output.</span></p></div>}
+      {activeSvg && <details className="workbench-options group rounded-xl border border-border bg-card">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm font-medium"><span className="flex items-center gap-3 text-muted-foreground"><ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />SVG processing stays in your browser.</span><span className="flex items-center gap-2">More options<ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" /></span></summary>
         <div className="grid gap-4 p-4 pt-0 lg:grid-cols-2">
           <ExportFormats onExport={handleExport} hasSvg={!!activeSvg} onOpenJsxModal={() => setShowJsxExport(true)} />
           <SvgPreview svgString={activeSvg} originalSvg={safeSvg} isOptimized={isOptimized} onSvgChange={handleSvgChange} />

@@ -302,7 +302,7 @@ export default function TimeTracker() {
               {/* Current Earnings Display */}
               {isTracking && currentSession && currentSession.hourlyRate > 0 && (
                 <div className="text-center mt-6">
-                  <div className="text-2xl font-bold text-green-600">
+                  <div className="text-2xl font-bold text-green-400">
                     {formatCurrency(getCurrentEarnings(), currentSession.currency)}
                   </div>
                   <div className="text-sm text-muted-foreground">Current Earnings</div>
@@ -315,7 +315,7 @@ export default function TimeTracker() {
           <div className="grid md:grid-cols-3 gap-6">
             <Card className="border-0 shadow-sm">
               <CardContent className="p-6 text-center">
-                <Clock className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+                <Clock className="w-8 h-8 text-blue-400 mx-auto mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">
                   {formatTime(getTotalTime())}
                 </div>
@@ -324,7 +324,7 @@ export default function TimeTracker() {
             </Card>
             <Card className="border-0 shadow-sm">
               <CardContent className="p-6 text-center">
-                <DollarSign className="w-8 h-8 text-green-600 mx-auto mb-3" />
+                <DollarSign className="w-8 h-8 text-green-400 mx-auto mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">
                   {Object.keys(earnings).length ? Object.entries(earnings).map(([code, amount]) => <div key={code}>{formatCurrency(amount, code)} <span className="text-xs font-normal">{code}</span></div>) : formatCurrency(0, currency)}
                 </div>
@@ -333,7 +333,7 @@ export default function TimeTracker() {
             </Card>
             <Card className="border-0 shadow-sm">
               <CardContent className="p-6 text-center">
-                <FolderOpen className="w-8 h-8 text-purple-600 mx-auto mb-3" />
+                <FolderOpen className="w-8 h-8 text-purple-400 mx-auto mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">
                   {sessions.length}
                 </div>
@@ -379,7 +379,7 @@ export default function TimeTracker() {
                             {formatTime(session.duration)}
                           </span>
                           {session.earnings > 0 && (
-                            <span className="flex items-center text-green-600">
+                            <span className="flex items-center text-green-400">
                               <DollarSign className="w-4 h-4 mr-1" />
                               {formatCurrency(session.earnings, session.currency)}
                             </span>

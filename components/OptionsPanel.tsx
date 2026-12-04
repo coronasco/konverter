@@ -93,7 +93,7 @@ export default function OptionsPanel({
               />
               <div className="flex items-center gap-1">
                 {isOptimized ? (
-                  <Zap className="h-4 w-4 text-green-600" />
+                  <Zap className="h-4 w-4 text-green-400" />
                 ) : (
                   <AlertCircle className="h-4 w-4 text-muted-foreground" />
                 )}

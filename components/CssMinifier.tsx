@@ -171,15 +171,15 @@ export default function CssMinifier() {
             {output && (
               <div className="grid grid-cols-3 gap-4 p-4 bg-muted/50 rounded-lg">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-blue-600">{originalSize}</div>
+                  <div className="text-2xl font-bold text-blue-400">{originalSize}</div>
                   <div className="text-sm text-muted-foreground">Original (bytes)</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-green-600">{minifiedSize}</div>
+                  <div className="text-2xl font-bold text-green-400">{minifiedSize}</div>
                   <div className="text-sm text-muted-foreground">Minified (bytes)</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-purple-600">{compressionRatio}%</div>
+                  <div className="text-2xl font-bold text-purple-400">{compressionRatio}%</div>
                   <div className="text-sm text-muted-foreground">Reduction</div>
                 </div>
               </div>
@@ -243,7 +243,7 @@ export default function CssMinifier() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Minus className="h-6 w-6 text-green-600" />
+              <Minus className="h-6 w-6 text-green-400" />
               <h3 className="font-semibold">Minification</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -255,7 +255,7 @@ export default function CssMinifier() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <ArrowRight className="h-6 w-6 text-blue-600" />
+              <ArrowRight className="h-6 w-6 text-blue-400" />
               <h3 className="font-semibold">Preserve CSS Values</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -267,7 +267,7 @@ export default function CssMinifier() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Download className="h-6 w-6 text-purple-600" />
+              <Download className="h-6 w-6 text-purple-400" />
               <h3 className="font-semibold">Download</h3>
             </div>
             <p className="text-sm text-muted-foreground">

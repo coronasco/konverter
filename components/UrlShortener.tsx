@@ -122,7 +122,7 @@ export default function UrlShortener() {
                   href={shortUrl} 
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="text-blue-600 underline flex items-center gap-1"
+                  className="text-blue-400 underline flex items-center gap-1"
                 >
                   {shortUrl}
                   <ExternalLink className="h-4 w-4" />
@@ -207,7 +207,7 @@ export default function UrlShortener() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <QrCode className="h-6 w-6 text-blue-600" />
+              <QrCode className="h-6 w-6 text-blue-400" />
               <h3 className="font-semibold">QR Code Generation</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -219,7 +219,7 @@ export default function UrlShortener() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <MessageCircle className="h-6 w-6 text-green-600" />
+              <MessageCircle className="h-6 w-6 text-green-400" />
               <h3 className="font-semibold">Easy Sharing</h3>
             </div>
             <p className="text-sm text-muted-foreground">

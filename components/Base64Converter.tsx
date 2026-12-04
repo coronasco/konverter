@@ -185,7 +185,7 @@ export default function Base64Converter() {
                       </span>
                     </label>
                     {fileName && (
-                      <p className="text-sm text-green-600 mt-2">
+                      <p className="text-sm text-green-400 mt-2">
                         File loaded: {fileName}
                       </p>
                     )}
@@ -342,9 +342,9 @@ export default function Base64Converter() {
       </Tabs>
 
       {error && (
-        <Card className="border-red-200 bg-red-50">
+        <Card className="border-destructive/30 bg-destructive/10">
           <CardContent className="pt-6">
-            <p className="text-red-600">{error}</p>
+            <p className="text-destructive">{error}</p>
           </CardContent>
         </Card>
       )}
@@ -360,7 +360,7 @@ export default function Base64Converter() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <ArrowRight className="h-6 w-6 text-purple-600" />
+              <ArrowRight className="h-6 w-6 text-purple-400" />
               <h3 className="font-semibold">Text Encoding</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -372,7 +372,7 @@ export default function Base64Converter() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Upload className="h-6 w-6 text-blue-600" />
+              <Upload className="h-6 w-6 text-blue-400" />
               <h3 className="font-semibold">File Upload</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -384,7 +384,7 @@ export default function Base64Converter() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <ArrowLeft className="h-6 w-6 text-green-600" />
+              <ArrowLeft className="h-6 w-6 text-green-400" />
               <h3 className="font-semibold">Instant Decoding</h3>
             </div>
             <p className="text-sm text-muted-foreground">

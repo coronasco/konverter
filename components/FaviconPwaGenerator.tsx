@@ -293,7 +293,7 @@ export default function FaviconPwaGenerator() {
               className={`rounded-[24px] border-2 border-dashed p-8 text-center transition ${
                 isDragActive
                   ? 'border-[var(--brand-accent)] bg-[var(--surface-secondary)]'
-                  : 'border-border/80 bg-white/70'
+                  : 'border-border/80 bg-card/70'
               }`}
             >
               <input {...getInputProps()} />
@@ -307,7 +307,7 @@ export default function FaviconPwaGenerator() {
             </div>
 
             {sourceName ? (
-              <div className="rounded-[22px] border border-border/70 bg-white/75 px-4 py-3 text-sm text-muted-foreground">
+              <div className="rounded-[22px] border border-border/70 bg-card/75 px-4 py-3 text-sm text-muted-foreground">
                 Loaded source: <span className="font-medium text-foreground">{sourceName}</span>
               </div>
             ) : null}
@@ -381,7 +381,7 @@ export default function FaviconPwaGenerator() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3">
+            <div className="flex items-center justify-between rounded-[22px] border border-border/70 bg-card/70 px-4 py-3">
               <div>
                 <p className="font-medium text-foreground">Transparent background</p>
                 <p className="text-sm text-muted-foreground">Useful when the source logo already has its own shape.</p>
@@ -429,14 +429,14 @@ export default function FaviconPwaGenerator() {
           </CardHeader>
           <CardContent className="space-y-4">
             {isGenerating ? (
-              <div className="flex min-h-[280px] items-center justify-center rounded-[24px] border border-border/70 bg-white/70">
+              <div className="flex min-h-[280px] items-center justify-center rounded-[24px] border border-border/70 bg-card/70">
                 <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
               </div>
             ) : sourceDataUrl ? (
               <div className="space-y-4">
                 <div className="rounded-[24px] border border-border/70 bg-[#f8f4ec] p-5">
                   <p className="mb-3 text-sm font-medium text-foreground">Browser tab</p>
-                  <div className="flex items-center gap-3 rounded-full border border-border/70 bg-white px-4 py-3">
+                  <div className="flex items-center gap-3 rounded-full border border-border/70 bg-card px-4 py-3">
               {previewAssets.favicon32 ? (
                       <NextImage src={previewAssets.favicon32.dataUrl} alt="" width={20} height={20} className="h-5 w-5 rounded" />
                     ) : null}
@@ -445,7 +445,7 @@ export default function FaviconPwaGenerator() {
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-[24px] border border-border/70 bg-white/75 p-5">
+                  <div className="rounded-[24px] border border-border/70 bg-card/75 p-5">
                     <p className="mb-3 text-sm font-medium text-foreground">Apple touch icon</p>
                     <div className="flex min-h-[140px] items-center justify-center rounded-[24px] bg-[var(--surface-secondary)]">
                       {previewAssets.appleTouch ? (
@@ -459,7 +459,7 @@ export default function FaviconPwaGenerator() {
                       ) : null}
                     </div>
                   </div>
-                  <div className="rounded-[24px] border border-border/70 bg-white/75 p-5">
+                  <div className="rounded-[24px] border border-border/70 bg-card/75 p-5">
                     <p className="mb-3 text-sm font-medium text-foreground">Maskable icon safe area</p>
                     <div className="flex min-h-[140px] items-center justify-center rounded-[24px] bg-[#111827]">
                       {previewAssets.maskable192 ? (
@@ -476,7 +476,7 @@ export default function FaviconPwaGenerator() {
                 </div>
               </div>
             ) : (
-              <div className="flex min-h-[280px] items-center justify-center rounded-[24px] border border-border/70 bg-white/70 text-sm text-muted-foreground">
+              <div className="flex min-h-[280px] items-center justify-center rounded-[24px] border border-border/70 bg-card/70 text-sm text-muted-foreground">
                 Upload a source logo to see previews.
               </div>
             )}
@@ -488,7 +488,7 @@ export default function FaviconPwaGenerator() {
             <CardTitle>Generated outputs</CardTitle>
           </CardHeader>
           <CardContent className="space-y-5">
-            <div className="rounded-[24px] border border-border/70 bg-white/70">
+            <div className="rounded-[24px] border border-border/70 bg-card/70">
               <div className="grid grid-cols-[1fr_auto_auto] gap-3 border-b border-border/70 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 <span>File</span>
                 <span>Size</span>

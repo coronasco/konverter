@@ -46,39 +46,40 @@
 :root {
   --font-sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, monospace;
-  --radius: 0.75rem;
-  --background: #f6f8fa;
-  --foreground: #182b36;
-  --card: #ffffff;
-  --card-foreground: #182b36;
-  --popover: #ffffff;
-  --popover-foreground: #182b36;
-  --primary: #087f75;
-  --primary-foreground: #ffffff;
-  --secondary: #eef3f5;
-  --secondary-foreground: #182b36;
-  --muted: #f1f5f7;
-  --muted-foreground: #536572;
-  --accent: #e6f5f1;
-  --accent-foreground: #075e57;
-  --destructive: #b42335;
-  --border: #dce5e7;
-  --input: #c8d5d9;
-  --ring: #087f75;
+  --radius: 1rem;
+  --background: #0b1118;
+  --foreground: #edf5f8;
+  --card: #111b25;
+  --card-foreground: #edf5f8;
+  --popover: #15212d;
+  --popover-foreground: #edf5f8;
+  --primary: #62edc1;
+  --primary-foreground: #07251e;
+  --secondary: #1b2b38;
+  --secondary-foreground: #e0edf5;
+  --muted: #15212c;
+  --muted-foreground: #a0b3c2;
+  --accent: #14382f;
+  --accent-foreground: #8af3d2;
+  --destructive: #ff9aab;
+  --border: #2b3c4b;
+  --input: #354a5b;
+  --ring: #62edc1;
   --chart-1: #087f75;
   --chart-2: #397aab;
   --chart-3: #8058ab;
   --chart-4: #aa6421;
   --chart-5: #ba4776;
-  --surface-secondary: #eef3f5;
-  --brand-accent: #087f75;
-  --brand-accent-foreground: #ffffff;
-  --brand-warm: #9c601e;
+  --surface-secondary: #101c27;
+  --brand-accent: #62edc1;
+  --brand-accent-foreground: #07251e;
+  --brand-warm: #ffdd57;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   * {
@@ -109,11 +110,11 @@
   }
 
   .site-container {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1520px] px-4 sm:px-6 lg:px-6;
   }
 
   .section-frame {
-    @apply rounded-xl border border-border bg-white p-6 md:p-8;
+    @apply rounded-xl border border-border bg-card p-6 md:p-8;
   }
 
   .section-grid-background {
@@ -124,9 +125,9 @@
     background-size: 28px 28px;
   }
 
-  .tool-card { background: white; }
-  .page-title { @apply text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl; line-height: 1.15; }
-  .section-title { @apply text-2xl font-bold tracking-tight md:text-3xl; }
+  .tool-card { background: var(--card); }
+  .page-title { @apply text-4xl font-bold tracking-[-0.045em] sm:text-5xl lg:text-[56px]; line-height: 1.15; }
+  .section-title { @apply text-2xl font-bold tracking-[-0.035em] md:text-[34px]; }
   .tool-heading { @apply flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-8; }
   .tool-heading > p { @apply md:pt-3; }
 
@@ -231,3 +232,27 @@ summary { list-style-position: outside; margin-left: 1.1em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Shared dark product surfaces. Preview artwork keeps its own colors. */
+@layer components {
+  .workbench-panel { @apply overflow-hidden rounded-2xl border border-input bg-card; box-shadow: 0 1px 0 #ffffff08 inset, 0 16px 40px #00000014; }
+  .workbench-toolbar { @apply flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5; }
+  .editor-well { background: #0b141e; }
+  .preview-checker { background-color: #121f2b; background-image: linear-gradient(45deg, #1a2a37 25%, transparent 25%), linear-gradient(-45deg, #1a2a37 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #1a2a37 75%), linear-gradient(-45deg, transparent 75%, #1a2a37 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0; }
+  .faq-list details { @apply rounded-xl border border-border bg-card px-5 py-4; }
+  .faq-list summary { @apply flex cursor-pointer list-none items-center justify-between gap-5 text-sm font-semibold leading-6; }
+  .faq-list summary::-webkit-details-marker { display:none; }
+  .faq-list summary::after { content:'+'; color:var(--primary); font-size:24px; font-weight:400; }
+  .faq-list details[open] summary::after { content:'−'; }
+  .faq-list details[open] { border-color: color-mix(in srgb, var(--primary) 40%, var(--border)); }
+  .tool-heading h1 { text-wrap: balance; }
+  input, textarea, select { accent-color: var(--primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+.catalog-card:hover { border-color: color-mix(in srgb, var(--tool-accent) 55%, var(--border)); }
+
+.faq-list summary, .workbench-options > summary { margin-left: 0; }

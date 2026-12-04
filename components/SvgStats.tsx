@@ -67,7 +67,7 @@ export default function SvgStats({ validation, fileStats, isOptimized, className
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-lg flex items-center gap-2">
-            <FileText className="h-5 w-5 text-blue-600" />
+            <FileText className="h-5 w-5 text-blue-400" />
             SVG Analysis
             {validation?.isValid ? (
               <Badge variant="success" className="ml-auto">
@@ -99,13 +99,13 @@ export default function SvgStats({ validation, fileStats, isOptimized, className
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="text-center p-3 bg-muted/50 rounded-lg">
-                  <div className="text-lg font-bold text-blue-600">
+                  <div className="text-lg font-bold text-blue-400">
                     {formatFileSize(fileStats.originalSize)}
                   </div>
                   <div className="text-xs text-muted-foreground">Original</div>
                 </div>
                 <div className="text-center p-3 bg-muted/50 rounded-lg">
-                  <div className="text-lg font-bold text-green-600">
+                  <div className="text-lg font-bold text-green-400">
                     {formatFileSize(fileStats.optimizedSize)}
                   </div>
                   <div className="text-xs text-muted-foreground">
@@ -132,13 +132,13 @@ export default function SvgStats({ validation, fileStats, isOptimized, className
               
               <div className="grid grid-cols-2 gap-3 text-sm">
                 <div className="flex items-center gap-2">
-                  <Layers className="h-4 w-4 text-purple-600" />
+                  <Layers className="h-4 w-4 text-purple-400" />
                   <span className="text-muted-foreground">Elements:</span>
                   <span className="font-medium">{stats.elements}</span>
                 </div>
                 
                 <div className="flex items-center gap-2">
-                  <Zap className="h-4 w-4 text-orange-600" />
+                  <Zap className="h-4 w-4 text-orange-400" />
                   <span className="text-muted-foreground">Paths:</span>
                   <span className="font-medium">{stats.paths}</span>
                 </div>
@@ -168,7 +168,7 @@ export default function SvgStats({ validation, fileStats, isOptimized, className
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Shield className="h-4 w-4 text-green-600" />
+                    <Shield className="h-4 w-4 text-green-400" />
                     <span className="text-sm">Scripts/Events</span>
                   </div>
                   <Badge variant={stats.hasScripts ? "warning" : "success"} className="text-xs">
@@ -178,7 +178,7 @@ export default function SvgStats({ validation, fileStats, isOptimized, className
                 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Shield className="h-4 w-4 text-blue-600" />
+                    <Shield className="h-4 w-4 text-blue-400" />
                     <span className="text-sm">External References</span>
                   </div>
                   <Badge variant={stats.hasExternalRefs ? "info" : "success"} className="text-xs">
@@ -189,7 +189,7 @@ export default function SvgStats({ validation, fileStats, isOptimized, className
                 {stats.hasWarnings && (
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                      <AlertTriangle className="h-4 w-4 text-yellow-400" />
                       <span className="text-sm">Warnings</span>
                     </div>
                     <Badge variant="warning" className="text-xs">
@@ -204,7 +204,7 @@ export default function SvgStats({ validation, fileStats, isOptimized, className
           {/* Warnings Display */}
           {validation?.warnings && validation.warnings.length > 0 && (
             <div className="space-y-2">
-              <div className="text-sm font-medium text-yellow-600 flex items-center gap-2">
+              <div className="text-sm font-medium text-yellow-400 flex items-center gap-2">
                 <AlertTriangle className="h-4 w-4" />
                 Warnings
               </div>

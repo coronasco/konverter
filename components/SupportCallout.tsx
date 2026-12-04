@@ -1,42 +1,11 @@
 import { Coffee } from 'lucide-react'
-import Link from 'next/link'
-import { Button } from '@/components/ui/button'
+import CoffeeButton from '@/components/CoffeeButton'
 
-interface SupportCalloutProps {
-  title?: string
-  description?: string
-}
-
-export default function SupportCallout({
-  title = 'If a tool saved you time, you can support the project.',
-  description = 'If you want to help me keep working on Konverter, fixing rough edges, and adding more useful tools, this is the easiest way.',
-}: SupportCalloutProps) {
-  return (
-    <section className="section-frame">
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--brand-accent)]">
-            Support Konverter
-          </p>
-          <h2 className="font-display text-2xl tracking-tight text-foreground md:text-3xl">
-            {title}
-          </h2>
-          <p className="text-base leading-7 text-muted-foreground">{description}</p>
-        </div>
-        <Button asChild size="lg" className="min-w-[220px]">
-          <a href="https://coff.ee/danielzahav" target="_blank" rel="noopener noreferrer">
-            <Coffee className="h-4 w-4" />
-            Buy me a coffee
-          </a>
-        </Button>
-      </div>
-      <p className="mt-4 text-sm text-muted-foreground">
-        Want the longer version, other ways to help, or a better picture of what the support goes toward?{' '}
-        <Link href="/support" className="font-medium text-foreground underline decoration-[var(--brand-accent)]/60 underline-offset-4">
-          Visit the support page
-        </Link>
-        .
-      </p>
-    </section>
-  )
+interface SupportCalloutProps { title?: string; description?: string }
+export default function SupportCallout({ title = 'Useful tools. Kept free with your support.', description = 'If Konverter saved you time, a coffee helps me keep it running.' }: SupportCalloutProps) {
+  return <section aria-label="Support Konverter" className="flex flex-col gap-6 rounded-2xl border border-amber-300/30 bg-[#211f17] p-6 sm:flex-row sm:items-center md:p-7">
+    <Coffee aria-hidden="true" className="hidden h-10 w-10 shrink-0 text-[#ffdd57] sm:block" />
+    <div className="min-w-0 flex-1 sm:border-l sm:border-amber-300/25 sm:pl-6"><h2 className="text-xl font-bold tracking-tight text-[#fff5db] md:text-2xl">{title}</h2><p className="mt-2 text-sm leading-6 text-[#c8c0ab]">{description}</p></div>
+    <CoffeeButton className="self-start sm:self-center" />
+  </section>
 }

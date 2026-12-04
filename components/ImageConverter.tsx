@@ -118,17 +118,17 @@ export default function ImageConverter() {
     canvas.toBlob(blob => { canvas.width = 0; canvas.height = 0; if (blob && current === sequence.current) void chooseFile(new File([blob], 'example.png', { type: 'image/png' })) }, 'image/png')
   }
 
-  const fieldClass = 'mt-2 h-11 w-full rounded-lg border border-border bg-white px-3 text-sm focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50'
+  const fieldClass = 'mt-2 h-11 w-full rounded-lg border border-border bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-50'
   return <div className="space-y-4">
     <div className="grid min-w-0 gap-4 lg:grid-cols-2">
-      <section className="min-w-0 rounded-xl border border-border bg-white p-4 md:p-5" aria-labelledby="image-input-title">
+      <section className="min-w-0 rounded-xl border border-border bg-card p-4 md:p-5" aria-labelledby="image-input-title">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 id="image-input-title" className="text-lg font-semibold">Input image</h2><div className="flex gap-2"><Button size="sm" variant="outline" disabled={busy} onClick={example}>Try an example</Button><Button size="sm" variant="outline" onClick={clear}>Clear</Button></div></div>
-        <div onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); const file = event.dataTransfer.files[0]; if (file) void chooseFile(file) }} className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-5">
+        <div onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); const file = event.dataTransfer.files[0]; if (file) void chooseFile(file) }} className="rounded-lg border border-dashed border-input bg-background p-5">
           <label htmlFor="image-file" className="mb-3 flex items-center gap-2 text-sm font-medium"><ImageUp className="size-5 text-primary" />Choose an image or drop it here</label>
           <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" disabled={busy} onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void chooseFile(file) }} aria-describedby="image-limits" className="block w-full min-w-0 text-sm text-muted-foreground file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-3 file:py-2 file:text-sm file:font-medium file:text-white" />
           <p id="image-limits" className="mt-3 text-xs leading-5 text-muted-foreground">PNG, JPG or WebP · Up to 20 MB / 24 megapixels · 8,192 px per side</p>
         </div>
-        {source && <div className="mt-4"><Image unoptimized src={source.url} width={source.width} height={source.height} alt="Original image preview" className="h-52 w-full rounded-lg bg-slate-50 object-contain" /><p className="mt-3 break-all text-sm font-medium">{source.name}</p><p className="mt-1 text-xs text-muted-foreground">{formatLabel(source.type)} · {source.width} × {source.height} px · {formatFileSize(source.size)}</p></div>}
+        {source && <div className="mt-4"><Image unoptimized src={source.url} width={source.width} height={source.height} alt="Original image preview" className="h-52 w-full rounded-lg bg-background object-contain" /><p className="mt-3 break-all text-sm font-medium">{source.name}</p><p className="mt-1 text-xs text-muted-foreground">{formatLabel(source.type)} · {source.width} × {source.height} px · {formatFileSize(source.size)}</p></div>}
         <fieldset disabled={busy || !source} className="mt-6 space-y-4 disabled:opacity-60">
           <legend className="mb-3 text-sm font-semibold">Output settings</legend>
           <label className="block text-sm font-medium" htmlFor="image-format">Convert to<select id="image-format" className={fieldClass} value={format} onChange={event => { setFormat(event.target.value as ImageFormat); clearResult() }}><option value="image/webp">WebP</option><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></label>
@@ -139,14 +139,14 @@ export default function ImageConverter() {
         </fieldset>
         <Button className="mt-5 w-full rounded-lg sm:w-auto" disabled={!source || busy} onClick={convert}>{busy ? <Loader2 className="size-4 animate-spin" /> : <ImageUp className="size-4" />}{busy ? 'Processing…' : `Convert to ${formatLabel(format)}`}</Button>
       </section>
-      <section className="min-w-0 rounded-xl border border-border bg-white p-4 md:p-5" aria-labelledby="image-result-title">
+      <section className="min-w-0 rounded-xl border border-border bg-card p-4 md:p-5" aria-labelledby="image-result-title">
         <h2 id="image-result-title" className="mb-4 text-lg font-semibold">Converted image</h2>
-        {result ? <><Image unoptimized src={result.url} width={result.width} height={result.height} alt="Converted image preview" className="h-72 w-full rounded-lg bg-slate-50 object-contain" /><p className="mt-4 break-all text-sm font-medium">{result.name}</p><p className="mt-2 text-sm text-muted-foreground">{formatLabel(result.type)} · {result.width} × {result.height} px · {formatFileSize(result.size)}</p><Button asChild className="mt-5 rounded-lg"><a href={result.url} download={result.name}><Download className="size-4" />Download {formatLabel(result.type)}</a></Button></> : <div className="flex min-h-72 items-center justify-center rounded-lg border border-dashed border-border bg-slate-50 p-6 text-center text-sm leading-6 text-muted-foreground">Choose an image, select a format, then convert.<br />Your preview and download will appear here.</div>}
+        {result ? <><Image unoptimized src={result.url} width={result.width} height={result.height} alt="Converted image preview" className="h-72 w-full rounded-lg bg-background object-contain" /><p className="mt-4 break-all text-sm font-medium">{result.name}</p><p className="mt-2 text-sm text-muted-foreground">{formatLabel(result.type)} · {result.width} × {result.height} px · {formatFileSize(result.size)}</p><Button asChild className="mt-5 rounded-lg"><a href={result.url} download={result.name}><Download className="size-4" />Download {formatLabel(result.type)}</a></Button></> : <div className="flex min-h-72 items-center justify-center rounded-lg border border-dashed border-border bg-background p-6 text-center text-sm leading-6 text-muted-foreground">Choose an image, select a format, then convert.<br />Your preview and download will appear here.</div>}
         <p className="mt-5 text-sm leading-6 text-muted-foreground">Conversion happens in this browser. This tool does not upload your image to a conversion server.</p>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">Creates a static image. Animation and original EXIF metadata are not preserved. Converting a lossy image cannot recover lost detail.</p>
       </section>
     </div>
-    {error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+    {error && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
     <p role="status" aria-live="polite" className="min-h-5 text-sm text-primary">{status}</p>
   </div>
 }

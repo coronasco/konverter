@@ -176,7 +176,7 @@ export default function ColorGenerator() {
               <input {...getInputProps()} />
               <Upload className="h-12 w-12 mx-auto mb-4 text-gray-400" />
               {isDragActive ? (
-                <p className="text-purple-600">Drop the image here...</p>
+                <p className="text-purple-400">Drop the image here...</p>
               ) : (
                 <div>
                   <p className="text-lg font-medium mb-2">Drag & drop an image here</p>
@@ -331,7 +331,7 @@ export default function ColorGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Upload className="h-6 w-6 text-purple-600" />
+              <Upload className="h-6 w-6 text-purple-400" />
               <h3 className="font-semibold">Upload Images</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -343,7 +343,7 @@ export default function ColorGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <LinkIcon className="h-6 w-6 text-blue-600" />
+              <LinkIcon className="h-6 w-6 text-blue-400" />
               <h3 className="font-semibold">URL Input</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -355,7 +355,7 @@ export default function ColorGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Copy className="h-6 w-6 text-green-600" />
+              <Copy className="h-6 w-6 text-green-400" />
               <h3 className="font-semibold">CSS Variables</h3>
             </div>
             <p className="text-sm text-muted-foreground">

@@ -199,14 +199,14 @@ export default function ExportFormats({ onExport, hasSvg = false, onOpenJsxModal
             </div>
             <div className="mt-4 grid grid-cols-4 gap-2 md:grid-cols-7">
               {iconSizes.map((size) => (
-                <div key={size} className="rounded-full border border-border/70 bg-white/80 px-3 py-2 text-center text-sm text-foreground">
+                <div key={size} className="rounded-full border border-border/70 bg-card/80 px-3 py-2 text-center text-sm text-foreground">
                   {size}px
                 </div>
               ))}
             </div>
           </div>
 
-          <details className="group rounded-[22px] border border-border/70 bg-white/70">
+          <details className="group rounded-[22px] border border-border/70 bg-card/70">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 text-sm font-medium text-foreground">
               Advanced exports
               <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />

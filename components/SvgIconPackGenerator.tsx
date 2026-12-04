@@ -190,7 +190,7 @@ export default function SvgIconPackGenerator() {
               className={`rounded-[24px] border-2 border-dashed p-8 text-center transition ${
                 isDragActive
                   ? 'border-[var(--brand-accent)] bg-[var(--surface-secondary)]'
-                  : 'border-border/80 bg-white/70'
+                  : 'border-border/80 bg-card/70'
               }`}
             >
               <input {...getInputProps()} />
@@ -202,7 +202,7 @@ export default function SvgIconPackGenerator() {
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3">
+              <div className="flex items-center justify-between rounded-[22px] border border-border/70 bg-card/70 px-4 py-3">
                 <div>
                   <p className="font-medium text-foreground">Convert fills and strokes to currentColor</p>
                   <p className="text-sm text-muted-foreground">Helpful for icon systems that inherit text color by default.</p>
@@ -211,19 +211,19 @@ export default function SvgIconPackGenerator() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3 text-sm text-foreground">
+                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-card/70 px-4 py-3 text-sm text-foreground">
                   React components
                   <Switch checked={includeReact} onCheckedChange={setIncludeReact} />
                 </label>
-                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3 text-sm text-foreground">
+                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-card/70 px-4 py-3 text-sm text-foreground">
                   Vue components
                   <Switch checked={includeVue} onCheckedChange={setIncludeVue} />
                 </label>
-                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3 text-sm text-foreground">
+                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-card/70 px-4 py-3 text-sm text-foreground">
                   SVG sprite
                   <Switch checked={includeSprite} onCheckedChange={setIncludeSprite} />
                 </label>
-                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3 text-sm text-foreground">
+                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-card/70 px-4 py-3 text-sm text-foreground">
                   Index exports
                   <Switch checked={includeIndexFiles} onCheckedChange={setIncludeIndexFiles} />
                 </label>
@@ -242,7 +242,7 @@ export default function SvgIconPackGenerator() {
             <CardTitle>Batch overview</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="rounded-[24px] border border-border/70 bg-white/70">
+            <div className="rounded-[24px] border border-border/70 bg-card/70">
               <div className="grid grid-cols-[1.1fr_1fr_auto] gap-3 border-b border-border/70 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 <span>Original file</span>
                 <span>Component name</span>
@@ -271,7 +271,7 @@ export default function SvgIconPackGenerator() {
 
             {selectedIcon ? (
               <div className="grid gap-4 md:grid-cols-[160px_minmax(0,1fr)]">
-                <div className="rounded-[24px] border border-border/70 bg-white/75 p-5">
+                <div className="rounded-[24px] border border-border/70 bg-card/75 p-5">
                   <p className="mb-3 text-sm font-medium text-foreground">Preview</p>
                   <div
                     className="flex min-h-[110px] items-center justify-center rounded-[18px] border border-dashed border-border/80 bg-[var(--surface-secondary)] p-4"
@@ -280,7 +280,7 @@ export default function SvgIconPackGenerator() {
                     <img alt={`Preview of ${selectedIcon.componentName}`} src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(selectedIcon.svg)}`} className="h-20 w-20 object-contain" />
                   </div>
                 </div>
-                <div className="rounded-[24px] border border-border/70 bg-white/75 p-5">
+                <div className="rounded-[24px] border border-border/70 bg-card/75 p-5">
                   <p className="text-sm font-medium text-foreground">Normalization</p>
                   <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
                     <p>File name: <span className="font-medium text-foreground">{selectedIcon.fileName}.svg</span></p>

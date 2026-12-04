@@ -239,7 +239,7 @@ export default function PasswordGenerator() {
                     {strength.label}
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2">
+                <div className="w-full bg-secondary rounded-full h-2">
                   <div
                     className={`h-2 rounded-full transition-all duration-300 ${
                       strength.score <= 2 ? 'bg-red-500' :
@@ -380,10 +380,10 @@ export default function PasswordGenerator() {
               {/* Entropia */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <BarChart3 className="h-4 w-4 text-blue-600" />
+                  <BarChart3 className="h-4 w-4 text-blue-400" />
                   <span className="font-semibold">Entropy upper bound</span>
                 </div>
-                <p className="text-2xl font-bold text-blue-600">{analysis.entropy}</p>
+                <p className="text-2xl font-bold text-blue-400">{analysis.entropy}</p>
                 <p className="text-xs text-muted-foreground">
                   Estimated bits before character-group requirements; not a security guarantee.
                 </p>
@@ -392,10 +392,10 @@ export default function PasswordGenerator() {
               {/* Timpul pentru crack */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-orange-600" />
+                  <Clock className="h-4 w-4 text-orange-400" />
                   <span className="font-semibold">Illustrative guess time</span>
                 </div>
-                <p className="text-2xl font-bold text-orange-600">{analysis.crackTime}</p>
+                <p className="text-2xl font-bold text-orange-400">{analysis.crackTime}</p>
                 <p className="text-xs text-muted-foreground">
                   Assumes 1 billion guesses/second and the full character pool. Real attacks and password storage vary.
                 </p>
@@ -433,10 +433,10 @@ export default function PasswordGenerator() {
 
                 {analysis.suggestions.length > 0 && (
                   <div>
-                    <h4 className="font-semibold text-green-600 mb-2">Suggestions:</h4>
+                    <h4 className="font-semibold text-green-400 mb-2">Suggestions:</h4>
                     <ul className="space-y-1">
                       {analysis.suggestions.map((suggestion, index) => (
-                        <li key={index} className="text-sm text-green-600 flex items-center gap-2">
+                        <li key={index} className="text-sm text-green-400 flex items-center gap-2">
                           <Shield className="h-3 w-3" />
                           {suggestion}
                         </li>
@@ -461,7 +461,7 @@ export default function PasswordGenerator() {
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="font-semibold text-green-600">Do&apos;s:</h4>
+              <h4 className="font-semibold text-green-400">Do&apos;s:</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>• Use at least 12 characters</li>
                 <li>• Include uppercase and lowercase letters</li>
@@ -489,7 +489,7 @@ export default function PasswordGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Shield className="h-6 w-6 text-green-600" />
+              <Shield className="h-6 w-6 text-green-400" />
               <h3 className="font-semibold">Secure Generation</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -501,7 +501,7 @@ export default function PasswordGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <BarChart3 className="h-6 w-6 text-blue-600" />
+              <BarChart3 className="h-6 w-6 text-blue-400" />
               <h3 className="font-semibold">Advanced Analysis</h3>
             </div>
             <p className="text-sm text-muted-foreground">
@@ -513,7 +513,7 @@ export default function PasswordGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
-              <Copy className="h-6 w-6 text-purple-600" />
+              <Copy className="h-6 w-6 text-purple-400" />
               <h3 className="font-semibold">Instant Copy</h3>
             </div>
             <p className="text-sm text-muted-foreground">

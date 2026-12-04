@@ -7,7 +7,7 @@ const frontendTools = getToolsByCategory('frontend')
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-border bg-white">
+    <footer className="mt-16 border-t border-border bg-card">
       <div className="site-container py-12">
         <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_0.9fr]">
           <div className="max-w-md space-y-4">

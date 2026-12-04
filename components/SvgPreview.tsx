@@ -36,8 +36,7 @@ export default function SvgPreview({ svgString, originalSvg, isOptimized = false
   }
 
   const surfaceClasses = {
-    checker:
-      "bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHZpZXdCb3g9IjAgMCAyMCAyMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZjFmNWY5Ii8+CjxyZWN0IHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2Y4ZmFmZiIvPgo8L3N2Zz4K')] bg-repeat",
+    checker: 'preview-checker',
     light: 'bg-white',
     dark: 'bg-slate-950',
   } as const
@@ -46,7 +45,7 @@ export default function SvgPreview({ svgString, originalSvg, isOptimized = false
     let source = ''
     try { if (svgContent) source = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(prepareSvg(svgContent))}` } catch { /* Invalid input has no preview. */ }
     return (
-      <div className={`flex ${compact ? 'h-40' : 'h-56'} w-full items-center justify-center overflow-hidden rounded-xl border border-border p-3 ${surfaceClasses[previewSurface]} ${className}`}>
+      <div className={`flex ${compact ? 'h-36' : 'h-56'} w-full items-center justify-center overflow-hidden rounded-xl border border-border p-3 ${surfaceClasses[previewSurface]} ${className}`}>
         {source ? (
           // Image context isolates SVG CSS and active content from the application document.
           // eslint-disable-next-line @next/next/no-img-element
@@ -127,14 +126,14 @@ export default function SvgPreview({ svgString, originalSvg, isOptimized = false
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <div className="h-3 w-3 rounded-full bg-blue-500"></div>
-                    <span className="text-sm font-medium text-blue-600">Original</span>
+                    <span className="text-sm font-medium text-blue-400">Original</span>
                   </div>
                   {renderSvgPreview(originalSvgState, 'border-blue-200')}
                 </div>
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <div className="h-3 w-3 rounded-full bg-green-500"></div>
-                    <span className="text-sm font-medium text-green-600">Optimized</span>
+                    <span className="text-sm font-medium text-green-400">Optimized</span>
                   </div>
                   {renderSvgPreview(svgString, 'border-green-200')}
                 </div>

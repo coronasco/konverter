@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         {/* Google AdSense */}
         <meta name="google-adsense-account" content="ca-pub-7278381785440044" />
@@ -70,9 +70,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <a href="#main-content" className="sr-only fixed left-4 top-4 z-50 rounded-lg bg-primary px-4 py-3 text-white focus:not-sr-only">Skip to content</a>
+        <a href="#main-content" className="sr-only fixed left-4 top-4 z-50 rounded-lg bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only">Skip to content</a>
         <Header />
-        <main id="main-content" className="min-h-screen pt-6 md:pt-8">
+        <main id="main-content" className="min-h-screen pt-5 md:pt-6">
           <div className="space-y-5 pb-10">
             <Breadcrumbs />
             <div className="site-container">{children}</div>
