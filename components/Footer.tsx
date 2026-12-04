@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import CoffeeButton from '@/components/CoffeeButton'
 import { getToolsByCategory } from '@/lib/tool-catalog'
 
 const svgTools = getToolsByCategory('svg')
@@ -14,14 +15,7 @@ export default function Footer() {
             <p className="text-sm leading-7 text-muted-foreground">
               Simple tools for your next small task. Convert files, format code, and get back to work.
             </p>
-            <a
-              href="https://coff.ee/danielzahav"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-sm font-medium text-foreground underline decoration-[var(--brand-accent)]/60 underline-offset-4"
-            >
-              Support Konverter
-            </a>
+            <CoffeeButton />
           </div>
 
           <div className="space-y-4">
