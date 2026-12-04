@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "buildId": "NYW3p79iTT1nvgrkiyl0I",
+    "evidence": "Captured Playwright console output from the baseline run using --output=/tmp/konverter-svg-perf-before; measured before the cooperative sanitizer and optimization worker were introduced.",
+    "results": [
+      {
+        "paths": 2500,
+        "bytes": 296194,
+        "elapsedMs": 783,
+        "longestMainThreadTaskMs": 179,
+        "longTaskCount": 3,
+        "longTasksMs": [
+          109,
+          179,
+          161
+        ]
+      },
+      {
+        "paths": 7500,
+        "bytes": 890644,
+        "elapsedMs": 1432,
+        "longestMainThreadTaskMs": 377,
+        "longTaskCount": 4,
+        "longTasksMs": [
+          88,
+          341,
+          377,
+          141
+        ]
+      }
+    ]
+  },
+  "current": {
+    "buildId": "H3HpCfdpxc4WPIoBYNt-9",
+    "recordedAt": "2026-12-04T12:28:59.027Z",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "method": "Localhost, no network/CPU throttling, one upload per fixture after initial sample has loaded; PerformanceObserver longtask entries through the second animation frame after the result.",
+    "results": [
+      {
+        "paths": 2500,
+        "bytes": 296194,
+        "elapsedMs": 734,
+        "longestMainThreadTaskMs": 50,
+        "longTaskCount": 1,
+        "longTasksMs": [
+          50
+        ]
+      },
+      {
+        "paths": 7500,
+        "bytes": 890644,
+        "elapsedMs": 1341,
+        "longestMainThreadTaskMs": 105,
+        "longTaskCount": 4,
+        "longTasksMs": [
+          65,
+          105,
+          71,
+          86
+        ]
+      }
+    ]
+  },
+  "comparison": [
+    {
+      "paths": 2500,
+      "bytes": 296194,
+      "longestTaskBeforeMs": 179,
+      "longestTaskAfterMs": 50,
+      "longestTaskReductionPercent": 72.1,
+      "elapsedBeforeMs": 783,
+      "elapsedAfterMs": 734
+    },
+    {
+      "paths": 7500,
+      "bytes": 890644,
+      "longestTaskBeforeMs": 377,
+      "longestTaskAfterMs": 105,
+      "longestTaskReductionPercent": 72.1,
+      "elapsedBeforeMs": 1432,
+      "elapsedAfterMs": 1341
+    }
+  ],
+  "verification": {
+    "browserTestsPassed": 3,
+    "browserTestDurationSeconds": 11.1,
+    "actualOptimizationWorkersObserved": 2,
+    "cancelAndRecoverPassed": true,
+    "svgCssTsxAndInvalidUnsafeRecoveryPassed": true,
+    "svgAssetsUnitTestsPassed": 18
+  },
+  "limits": [
+    "One observation per generated SVG fixture on localhost without CPU or network throttling.",
+    "Chromium Long Tasks API only; the cancellation regression remains enabled for other browser projects.",
+    "This is a local interaction workload, not field INP, a Lighthouse score, or a measurement on a physical phone.",
+    "DOM parsing, DOMPurify and rendering remain on the main thread; work is split between stages and attribute-cleaning batches. SVGO optimization runs in a worker for source strings longer than 65,536 UTF-16 code units.",
+    "There are still long tasks: the larger fixture peaked at 105 ms in this observation. Results vary with the device, browser, SVG complexity and runtime load."
+  ]
+}

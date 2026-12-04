@@ -79,8 +79,8 @@ export const toolCatalog: ToolDefinition[] = [
   {
     id: 'color-generator',
     href: '/color-generator',
-    name: 'Color Generator',
-    shortName: 'Color Generator',
+    name: 'Color Palette',
+    shortName: 'Color Palette',
     category: 'frontend',
     summary: 'Extract practical palettes from images and copy them as CSS variables.',
     description: 'Pull dominant colors from screenshots, mockups, or artwork and drop them into frontend work.',
@@ -100,8 +100,8 @@ export const toolCatalog: ToolDefinition[] = [
     name: 'Password Generator',
     shortName: 'Password Generator',
     category: 'frontend',
-    summary: 'Generate stronger passwords with entropy and crack-time feedback.',
-    description: 'Create practical passwords for development and operations work with live strength analysis.',
+    summary: 'Generate passwords locally with unbiased browser cryptography.',
+    description: 'Choose length, character categories and exclusions; inspect the configured random search space.',
   },
   {
     id: 'qr-generator',
@@ -130,6 +130,12 @@ export const toolCatalog: ToolDefinition[] = [
     summary: 'Track sessions, rates, and totals locally in the browser.',
     description: 'A lightweight tracker for freelancers and solo work, stored in local browser storage.',
   },
+]
+
+export const toolGroups = [
+  { title: 'SVG & Assets', ids: ['svg-converter', 'svg-icon-pack-generator', 'favicon-generator', 'design-token-generator', 'color-generator'] },
+  { title: 'Code & Data', ids: ['json-formatter', 'css-minifier', 'base64-converter'] },
+  { title: 'Utilities', ids: ['password-generator', 'qr-generator', 'url-shortener', 'time-tracker'] },
 ]
 
 export const primaryNavigation = [

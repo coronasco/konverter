@@ -1,0 +1,55 @@
+
+> konverter@0.1.0 build
+> next build
+
+   ▲ Next.js 15.3.8
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 11.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/39) ...
+   Generating static pages (9/39) 
+   Generating static pages (19/39) 
+   Generating static pages (29/39) 
+ ✓ Generating static pages (39/39)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                  Size  First Load JS
+┌ ○ /                                     23.8 kB         166 kB
+├ ○ /_not-found                             990 B         103 kB
+├ ○ /base64-converter                     5.04 kB         127 kB
+├ ○ /blog                                   180 B         105 kB
+├ ● /blog/[slug]                          4.39 kB         118 kB
+├   ├ /blog/time-tracking-guide
+├   ├ /blog/css-minifier-guide
+├   ├ /blog/design-token-generator-guide
+├   └ [+12 more paths]
+├ ○ /color-generator                      7.25 kB         143 kB
+├ ○ /css-minifier                         6.78 kB         350 kB
+├ ○ /design-token-generator               9.09 kB         131 kB
+├ ○ /favicon-generator                    5.19 kB         189 kB
+├ ○ /frontend-tools                       2.82 kB         117 kB
+├ ○ /json-formatter                       4.17 kB         347 kB
+├ ○ /manifest.webmanifest                   151 B         102 kB
+├ ○ /password-generator                   10.9 kB         125 kB
+├ ○ /privacy                                151 B         102 kB
+├ ○ /qr-generator                         15.7 kB         163 kB
+├ ○ /robots.txt                             151 B         102 kB
+├ ○ /sitemap.xml                            151 B         102 kB
+├ ○ /support                                180 B         105 kB
+├ ○ /svg-icon-pack-generator               8.1 kB         182 kB
+├ ○ /svg-tools                            2.82 kB         117 kB
+├ ○ /time-tracker                         7.31 kB         150 kB
+└ ○ /url-shortener                        6.35 kB         120 kB
++ First Load JS shared by all              102 kB
+  ├ chunks/1684-3693edb11ed437ad.js       46.6 kB
+  ├ chunks/4bd1b696-6afcf02a3a168129.js   53.2 kB
+  └ other shared chunks (total)           2.12 kB
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.

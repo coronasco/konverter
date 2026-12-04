@@ -8,6 +8,7 @@ export interface BlogPost {
   id: string
   title: string
   date: string
+  modified?: string
   excerpt: string
   content: string
   category: string
@@ -34,7 +35,8 @@ export function getAllPosts(): BlogPost[] {
       return {
         id,
         title: matterResult.data.title,
-        date: matterResult.data.date,
+        date: String(matterResult.data.date),
+        modified: matterResult.data.modified ? String(matterResult.data.modified) : undefined,
         excerpt: matterResult.data.excerpt,
         category: matterResult.data.category,
         readTime: matterResult.data.readTime,
@@ -56,6 +58,7 @@ export function getAllPosts(): BlogPost[] {
 
 export function getPostById(id: string): BlogPost | null {
   try {
+    if (!/^[a-z0-9-]+$/.test(id)) return null
     const fullPath = path.join(postsDirectory, `${id}.md`)
     const fileContents = fs.readFileSync(fullPath, 'utf8')
     const matterResult = matter(fileContents)
@@ -63,7 +66,8 @@ export function getPostById(id: string): BlogPost | null {
     return {
       id,
       title: matterResult.data.title,
-      date: matterResult.data.date,
+      date: String(matterResult.data.date),
+        modified: matterResult.data.modified ? String(matterResult.data.modified) : undefined,
       excerpt: matterResult.data.excerpt,
       category: matterResult.data.category,
       readTime: matterResult.data.readTime,

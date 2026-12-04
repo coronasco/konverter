@@ -1,261 +1,59 @@
 ---
 title: "SVG to JSX: The Ultimate Guide to Converting Icons into React Components"
-description: "Learn how to transform your SVG icons into reusable React components with TypeScript support, color customization, and best practices. Plus, discover my free online tool that makes this process effortless."
+description: "Convert SVG attributes, styles and text into JSX or TSX while preserving the drawing and checking the result in React."
 date: "2025-06-23"
 author: "Daniel"
-excerpt: "Master the art of converting SVG icons into reusable React components with TypeScript support, dynamic color customization, and best practices. Learn both manual conversion techniques and how to use my free online tool for effortless SVG to JSX transformation."
+excerpt: "Convert SVG attributes, styles and text into JSX or TSX while preserving the drawing and checking the result in React."
 category: "React"
-readTime: "15 min read"
+readTime: "3 min read"
 tags: ["svg", "react", "jsx", "typescript", "icons", "components"]
+modified: "2026-12-04"
 ---
 
-So you've got a bunch of SVG icons and you want to use them in your React app? Well, you've come to the right place! Converting SVGs to JSX components is one of those tasks that seems simple at first, but can quickly become a pain in the neck if you don't know what you're doing.
+An SVG copied from a design tool is XML. A React component is JavaScript or TypeScript containing JSX. The conversion has to preserve the drawing while translating the syntax correctly. Start with the [SVG converter](/) when you need one component; use the [icon pack generator](/svg-icon-pack-generator) for a collection.
 
-## Why Convert SVG to JSX Anyway?
+## A small example you can inspect
 
-Let's be real here - you could just slap an `<img>` tag with your SVG and call it a day. But where's the fun in that? Converting SVGs to JSX components gives you:
+Paste this SVG into the converter:
 
-- **Type safety** with TypeScript
-- **Dynamic color customization** through props
-- **Better performance** (no extra HTTP requests)
-- **Accessibility improvements** (you can add ARIA attributes)
-- **Consistent styling** across your app
-
-## The Manual Way (AKA The Hard Way)
-
-If you're a masochist who likes doing things manually, here's how you'd convert a simple SVG:
-
-```jsx
-// Before: Static SVG
-<svg width="24" height="24" viewBox="0 0 24 24">
-  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" fill="none"/>
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 20">
+  <path d="M4 10h24M22 4l6 6-6 6"
+    fill="none" stroke="#087f5b" stroke-width="2"
+    stroke-linecap="round" />
 </svg>
-
-// After: React Component
-interface IconProps {
-  width?: number;
-  height?: number;
-  color?: string;
-  className?: string;
-}
-
-const MyIcon = ({ width = 24, height = 24, color = "currentColor", className }: IconProps) => (
-  <svg 
-    width={width} 
-    height={height} 
-    viewBox="0 0 24 24"
-    className={className}
-  >
-    <path 
-      d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" 
-      stroke={color} 
-      fill="none"
-    />
-  </svg>
-);
 ```
 
-Not too bad, right? But what happens when you have complex SVGs with multiple paths, gradients, and nested elements? That's when things get... interesting.
+A minimal hand-written React equivalent is:
 
-## The Smart Way: Using My Tool
+```tsx
+import type { SVGProps } from 'react';
 
-Look, I get it - you're busy building awesome stuff. You don't have time to manually convert every SVG. That's why I built **[Konverter](/)**, a free online tool that does all the heavy lifting for you.
-
-### What Makes My Tool Special?
-
-1. **One-click conversion** - Just paste your SVG and get a React component
-2. **TypeScript support** - Full type safety out of the box
-3. **Color customization** - Automatically extracts colors and makes them configurable via props
-4. **Multiple export formats** - Get your component in different styles (simple, advanced, with usage examples)
-5. **SVG optimization** - Automatically cleans up your SVG for better performance
-
-### How to Use It
-
-1. Go to **[Konverter](/)**
-2. Paste your SVG or upload a file
-3. Click on the "JSX" tab in the Export Formats section
-4. Click "Export React Component"
-5. Copy or download your ready-to-use component
-
-That's it! No more manual conversion, no more headaches.
-
-## Advanced Features You'll Love
-
-### Color Customization
-
-My tool automatically detects colors in your SVG and converts them to props:
-
-```jsx
-interface IconProps {
-  fill0?: string;  // Primary fill color
-  fill1?: string;  // Secondary fill color
-  stroke0?: string; // Primary stroke color
-  // ... and so on
-}
-
-const MyIcon = ({ fill0 = "#000000", stroke0 = "#ffffff", ...props }: IconProps) => (
-  <svg {...props}>
-    <path fill={fill0} stroke={stroke0} d="..." />
-  </svg>
-);
-```
-
-### Size and Style Props
-
-Every component comes with standard React props for easy customization:
-
-```jsx
-<MyIcon 
-  width={32} 
-  height={32}
-  className="text-blue-500 hover:text-blue-700"
-  style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))' }}
-/>
-```
-
-## Best Practices for SVG to JSX Conversion
-
-### 1. Keep It Simple
-
-Don't over-engineer your components. If you don't need color customization, use the simple export format.
-
-### 2. Use Semantic Names
-
-```jsx
-// Good
-const UserIcon = ({ ... }) => <svg>...</svg>
-const SettingsIcon = ({ ... }) => <svg>...</svg>
-
-// Bad
-const Icon1 = ({ ... }) => <svg>...</svg>
-const SvgComponent = ({ ... }) => <svg>...</svg>
-```
-
-### 3. Handle Accessibility
-
-```jsx
-const MyIcon = ({ 
-  width = 24, 
-  height = 24, 
-  color = "currentColor",
-  title, // For screen readers
-  ...props 
-}: IconProps) => (
-  <svg 
-    width={width} 
-    height={height} 
-    viewBox="0 0 24 24"
-    role="img"
-    aria-label={title}
-    {...props}
-  >
-    {title && <title>{title}</title>}
-    <path fill={color} d="..." />
-  </svg>
-);
-```
-
-### 4. Optimize Your SVGs First
-
-Before converting, make sure your SVG is optimized. My tool helps with this, but you can also use tools like SVGO for manual optimization.
-
-## Common Pitfalls to Avoid
-
-### 1. Forgetting the viewBox
-
-Always include the `viewBox` attribute - it's crucial for proper scaling:
-
-```jsx
-// Good
-<svg viewBox="0 0 24 24" width={24} height={24}>
-
-// Bad
-<svg width={24} height={24}>
-```
-
-### 2. Hardcoding Colors
-
-Don't hardcode colors in your components - use props instead:
-
-```jsx
-// Good
-<path fill={color} stroke={strokeColor} />
-
-// Bad
-<path fill="#000000" stroke="#ffffff" />
-```
-
-### 3. Ignoring TypeScript
-
-Use TypeScript interfaces for better developer experience:
-
-```jsx
-interface IconProps extends React.SVGProps<SVGSVGElement> {
-  size?: number;
-  color?: string;
+export function ArrowIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 32 20" {...props}>
+      <path d="M4 10h24M22 4l6 6-6 6"
+        fill="none" stroke="currentColor" strokeWidth="2"
+        strokeLinecap="round" />
+    </svg>
+  );
 }
 ```
 
-## Real-World Examples
+This example deliberately changes the solid stroke to `currentColor` so that the component follows its parent's text color. A converter should not make that visual change without your choice. Keep the original stroke when the brand color must remain fixed.
 
-Here are some examples of what you can create with my tool:
+## What conversion must preserve
 
-### Simple Icon
-```jsx
-const HeartIcon = ({ size = 24, color = "red", ...props }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" {...props}>
-    <path 
-      fill={color} 
-      d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-    />
-  </svg>
-);
-```
+`stroke-width` becomes `strokeWidth`, and `stroke-linecap` becomes `strokeLinecap`. `class` becomes `className`. Inline `style` strings become React style objects. `aria-*` and `data-*` attributes retain their hyphens. Text containing ampersands or braces needs correct escaping rather than string replacement across the whole file.
 
-### Complex Icon with Multiple Colors
-```jsx
-interface LogoIconProps {
-  primaryColor?: string;
-  secondaryColor?: string;
-  size?: number;
-}
+The `viewBox` is a coordinate system, not an instruction to make every image square. The example is 32 units wide and 20 high. Render it at `width={48}` and `height={30}` to keep that ratio. Nested transforms, gradients, masks and clipping references also need to survive.
 
-const LogoIcon = ({ 
-  primaryColor = "#3B82F6", 
-  secondaryColor = "#1F2937",
-  size = 48 
-}: LogoIconProps) => (
-  <svg width={size} height={size} viewBox="0 0 48 48">
-    <circle fill={primaryColor} cx="24" cy="24" r="20"/>
-    <path fill={secondaryColor} d="M12 24l8 8 16-16"/>
-  </svg>
-);
-```
+## Convert, compare, then import
 
-## Performance Tips
+Upload or paste up to 5 MB of SVG. Choose JSX for JavaScript or TSX for a TypeScript project, inspect the preview, and copy or download the component. Optional optimization and coordinate rounding should be reviewed separately. The parser limits nesting to 128 levels and documents to 20,000 elements.
 
-### 1. Bundle Size
+For an icon inside an already labelled button, pass `aria-hidden="true"`. For a standalone meaningful graphic, provide an accessible name, such as `role="img" aria-label="Continue"`. Do not repeat a label when nearby text already conveys the same meaning.
 
-SVG components are typically very small, but if you have hundreds of them, consider:
+Sanitization removes executable scripts, event handlers and unsafe external references before export. It does not repair malformed XML or guarantee that a missing font exists in your application. Compare the exported component at its real display size.
 
-- Using dynamic imports for rarely-used icons
-- Creating an icon library with tree-shaking support
-- Using a tool like [SVGR](https://react-svgr.com/) for bulk conversion
-
-### 2. Rendering Performance
-
-- Use `React.memo()` for icons that don't change often
-- Avoid creating new objects in render functions
-- Consider using CSS-in-JS solutions for dynamic styling
-
-## Conclusion
-
-Converting SVGs to JSX components doesn't have to be a nightmare. With the right tools and approach, you can create reusable, type-safe, and customizable icon components in minutes.
-
-**[Try my free SVG to JSX converter now](/)** and see how easy it can be. No more manual conversion, no more copy-pasting, just clean, production-ready React components.
-
-Happy coding! 🚀
-
----
-
-*Need help with your SVG conversion? Check out my other guides on [SVG optimization](/blog/svg-optimization-guide) and [CSS background techniques](/blog/css-background-techniques).* 
+When the component contains gradients or is rendered more than once, continue with the [React component integration guide](/blog/svg-to-react-converter-guide). It covers IDs, server rendering and repeated instances rather than the attribute conversion explained here.

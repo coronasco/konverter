@@ -1,266 +1,86 @@
-# 🛠️ Konverter Online - Free Developer Tools Collection
+# Konverter
 
-[![Live Site](https://img.shields.io/badge/🌐%20Live%20Site-konverter--online.com-blue?style=for-the-badge)](https://www.konverter-online.com)
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Next.js](https://img.shields.io/badge/built%20with-Next.js-000?logo=nextdotjs)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/styling-Tailwind%20CSS-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
+A browser studio for SVG, frontend assets, code and everyday work. The canonical production domain is [www.konverter-online.com](https://www.konverter-online.com).
 
-## 🚀 Live Demo
+The December 2026 rebuild preserves the existing twelve tool URLs and fifteen guide URLs. See [implementation decisions](docs/IMPLEMENTATION.md), [verification evidence](docs/QA.md), [SEO and migration audit](docs/SEO-MIGRATION.md), [analytics contract](docs/ANALYTICS.md), and [deployment / rollback](docs/DEPLOYMENT.md).
 
-**🌐 Visit the live site:** [https://www.konverter-online.com](https://www.konverter-online.com)
+## Tools
 
-A comprehensive collection of free, professional developer tools built with modern web technologies.
+| Tool | Route | Outputs |
+| --- | --- | --- |
+| SVG Converter | `/` | Sanitized / optimized SVG, CSS backgrounds, Base64, JSX / TSX, PNG / JPEG / WebP, raster PDF, icon-size ZIP, responsive CSS and animation |
+| SVG Icon Pack | `/svg-icon-pack-generator` | React components, Vue components, SVG sprite, organized ZIP |
+| Favicon + PWA | `/favicon-generator` | PNG icons, real ICO, optional source SVG, maskable icons, manifest and HTML tags in ZIP |
+| Design Tokens | `/design-token-generator` | CSS, JSON, Tailwind v3 configuration, Tailwind v4 CSS, reusable configuration |
+| JSON Formatter | `/json-formatter` | Lossless JSON formatting / minification, validation, structure, search, safe JSON → YAML |
+| CSS Minifier | `/css-minifier` | Parser-based CSS minification, real optional vendor prefixes, byte savings |
+| Base64 | `/base64-converter` | UTF-8 text, binary files, standard / URL-safe Base64 and data URIs |
+| Color Palette | `/color-generator` | Image-derived HEX / RGB / HSL palettes, CSS and JSON, measured contrast |
+| Password Generator | `/password-generator` | Cryptographically generated passwords with configurable character rules |
+| QR Generator | `/qr-generator` | Independently decoded PNG and SVG for URL / text / Wi-Fi / email / phone; optional logo |
+| URL Shortener | `/url-shortener` | TinyURL links and handoff to the QR tool |
+| Time Tracker | `/time-tracker` | Persistent running / paused timer, history, manual edits, daily totals, CSV and JSON backup |
 
----
+## Develop and preview
 
-## 🎯 Available Tools
+Use Node.js **22.12 or newer** and npm. The lockfile is authoritative.
 
-### 🔧 Core Development Tools
-
-| Tool | Description | Live Link |
-|------|-------------|-----------|
-| **SVG Converter** | Convert SVGs to CSS, React components, and Base64 | [Try it →](https://www.konverter-online.com) |
-| **JSON Formatter** | Format, validate, and beautify JSON data | [Try it →](https://www.konverter-online.com/json-formatter) |
-| **CSS Minifier** | Compress and optimize CSS files | [Try it →](https://www.konverter-online.com/css-minifier) |
-| **Base64 Converter** | Encode/decode text and files to Base64 | [Try it →](https://www.konverter-online.com/base64-converter) |
-
-### 🎨 Design & Utility Tools
-
-| Tool | Description | Live Link |
-|------|-------------|-----------|
-| **Color Generator** | Extract color palettes from images | [Try it →](https://www.konverter-online.com/color-generator) |
-| **Password Generator** | Generate secure passwords with strength analysis | [Try it →](https://www.konverter-online.com/password-generator) |
-| **QR Code Generator** | Create custom QR codes with logos | [Try it →](https://www.konverter-online.com/qr-generator) |
-| **URL Shortener** | Shorten URLs with QR codes and analytics | [Try it →](https://www.konverter-online.com/url-shortener) |
-
----
-
-## ✨ Key Features
-
-### 🎯 **Professional Quality**
-- **No registration required** - Use all tools instantly
-- **100% free** - No hidden costs or limitations
-- **Privacy-focused** - No data collection or tracking
-- **Mobile responsive** - Works perfectly on all devices
-
-### 🚀 **Modern Technology Stack**
-- **Next.js 14** with App Router for optimal performance
-- **TypeScript** for type safety and better development experience
-- **Tailwind CSS** for modern, responsive design
-- **shadcn/ui** components for consistent UI/UX
-- **SEO optimized** with structured data and meta tags
-
-### 🔧 **Developer Experience**
-- **Real-time preview** for all tools
-- **Copy to clipboard** functionality
-- **Drag & drop** file uploads
-- **Dark mode** support
-- **Keyboard shortcuts** for power users
-
----
-
-## 🛠️ Tool Details
-
-### 🔧 SVG Converter
-**URL:** [https://www.konverter-online.com](https://www.konverter-online.com)
-
-Convert SVG files to multiple formats:
-- **CSS Background** (URL-encoded)
-- **CSS Background** (Base64)
-- **React JSX Component**
-- **Optimized SVG** (reduced file size)
-
-**Features:**
-- Drag & drop SVG upload
-- Live preview with transparency support
-- Automatic optimization with size comparison
-- Color editing capabilities
-- PDF export functionality
-
-### 📄 JSON Formatter
-**URL:** [https://www.konverter-online.com/json-formatter](https://www.konverter-online.com/json-formatter)
-
-Professional JSON formatting and validation:
-- **Beautify** JSON with proper indentation
-- **Minify** JSON for production use
-- **Validate** JSON syntax and structure
-- **Syntax highlighting** for better readability
-- **Error detection** with line highlighting
-
-### 🎨 CSS Minifier
-**URL:** [https://www.konverter-online.com/css-minifier](https://www.konverter-online.com/css-minifier)
-
-Optimize CSS for production:
-- **Remove comments** and unnecessary whitespace
-- **Compress selectors** and properties
-- **Maintain functionality** while reducing size
-- **Real-time size comparison**
-- **Download optimized CSS**
-
-### 🔐 Base64 Converter
-**URL:** [https://www.konverter-online.com/base64-converter](https://www.konverter-online.com/base64-converter)
-
-Encode and decode Base64 data:
-- **Text to Base64** encoding
-- **Base64 to text** decoding
-- **File to Base64** conversion
-- **Image encoding** support
-- **URL-safe encoding** options
-
-### 🎨 Color Generator
-**URL:** [https://www.konverter-online.com/color-generator](https://www.konverter-online.com/color-generator)
-
-Extract beautiful color palettes:
-- **Image upload** for color extraction
-- **Multiple color formats** (HEX, RGB, HSL)
-- **Color palette generation**
-- **Color scheme suggestions**
-- **Contrast analysis**
-
-### 🔐 Password Generator
-**URL:** [https://www.konverter-online.com/password-generator](https://www.konverter-online.com/password-generator)
-
-Generate secure passwords with advanced analysis:
-- **Customizable length** (4-64 characters)
-- **Character type selection** (uppercase, lowercase, numbers, symbols)
-- **Real-time strength analysis**
-- **Entropy calculation**
-- **Crack time estimation**
-- **Exclude similar/ambiguous characters**
-
-### 📱 QR Code Generator
-**URL:** [https://www.konverter-online.com/qr-generator](https://www.konverter-online.com/qr-generator)
-
-Create custom QR codes:
-- **Multiple QR types** (URL, text, email, phone, WiFi)
-- **Custom colors** and styling
-- **Logo integration** in center
-- **Adjustable size** and margins
-- **High-resolution PNG download**
-- **Error correction support**
-
-### 🔗 URL Shortener
-**URL:** [https://www.konverter-online.com/url-shortener](https://www.konverter-online.com/url-shortener)
-
-Shorten URLs with advanced features:
-- **Custom short URLs**
-- **QR code generation**
-- **Click tracking** and analytics
-- **Social media sharing**
-- **Copy to clipboard**
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/coronasco/konverter.git
-
-# Navigate to the project directory
-cd konverter
-
-# Install dependencies
-npm install
-
-# Run the development server
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+Open `http://localhost:3000`. To review the actual production build:
 
-### Build for Production
-
-```bash
-# Build the application
+```sh
 npm run build
-
-# Start the production server
-npm start
+npm run start
 ```
 
----
+No secret keys are needed for local conversions. URL shortening requires an outgoing connection to TinyURL. The app does not fetch files on behalf of arbitrary user-provided hosts. A palette image URL is requested directly by the browser and must support CORS.
 
-## 🛠️ Tech Stack
+## Verification
 
-- **[Next.js 14](https://nextjs.org/)** - React framework with App Router
-- **[TypeScript](https://www.typescriptlang.org/)** - Type-safe JavaScript
-- **[Tailwind CSS](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[shadcn/ui](https://ui.shadcn.com/)** - Re-usable UI components
-- **[Lucide React](https://lucide.dev/)** - Beautiful icons
-- **[React Dropzone](https://react-dropzone.js.org/)** - File upload handling
-- **[QRCode.react](https://github.com/zpao/qrcode.react)** - QR code generation
-- **[SVGO](https://github.com/svg/svgo)** - SVG optimization
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium webkit
+```
 
----
+In one terminal run `npm run start`; in another:
 
-## 📊 Performance & SEO
+```sh
+npm run test:e2e -- --project=chromium
+npm run test:e2e -- --project=webkit
+npm run audit:routes -- --origin=http://localhost:3000 --out=docs/audits/routes-after.json
+```
 
-- **100% SEO optimized** with structured data
-- **Server-side rendering** for better performance
-- **Automatic sitemap generation**
-- **Robots.txt** configuration
-- **Meta tags** for social media sharing
-- **Google Analytics** integration
-- **Fast loading times** with optimized assets
+The project also provides a runner that starts and stops the production server in the same process environment:
 
----
+```sh
+node scripts/run-browser-checks.mjs --project=chromium
+```
 
-## 🤝 Contributing
+On compatible Linux CI hosts where the normal Playwright Chromium download is unavailable, the tested npm-packaged Chromium fallback can be used:
 
-We welcome contributions! Here's how you can help:
+```sh
+USE_BUNDLED_CHROMIUM=1 node scripts/run-browser-checks.mjs --project=chromium
+```
 
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
+This fallback does not represent Safari testing. WebKit requires its normal host libraries. Test fixtures never need real user data. The live TinyURL test was performed once; routine tests mock provider errors and do not create external links.
 
-### Development Guidelines
-- Follow TypeScript best practices
-- Use Tailwind CSS for styling
-- Add proper error handling
-- Include responsive design
-- Test on multiple browsers
+The verification workflow also runs the production build and both browser projects on a GitHub-hosted runner, with the required WebKit system libraries. Check the actual run result before treating WebKit as verified. Evidence is retained as a workflow artifact for14 days.
 
----
+## Data and privacy
 
-## 📄 License
+Conversions run in the browser. Time Tracker stores records on the current hostname and preserves the legacy `timeTrackerSessions` key during migration. Export a JSON backup before changing browsers, clearing storage, or reviewing records on a different hostname. A preview deployment has separate browser storage from production.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+The existing GA and AdSense property identifiers are retained. Optional analytics / advertising are gated by consent and the production hostname; local and preview builds do not load them. Events allow only fixed technical categories. URL Shortener explicitly sends the destination URL to TinyURL through `/api/shorten`. See `/privacy` for the public explanation and [the analytics contract](docs/ANALYTICS.md) for account settings still requiring verification.
 
----
+## Deployment
 
-## 🙏 Acknowledgments
+Keep the existing GitHub → Vercel project and domain configuration. Review the rebuild branch in a preview deployment before merging to the production branch. Set `VERCEL_ENV=preview` automatically through Vercel, or `DEPLOY_ENV=preview` and `NEXT_PUBLIC_DEPLOY_ENV=preview` when building another preview environment. Preview metadata and response headers use `noindex`; the production build remains indexable.
 
-- **Next.js team** for the amazing framework
-- **Tailwind CSS** for the utility-first approach
-- **shadcn/ui** for the beautiful components
-- **Vercel** for hosting and deployment
-- **The open-source community** for inspiration and tools
-
----
-
-## 📞 Contact & Support
-
-- **Website:** [https://www.konverter-online.com](https://www.konverter-online.com)
-- **GitHub:** [https://github.com/coronasco/konverter](https://github.com/coronasco/konverter)
-- **Issues:** [GitHub Issues](https://github.com/coronasco/konverter/issues)
-
----
-
-<div align="center">
-
-**Made with ❤️ for the developer community**
-
-[![Star on GitHub](https://img.shields.io/github/stars/coronasco/konverter?style=social)](https://github.com/coronasco/konverter)
-[![Follow on GitHub](https://img.shields.io/github/followers/coronasco?style=social)](https://github.com/coronasco)
-
-</div>
+The known pre-rebuild source revision is `47a20cd759c2b6c3d47ff136669f9b115a095fdd`. Restoring a deployed Vercel artifact is preferable to rebuilding an old dependency set. Full release and rollback instructions are in [DEPLOYMENT.md](docs/DEPLOYMENT.md).

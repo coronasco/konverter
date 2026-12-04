@@ -1,276 +1,90 @@
 'use client'
 
-import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Copy, Check, FileText, Minus, CheckCircle, ArrowRight } from 'lucide-react'
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { tomorrow } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowDownToLine, Braces, Copy, FileUp, Play, RotateCcw, Search } from 'lucide-react'
+import { copyText, downloadBlob, byteLength } from '@/lib/studio'
+import { trackEvent } from '@/lib/analytics'
+import { runCodeJob } from '@/lib/local-code-job'
+import type { JsonAction, JsonResult } from '@/lib/json-engine'
 
+const EXAMPLE = '{"project":"Konverter","ready":true,"versions":[1,2,3],"message":"Salut, România 👋","settings":{"theme":"emerald","spacing":8}}'
 export default function JsonFormatter() {
   const [input, setInput] = useState('')
-  const [output, setOutput] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const [result, setResult] = useState<JsonResult | null>(null)
+  const [error, setError] = useState('')
+  const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [indent, setIndent] = useState(2)
+  const [sortKeys, setSortKeys] = useState(false)
+  const [view, setView] = useState<'code' | 'structure'>('code')
+  const [pane, setPane] = useState('input')
+  const [query, setQuery] = useState('')
   const [copied, setCopied] = useState(false)
-  const [outputMode, setOutputMode] = useState<'json' | 'yaml'>('json')
-
-  const validateJson = (jsonString: string): boolean => {
+  const active = useRef<AbortController | null>(null)
+  const outputRef = useRef<HTMLTextAreaElement>(null)
+  const example = useRef(false)
+  useEffect(() => () => active.current?.abort(), [])
+  function invalidate() { active.current?.abort(); active.current = null; setBusy(false); setResult(null); setError(''); setStatus(''); setCopied(false) }
+  function update(value: string) { invalidate(); setInput(value); example.current = false }
+  async function run(action: JsonAction) {
+    active.current?.abort()
+    const controller = new AbortController(); active.current = controller
+    setBusy(true); setError(''); setResult(null); setStatus(''); setCopied(false)
     try {
-      JSON.parse(jsonString)
-      return true
-    } catch {
-      return false
-    }
+      const next = await runCodeJob<JsonResult>({ kind: 'json', input, action, options: { indent, sortKeys } }, controller.signal)
+      if (active.current !== controller) return
+      setResult(next); setPane('output')
+      setStatus(action === 'validate' ? 'Valid JSON. Original values preserved.' : `${next.format.toUpperCase()} is ready. Original numeric values preserved.`)
+      trackEvent('tool_start', { tool_id: 'json-formatter', action, input_kind: example.current ? 'example' : 'text' })
+      trackEvent('conversion_success', { tool_id: 'json-formatter', action, output_format: next.format, input_kind: example.current ? 'example' : 'text' })
+    } catch (issue) {
+      if (controller.signal.aborted) return
+      setError(issue instanceof Error ? issue.message : 'JSON processing failed.')
+      trackEvent('tool_error', { tool_id: 'json-formatter', error_code: 'invalid_input' })
+    } finally { if (active.current === controller) setBusy(false) }
   }
-
-  const beautifyJson = () => {
-    if (!input.trim()) {
-      setError('Please enter some JSON')
-      return
-    }
-
-    try {
-      const parsed = JSON.parse(input)
-      const beautified = JSON.stringify(parsed, null, 2)
-      setOutput(beautified)
-      setError(null)
-      setOutputMode('json')
-    } catch {
-      setError('Invalid JSON format')
-    }
+  async function upload(file?: File) {
+    if (!file) return
+    invalidate()
+    if (file.size > 2 * 1024 * 1024) { setError('Choose a JSON file smaller than 2 MB.'); return }
+    try { update(new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())) }
+    catch { setError('The file could not be read as UTF-8 text.'); }
   }
-
-  const minifyJson = () => {
-    if (!input.trim()) {
-      setError('Please enter some JSON')
-      return
-    }
-
-    try {
-      const parsed = JSON.parse(input)
-      const minified = JSON.stringify(parsed)
-      setOutput(minified)
-      setError(null)
-      setOutputMode('json')
-    } catch {
-      setError('Invalid JSON format')
-    }
+  const matches = query && result ? result.output.split(query).length - 1 : 0
+  function findNext() {
+    const textarea = outputRef.current
+    if (!textarea || !result || !query) return
+    const start = result.output.indexOf(query, textarea.selectionEnd)
+    const index = start >= 0 ? start : result.output.indexOf(query)
+    if (index >= 0) { textarea.focus(); textarea.setSelectionRange(index, index + query.length) }
   }
-
-  const validateJsonInput = () => {
-    if (!input.trim()) {
-      setError('Please enter some JSON')
-      return
-    }
-
-    if (validateJson(input)) {
-      setError(null)
-      setOutput('✅ Valid JSON!')
-      setOutputMode('json')
-    } else {
-      setError('❌ Invalid JSON format')
-    }
-  }
-
-  const convertToYaml = () => {
-    if (!input.trim()) {
-      setError('Please enter some JSON')
-      return
-    }
-
-    try {
-      const parsed = JSON.parse(input)
-      const yaml = jsonToYaml(parsed)
-      setOutput(yaml)
-      setError(null)
-      setOutputMode('yaml')
-    } catch {
-      setError('Invalid JSON format')
-    }
-  }
-
-  const jsonToYaml = (obj: unknown, indent: number = 0): string => {
-    const spaces = '  '.repeat(indent)
-    let yaml = ''
-
-    if (Array.isArray(obj)) {
-      obj.forEach((item) => {
-        if (typeof item === 'object' && item !== null) {
-          yaml += `${spaces}- ${jsonToYaml(item, indent + 1)}`
-        } else {
-          yaml += `${spaces}- ${item}\n`
-        }
-      })
-    } else if (typeof obj === 'object' && obj !== null) {
-      Object.entries(obj as Record<string, unknown>).forEach(([key, value]) => {
-        if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-          yaml += `${spaces}${key}:\n${jsonToYaml(value, indent + 1)}`
-        } else if (Array.isArray(value)) {
-          yaml += `${spaces}${key}:\n${jsonToYaml(value, indent + 1)}`
-        } else {
-          yaml += `${spaces}${key}: ${value}\n`
-        }
-      })
-    }
-
-    return yaml
-  }
-
-  const copyToClipboard = async () => {
-    try {
-      await navigator.clipboard.writeText(output)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch (err) {
-      console.error('Failed to copy text: ', err)
-    }
-  }
-
-  const clearAll = () => {
-    setInput('')
-    setOutput('')
-    setError(null)
-    setCopied(false)
-  }
-
-  return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Input Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <FileText className="h-5 w-5" />
-              Input JSON
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Textarea
-              placeholder='{ "example": "value", "array": [1, 2, 3], "nested": { "key": "value" } }'
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              className="min-h-[300px] font-mono text-sm"
-            />
-            
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={beautifyJson} className="flex items-center gap-2">
-                <FileText className="h-4 w-4" />
-                Beautify
-              </Button>
-              <Button onClick={minifyJson} variant="outline" className="flex items-center gap-2">
-                <Minus className="h-4 w-4" />
-                Minify
-              </Button>
-              <Button onClick={validateJsonInput} variant="outline" className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4" />
-                Validate
-              </Button>
-              <Button onClick={convertToYaml} variant="outline" className="flex items-center gap-2">
-                <ArrowRight className="h-4 w-4" />
-                Convert to YAML
-              </Button>
-              <Button onClick={clearAll} variant="ghost" size="sm">
-                Clear All
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Output Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <FileText className="h-5 w-5" />
-                Output
-                {outputMode === 'yaml' && <span className="text-sm text-blue-600">(YAML)</span>}
-              </span>
-              {output && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={copyToClipboard}
-                  className="flex items-center gap-2"
-                >
-                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                  {copied ? 'Copied!' : 'Copy'}
-                </Button>
-              )}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {error && (
-              <Alert variant="destructive" className="mb-4">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
-            
-            {output && !error && (
-              <div className="bg-gray-900 rounded-lg overflow-hidden">
-                <SyntaxHighlighter
-                  language={outputMode === 'yaml' ? 'yaml' : 'json'}
-                  style={tomorrow}
-                  customStyle={{
-                    margin: 0,
-                    padding: '1rem',
-                    fontSize: '0.875rem',
-                    minHeight: '300px'
-                  }}
-                >
-                  {output}
-                </SyntaxHighlighter>
-              </div>
-            )}
-            
-            {!output && !error && (
-              <div className="min-h-[300px] bg-muted/50 rounded-lg flex items-center justify-center">
-                <p className="text-muted-foreground">Output will appear here...</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Features */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <FileText className="h-6 w-6 text-blue-600" />
-              <h3 className="font-semibold">Beautify</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Format your JSON with proper indentation and spacing for better readability.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <Minus className="h-6 w-6 text-green-600" />
-              <h3 className="font-semibold">Minify</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Remove all unnecessary whitespace to create compact JSON for production use.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <ArrowRight className="h-6 w-6 text-purple-600" />
-              <h3 className="font-semibold">Convert</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Convert JSON to YAML format for configuration files and documentation.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+  return <div className="tool-workspace">
+    <div className="mobile-pane-tabs" role="group" aria-label="JSON workspace">
+      {['input', 'output'].map(value => <button key={value} type="button" aria-pressed={pane === value} onClick={() => setPane(value)}>{value === 'input' ? 'Input' : 'Result'}</button>)}
     </div>
-  )
+    <div className="workbench" data-mobile-pane={pane}>
+      <section className="panel" data-pane="input" aria-labelledby="json-input-title">
+        <div className="panel-header"><h2 id="json-input-title"><Braces size={17} /> JSON input</h2><button className="button button-quiet" type="button" onClick={() => { update(EXAMPLE); example.current = true }}>Load example</button></div>
+        <div className="panel-body">
+          <label className="sr-only" htmlFor="json-input">JSON source</label>
+          <textarea id="json-input" className="code-editor" spellCheck={false} autoComplete="off" value={input} onChange={event => update(event.target.value)} placeholder={'{\n  "your": "data"\n}'} />
+          <div className="toolbar"><label className="button button-quiet file-button"><FileUp size={16} /> Upload JSON<input type="file" accept=".json,application/json,text/plain" aria-label="Upload JSON file" onChange={event => { void upload(event.target.files?.[0]); event.target.value = '' }} /></label><span className="help-text">{byteLength(input).toLocaleString()} bytes · up to 2 MB</span></div>
+          <div className="form-grid"><label className="field" htmlFor="json-indent">Indentation<select id="json-indent" value={indent} onChange={event => { invalidate(); setIndent(Number(event.target.value)) }}><option value={2}>2 spaces</option><option value={4}>4 spaces</option></select></label><label className="check-field"><input type="checkbox" checked={sortKeys} onChange={event => { invalidate(); setSortKeys(event.target.checked) }} /> Sort object keys</label></div>
+          <div className="toolbar"><button className="button button-primary" disabled={busy} onClick={() => void run('format')}><Play size={16} /> Format JSON</button><button className="button" disabled={busy} onClick={() => void run('minify')}>Minify</button><button className="button" disabled={busy} onClick={() => void run('validate')}>Validate</button><button className="button" disabled={busy} onClick={() => void run('yaml')}>JSON → YAML</button><button className="button button-quiet" onClick={() => update('')}><RotateCcw size={15} /> Reset</button></div>
+        </div>
+      </section>
+      <section className="panel" data-pane="output" aria-labelledby="json-output-title">
+        <div className="panel-header"><h2 id="json-output-title">{result?.format === 'yaml' ? 'YAML result' : 'JSON result'}</h2><div className="toolbar"><button className="button button-quiet" aria-pressed={view === 'code'} onClick={() => setView('code')}>Code</button><button className="button button-quiet" aria-pressed={view === 'structure'} onClick={() => setView('structure')}>Structure</button></div></div>
+        <div className="panel-body">
+          {view === 'code' ? <><label className="sr-only" htmlFor="json-output">Formatted output</label><textarea ref={outputRef} id="json-output" className="code-editor output-code" spellCheck={false} readOnly value={result?.output || ''} placeholder="Your verified result will appear here." /><div className="toolbar"><label className="search-field"><Search size={16} /><input aria-label="Find in JSON result" value={query} onChange={event => setQuery(event.target.value)} placeholder="Find in result" /></label><button className="button button-quiet" disabled={!matches} onClick={findNext}>Find next</button>{query && <span className="help-text">{matches} matches</span>}</div></> : <div className="structure-view">{result ? <><p className="help-text">{result.nodeCount} values. Showing the first {result.structure.length}; values are truncated in this outline.</p><ol>{result.structure.map((row, i) => <li key={i}><code title={row.path}>{row.path}</code><span>{row.type}</span><code>{row.value}</code></li>)}</ol></> : <p className="empty-state">Process a JSON document to inspect its structure.</p>}</div>}
+          <div className="toolbar"><button className="button" disabled={!result} onClick={async () => { if (result) { const ok = await copyText(result.output, 'json-formatter', result.format); setCopied(ok); setError(ok ? '' : 'Clipboard access was denied. Select the result and copy it manually.') } }}><Copy size={16} />{copied ? 'Copied' : `Copy ${result?.format.toUpperCase() || 'JSON'}`}</button><button className="button" disabled={!result} onClick={() => { if (result) downloadBlob(new Blob([result.output], { type: result.format === 'yaml' ? 'application/yaml;charset=utf-8' : 'application/json;charset=utf-8' }), `formatted.${result.format === 'yaml' ? 'yaml' : 'json'}`, 'json-formatter', result.format) }}><ArrowDownToLine size={16} /> Download</button>{result && <span className="help-text">{byteLength(result.output).toLocaleString()} bytes</span>}</div>
+        </div>
+      </section>
+    </div>
+    {busy && <div className="status" role="status">Processing locally… <button className="button button-quiet" onClick={() => { invalidate(); setStatus('Operation cancelled. Your input is preserved.') }}>Cancel</button></div>}
+    {error && <div className="status status-error" role="alert">{error}</div>}
+    {status && <div className="status" role="status">{status}</div>}
+    {result?.warnings.map(warning => <p className="status status-warning" key={warning}>{warning}</p>)}
+    <p className="help-text">Strict JSON · 128 nesting levels · formatting preserves large numbers and duplicate keys. YAML conversion stops if it would lose values. Everything stays in this browser.</p>
+  </div>
 }

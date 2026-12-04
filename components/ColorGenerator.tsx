@@ -1,369 +1,100 @@
 'use client'
+/* eslint-disable @next/next/no-img-element -- Local image previews must stay in the browser. */
 
-import { useState, useCallback } from 'react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Copy, Check, Upload, Link as LinkIcon, Palette } from 'lucide-react'
-import { useDropzone } from 'react-dropzone'
-import Image from 'next/image'
+import { useEffect, useRef, useState } from 'react'
+import { contrastRatio, ExtractedColor, paletteCss } from '@/lib/color-engine'
+import { copyText, downloadBlob } from '@/lib/studio'
+import { trackEvent } from '@/lib/analytics'
 
-interface Color {
-  hex: string
-  rgb: string
-  percentage: number
-}
+const SAMPLE = `data:image/svg+xml;charset=utf-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480"><rect width="720" height="480" fill="#e9f1e8"/><rect x="80" y="80" width="360" height="320" rx="160" fill="#087f5b"/><circle cx="510" cy="240" r="130" fill="#f2bd66"/></svg>')}`
 
 export default function ColorGenerator() {
-  const [colors, setColors] = useState<Color[]>([])
-  const [imageUrl, setImageUrl] = useState('')
-  const [imageSrc, setImageSrc] = useState('')
-  const [copied, setCopied] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const [source, setSource] = useState('')
+  const [remoteUrl, setRemoteUrl] = useState('')
+  const [count, setCount] = useState(6)
+  const [matte, setMatte] = useState('#ffffff')
+  const [colors, setColors] = useState<ExtractedColor[]>([])
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [format, setFormat] = useState<'hex' | 'rgb' | 'hsl'>('hex')
+  const [pair, setPair] = useState<[number, number]>([0, 1])
+  const [dimensions, setDimensions] = useState('')
+  const sequence = useRef(0), objectUrl = useRef(''), worker = useRef<Worker | null>(null)
 
-  const rgbToHex = useCallback((r: number, g: number, b: number): string => {
-    return '#' + [r, g, b].map(x => {
-      const hex = x.toString(16)
-      return hex.length === 1 ? '0' + hex : hex
-    }).join('')
-  }, [])
-
-  const extractColorsFromImage = useCallback((src: string) => {
-    const img = new window.Image()
-    img.crossOrigin = 'anonymous'
-    
-    img.onload = () => {
-      const canvas = document.createElement('canvas')
-      const ctx = canvas.getContext('2d')
-      
-      if (!ctx) return
-      
-      canvas.width = img.width
-      canvas.height = img.height
-      ctx.drawImage(img, 0, 0)
-      
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height)
-      const pixels = imageData.data
-      
-      const colorMap = new Map<string, number>()
-      
-      // Sample every 4th pixel for better coverage (RGB + Alpha)
-      for (let i = 0; i < pixels.length; i += 4) {
-        const r = pixels[i]
-        const g = pixels[i + 1]
-        const b = pixels[i + 2]
-        const a = pixels[i + 3]
-        
-        // Skip transparent pixels
-        if (a < 128) continue
-        
-        // Group similar colors by rounding to reduce noise
-        // Use smaller rounding for more precision
-        const roundedR = Math.round(r / 5) * 5
-        const roundedG = Math.round(g / 5) * 5
-        const roundedB = Math.round(b / 5) * 5
-        
-        const key = `${roundedR},${roundedG},${roundedB}`
-        colorMap.set(key, (colorMap.get(key) || 0) + 1)
-      }
-      
-      // Sort by frequency and get top 8 colors
-      const sortedColors = Array.from(colorMap.entries())
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 8)
-      
-      const totalSampledPixels = sortedColors.reduce((sum, [, count]) => sum + count, 0)
-      
-      const extractedColors: Color[] = sortedColors.map(([rgb, count]) => {
-        const [r, g, b] = rgb.split(',').map(Number)
-        const hex = rgbToHex(r, g, b)
-        // Calculate percentage based on actual pixel count
-        const percentage = Math.round((count / totalSampledPixels) * 100)
-        
-        return {
-          hex,
-          rgb: `${r}, ${g}, ${b}`,
-          percentage
-        }
-      })
-      
-      setColors(extractedColors)
-      setIsLoading(false)
-    }
-    
-    img.onerror = () => {
-      setIsLoading(false)
-      console.error('Failed to load image')
-    }
-    
-    img.src = src
-  }, [rgbToHex])
-
-  const onDrop = useCallback((acceptedFiles: File[]) => {
-    const file = acceptedFiles[0]
-    if (file) {
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        const result = e.target?.result as string
-        setImageSrc(result)
-        extractColorsFromImage(result)
-      }
-      reader.readAsDataURL(file)
-    }
-  }, [extractColorsFromImage])
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    onDrop,
-    accept: {
-      'image/*': ['.jpeg', '.jpg', '.png', '.gif', '.webp']
-    },
-    multiple: false
-  })
-
-  const loadImageFromUrl = useCallback(() => {
-    if (!imageUrl.trim()) return
-    
-    setIsLoading(true)
-    setImageSrc(imageUrl)
-    extractColorsFromImage(imageUrl)
-  }, [imageUrl, extractColorsFromImage])
-
-  const copyPalette = useCallback(async () => {
-    if (colors.length === 0) return
-    
-    const cssVariables = colors.map((color, index) => 
-      `--color-${index + 1}: ${color.hex}; /* ${color.rgb} */`
-    ).join('\n  ')
-    
-    const cssCode = `/* Color Palette */\n:root {\n  ${cssVariables}\n}`
-    
+  useEffect(() => () => { sequence.current++; worker.current?.terminate(); if (objectUrl.current) URL.revokeObjectURL(objectUrl.current) }, [])
+  const invalidate = () => { sequence.current++; worker.current?.terminate(); worker.current = null; setBusy(false); setColors([]); setError(''); setMessage('') }
+  const chooseSource = (src: string) => { invalidate(); if (objectUrl.current) { URL.revokeObjectURL(objectUrl.current); objectUrl.current = '' } setSource(src); setDimensions('') }
+  const upload = (file?: File) => {
+    if (!file) return
+    invalidate()
+    if (!/^image\/(png|jpeg|webp|gif|avif|bmp)$/.test(file.type)) { setError('Choose a PNG, JPEG, WebP, GIF, AVIF or BMP image.'); return }
+    if (file.size > 20 * 1024 * 1024) { setError('Choose an image smaller than 20 MB.'); return }
+    if (objectUrl.current) URL.revokeObjectURL(objectUrl.current)
+    objectUrl.current = URL.createObjectURL(file)
+    setSource(objectUrl.current); setDimensions('')
+  }
+  const extract = async () => {
+    if (!source) { setError('Choose an image or load the sample first.'); return }
+    invalidate()
+    const operation = sequence.current
+    setBusy(true)
+    trackEvent('tool_start', { tool_id: 'color-generator', action: 'extract', input_kind: source === SAMPLE ? 'example' : 'image' })
     try {
-      await navigator.clipboard.writeText(cssCode)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch (err) {
-      console.error('Failed to copy palette: ', err)
-    }
-  }, [colors])
-
-  const clearAll = useCallback(() => {
-    setColors([])
-    setImageUrl('')
-    setImageSrc('')
-    setCopied(false)
-  }, [])
-
-  return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Input Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Upload className="h-5 w-5" />
-              Upload Image
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div
-              {...getRootProps()}
-              className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors ${
-                isDragActive 
-                  ? 'border-purple-500 bg-purple-50 dark:bg-purple-950/20' 
-                  : 'border-gray-300 hover:border-gray-400'
-              }`}
-            >
-              <input {...getInputProps()} />
-              <Upload className="h-12 w-12 mx-auto mb-4 text-gray-400" />
-              {isDragActive ? (
-                <p className="text-purple-600">Drop the image here...</p>
-              ) : (
-                <div>
-                  <p className="text-lg font-medium mb-2">Drag & drop an image here</p>
-                  <p className="text-sm text-muted-foreground">or click to select a file</p>
-                  <p className="text-xs text-muted-foreground mt-2">Supports: JPG, PNG, GIF, WebP</p>
-                </div>
-              )}
-            </div>
-
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <LinkIcon className="h-5 w-5 text-gray-400" />
-              </div>
-              <Input
-                type="url"
-                placeholder="Or enter image URL..."
-                value={imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                className="pl-10"
-              />
-            </div>
-            
-            <Button 
-              onClick={loadImageFromUrl} 
-              disabled={!imageUrl.trim() || isLoading}
-              className="w-full"
-            >
-              {isLoading ? 'Loading...' : 'Load from URL'}
-            </Button>
-
-            <Button onClick={clearAll} variant="ghost" size="sm" className="w-full">
-              Clear All
-            </Button>
-          </CardContent>
-        </Card>
-
-        {/* Preview Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <Palette className="h-5 w-5" />
-                Image Preview
-              </span>
-              {colors.length > 0 && (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={copyPalette}
-                  className="flex items-center gap-2"
-                >
-                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                  {copied ? 'Copied!' : 'Copy Palette'}
-                </Button>
-              )}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            {imageSrc ? (
-              <div className="space-y-4">
-                <div className="relative">
-                  <Image
-                    src={imageSrc}
-                    alt="Uploaded image"
-                    width={400}
-                    height={200}
-                    className="w-full h-48 object-cover rounded-lg"
-                  />
-                  {isLoading && (
-                    <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center">
-                      <div className="text-white">Extracting colors...</div>
-                    </div>
-                  )}
-                </div>
-                
-                {colors.length > 0 && (
-                  <div className="space-y-3">
-                    <h4 className="font-semibold">Extracted Colors</h4>
-                    <div className="grid grid-cols-1 gap-3">
-                      {colors.map((color, index) => (
-                        <div
-                          key={index}
-                          className="flex items-center gap-3 p-3 rounded-lg border"
-                        >
-                          <div
-                            className="w-12 h-12 rounded-lg border-2 border-white shadow-lg"
-                            style={{ backgroundColor: color.hex }}
-                          />
-                          <div className="flex-1">
-                            <div className="font-mono text-sm">
-                              <div className="font-semibold">{color.hex}</div>
-                              <div className="text-muted-foreground">rgb({color.rgb})</div>
-                            </div>
-                          </div>
-                          <div className="text-right text-sm text-muted-foreground">
-                            {color.percentage}%
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="h-48 bg-muted/50 rounded-lg flex items-center justify-center">
-                <p className="text-muted-foreground">Image preview will appear here...</p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+      const img = new Image()
+      if (/^https?:/.test(source)) img.crossOrigin = 'anonymous'
+      await new Promise<void>((resolve, reject) => { img.onload = () => resolve(); img.onerror = () => reject(new Error('Could not read the image. Remote images must allow cross-origin access; download the image and upload it instead.')); img.src = source })
+      if (operation !== sequence.current) return
+      if (img.naturalWidth * img.naturalHeight > 40000000) throw new Error('This image exceeds 40 megapixels. Resize it before extracting colors.')
+      const scale = Math.min(1, 256 / Math.max(img.naturalWidth, img.naturalHeight))
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(img.naturalHeight * scale))
+      const context = canvas.getContext('2d', { willReadFrequently: true })
+      if (!context) throw new Error('Image processing is unavailable in this browser.')
+      context.drawImage(img, 0, 0, canvas.width, canvas.height)
+      let pixels: Uint8ClampedArray
+      try { pixels = context.getImageData(0, 0, canvas.width, canvas.height).data } catch { throw new Error('This image blocks cross-origin pixel access. Download it and use the file picker.') }
+      const matteRgb = [1, 3, 5].map(i => parseInt(matte.slice(i, i + 2), 16))
+      const next = await new Promise<ExtractedColor[]>((resolve, reject) => {
+        const job = new Worker(new URL('../lib/color.worker.ts', import.meta.url))
+        worker.current = job
+        job.onmessage = event => { job.terminate(); worker.current = null; if (event.data.error) reject(new Error(event.data.error)); else resolve(event.data.colors) }
+        job.onerror = () => { job.terminate(); worker.current = null; reject(new Error('Color processing could not start. Reload the page and try again.')) }
+        job.postMessage({ pixels, count, matte: matteRgb }, [pixels.buffer])
+      })
+      if (operation !== sequence.current) return
+      setColors(next); setPair([0, Math.min(1, next.length - 1)]); setDimensions(`${img.naturalWidth} × ${img.naturalHeight} px · analyzed at ${canvas.width} × ${canvas.height}`)
+      setMessage(`${next.length} distinct ${next.length === 1 ? 'color' : 'colors'} extracted.`)
+      trackEvent('conversion_success', { tool_id: 'color-generator', action: 'extract', output_format: 'json' })
+    } catch (e) {
+      if (operation === sequence.current) { setError(e instanceof Error ? e.message : 'The image could not be processed.'); trackEvent('tool_error', { tool_id: 'color-generator', error_code: 'conversion_failed' }) }
+    } finally { if (operation === sequence.current) setBusy(false) }
+  }
+  const copy = async (value: string, output: string) => { const ok = await copyText(value, 'color-generator', output); setMessage(ok ? 'Copied to clipboard.' : 'Clipboard unavailable. Select and copy the output manually.'); }
+  const contrast = colors[pair[0]] && colors[pair[1]] ? contrastRatio(colors[pair[0]].hex, colors[pair[1]].hex) : 0
+  return <div className="workbench">
+    <section className="panel">
+      <div className="panel-header"><h2>Source image</h2><button className="button button-quiet" onClick={() => chooseSource(SAMPLE)}>Load sample</button></div>
+      <div className="panel-body">
+        <label className="field" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); upload(e.dataTransfer.files[0]) }}>Upload or drop an image<input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,image/bmp" onChange={e => upload(e.target.files?.[0])}/></label>
+        <details><summary>Load an image from a URL</summary><div className="field"><label htmlFor="palette-url">Public image URL</label><input id="palette-url" type="url" value={remoteUrl} onChange={e => setRemoteUrl(e.target.value)} placeholder="https://example.com/image.png"/><button className="button" onClick={() => { try { const u = new URL(remoteUrl); if (!['http:', 'https:'].includes(u.protocol)) throw new Error(); chooseSource(u.href) } catch { setError('Enter an HTTP or HTTPS image URL.') } }}>Load image URL</button><p className="help-text">Your browser requests this image from its host. The host must allow cross-origin image access.</p></div></details>
+        {source && <div style={{ minHeight: 180, display: 'grid', placeItems: 'center', background: matte, borderRadius: 12, overflow: 'hidden' }}><img src={source} alt="Image selected for palette extraction" style={{ maxWidth: '100%', maxHeight: 260, objectFit: 'contain' }}/></div>}
+        <div className="form-grid"><label className="field">Colors<select value={count} onChange={e => { invalidate(); setCount(Number(e.target.value)) }}>{Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}</select></label><label className="field">Transparency matte<input type="color" value={matte} onChange={e => { invalidate(); setMatte(e.target.value) }}/></label></div>
+        <p className="help-text">Transparent pixels are ignored. Partial transparency is composited onto your matte. Images are sampled to a maximum of 256 px per side; GIFs use their first frame. Up to 20 MB / 40 megapixels.</p>
+        <div className="toolbar"><button className="button button-primary" disabled={busy || !source} onClick={extract}>{busy ? 'Extracting colors…' : 'Extract palette'}</button>{busy ? <button className="button" onClick={invalidate}>Cancel</button> : <button className="button button-quiet" onClick={() => { chooseSource(''); setRemoteUrl('') }}>Reset</button>}</div>
+        {error && <p className="status status-error" role="alert">{error}</p>}
       </div>
-
-      {/* Color Palette Preview */}
-      {colors.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Palette className="h-5 w-5" />
-              Color Palette Preview
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {colors.map((color, index) => (
-                <div
-                  key={index}
-                  className="rounded-lg overflow-hidden border"
-                  style={{ backgroundColor: color.hex }}
-                >
-                  <div className="p-6 text-center">
-                    <div className="text-2xl font-bold mb-2">
-                      Color {index + 1}
-                    </div>
-                    <div className="space-y-2">
-                      <div className="bg-white/20 backdrop-blur-sm rounded px-3 py-2">
-                        <div className="font-mono text-sm font-bold">{color.hex}</div>
-                      </div>
-                      <div className="bg-white/20 backdrop-blur-sm rounded px-3 py-2">
-                        <div className="font-mono text-sm">rgb({color.rgb})</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Features */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <Upload className="h-6 w-6 text-purple-600" />
-              <h3 className="font-semibold">Upload Images</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Drag and drop images or click to upload. Supports JPG, PNG, GIF, and WebP formats.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <LinkIcon className="h-6 w-6 text-blue-600" />
-              <h3 className="font-semibold">URL Input</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Provide an image URL to extract colors from images hosted online.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <Copy className="h-6 w-6 text-green-600" />
-              <h3 className="font-semibold">CSS Variables</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Copy the generated color palette as CSS custom properties for easy use in your projects.
-            </p>
-          </CardContent>
-        </Card>
+    </section>
+    <section className="panel">
+      <div className="panel-header"><h2>Extracted palette</h2><label className="field" style={{ margin: 0 }}><span className="sr-only">Color format</span><select aria-label="Color format" value={format} onChange={e => setFormat(e.target.value as typeof format)}><option value="hex">HEX</option><option value="rgb">RGB</option><option value="hsl">HSL</option></select></label></div>
+      <div className="panel-body">
+        {colors.length ? <><div className="swatches" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(120px,1fr))', gap: 12 }}>{colors.map(color => <button key={color.hex} className="button" style={{ display: 'block', height: 'auto', padding: 8 }} onClick={() => copy(color[format], format)} aria-label={`Copy ${color[format]}`}><span style={{ display: 'block', background: color.hex, height: 80, borderRadius: 6, marginBottom: 8 }}/><code style={{ display: 'block', fontSize: 12, overflowWrap: 'anywhere' }}>{color[format]}</code><span className="help-text">{color.percentage}% of visible pixels</span></button>)}</div><p className="help-text">{dimensions}</p>
+          <div className="toolbar"><button className="button" onClick={() => copy(paletteCss(colors), 'css')}>Copy CSS</button><button className="button" onClick={() => downloadBlob(new Blob([paletteCss(colors)], { type: 'text/css;charset=utf-8' }), 'palette.css', 'color-generator', 'css')}>Download CSS</button><button className="button" onClick={() => downloadBlob(new Blob([JSON.stringify({ version: 1, method: 'weighted-median-cut', matte, colors }, null, 2)], { type: 'application/json' }), 'palette.json', 'color-generator', 'json')}>Download JSON</button></div>
+          <div className="form-grid"><label className="field">Text color<select value={pair[0]} onChange={e => setPair([Number(e.target.value), pair[1]])}>{colors.map((c, i) => <option key={c.hex} value={i}>{c.hex}</option>)}</select></label><label className="field">Background color<select value={pair[1]} onChange={e => setPair([pair[0], Number(e.target.value)])}>{colors.map((c, i) => <option key={c.hex} value={i}>{c.hex}</option>)}</select></label></div>
+          <div style={{ color: colors[pair[0]].hex, background: colors[pair[1]].hex, padding: 24, borderRadius: 10 }}><strong>Readable by design?</strong><p>Aa · The quick brown fox.</p></div><p className="help-text">Contrast {contrast.toFixed(2)}:1 · {contrast >= 4.5 ? 'Meets WCAG AA for normal text.' : contrast >= 3 ? 'Meets AA only for large text.' : 'Does not meet AA text contrast.'} This checks this pair, not the entire palette.</p>
+        </> : <div className="empty-state"><p>Find the colors in your image.</p><p className="help-text">Extract a palette to inspect, copy or export the result.</p></div>}
+        <p className="status" role="status">{message}</p>
       </div>
-    </div>
-  )
-} 
+    </section>
+  </div>
+}

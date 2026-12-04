@@ -1,243 +1,50 @@
 ---
 title: "Color Generator: Extract Beautiful Palettes from Images"
-description: "Learn how to extract color palettes from images, understand color theory, and create harmonious color schemes for your designs. Plus, discover my free online color generator tool."
+description: "Extract deterministic image palettes, account for transparency, export HEX/RGB/HSL values and evaluate specific contrast pairs."
 date: "2025-06-15"
 author: "Daniel"
-excerpt: "Master the art of color palette extraction from images, understand color theory principles, and create beautiful, harmonious color schemes for your web projects and designs."
+excerpt: "Extract deterministic image palettes, account for transparency, export HEX/RGB/HSL values and evaluate specific contrast pairs."
 category: "Design"
-readTime: "9 min read"
+readTime: "3 min read"
 tags: ["color", "palette", "generator", "design", "extraction"]
+modified: "2026-12-04"
 ---
 
-Finding the perfect color palette for a design project can be frustrating. I remember spending hours trying to match colors from inspiration images, manually picking colors pixel by pixel. That's why I built the [Color Generator](https://www.konverter-online.com/color-generator) - to make color extraction as simple as uploading an image.
+A palette extracted from an image describes the image's colors. It does not automatically identify a brand system or produce accessible text combinations. The [Color Generator](/color-generator) provides representative colors and their sampled proportions, then lets you inspect individual values and contrast pairs.
 
-## Why Extract Colors from Images?
+## Start with a known-color image
 
-Color extraction is essential for designers and developers:
+An image split between solid red and solid blue is a better first check than a photograph. Extracting up to eight colors from a two-color source should return two distinct colors, not invent six extra swatches. A monochrome source should produce one.
 
-- **Brand consistency** - Match colors from logos and brand materials
-- **Design inspiration** - Use colors from beautiful photos
-- **CSS development** - Generate color variables for web projects
-- **UI/UX design** - Create cohesive color schemes
-- **Art and photography** - Analyze color composition
+Upload a PNG, JPEG, WebP, GIF, AVIF or BMP supported by your browser, or load the sample. Choose between one and twelve colors and select a transparency matte. Then choose **Extract palette**. Changes to the image or extraction settings invalidate the old palette so that an export cannot silently describe different settings.
 
-## How the Color Generator Works
+## Understand the sampling and clustering
 
-The [Color Generator](https://www.konverter-online.com/color-generator) uses advanced algorithms to analyze your images:
+The image is sampled at a maximum of 256 pixels per side. A deterministic weighted median-cut algorithm groups sampled colors and reports representative values. It runs in a worker to keep the controls responsive. Repeating the operation with the same decoded pixels and settings produces the same result.
 
-1. **Upload an image** - Drag and drop or provide a URL
-2. **Automatic analysis** - The tool scans every pixel
-3. **Color extraction** - Identifies dominant colors
-4. **Palette generation** - Creates a cohesive color scheme
-5. **CSS export** - Get ready-to-use color variables
+Photographs contain many subtly different colors. A six-color result summarizes those colors; it is not a list of the six exact pixels with the highest frequency. Downsampling can also introduce blended edge colors. For exact brand values, use the original design specifications when available.
 
-Everything happens in your browser, so your images never leave your device.
+Inputs are limited to 20 MB and 40 megapixels. Animated GIFs use a decoded frame rather than analyzing an entire animation. A fully transparent image produces an explanatory error because it has no visible palette.
 
-## Step-by-Step Guide to Color Extraction
+## Transparency changes the result
 
-### Step 1: Choose Your Image
-You can extract colors from:
-- **Photos** - Nature, architecture, artwork
-- **Logos** - Brand colors and identity
-- **Screenshots** - UI designs and interfaces
-- **Artwork** - Paintings, illustrations, graphics
+Fully transparent pixels are ignored. Partially transparent pixels are composited onto the selected matte before clustering. A half-transparent red over white differs from the same red over black. Choose the surface that matches the intended use and compare both if the image will appear in light and dark themes.
 
-### Step 2: Upload and Analyze
-- **Drag and drop** your image onto the tool
-- **Or paste a URL** if the image is online
-- **Wait for analysis** - Usually takes a few seconds
+Remote image loading is optional. Your browser contacts the image's host, and that host must allow cross-origin pixel access. If it does not, download the image and use the file picker. Locally uploaded image pixels are processed in the browser.
 
-### Step 3: Review Your Palette
-The tool shows you:
-- **Dominant colors** - Most common colors in the image
-- **Color percentages** - How much each color appears
-- **Hex and RGB values** - Ready for use in design tools
-- **CSS variables** - Copy-paste for web projects
+## Export values and test their role
 
-## Understanding Color Extraction
+Each swatch offers HEX, RGB and HSL representations. CSS export follows a stable numbered convention:
 
-### How Colors Are Analyzed
-The tool uses a sophisticated algorithm that:
-- **Samples pixels** - Analyzes every 10th pixel for performance
-- **Groups similar colors** - Combines very close color values
-- **Calculates frequency** - Determines which colors appear most
-- **Creates palettes** - Selects the top 5 most common colors
-
-### Color Information Provided
-For each extracted color, you get:
-- **Hex code** - #FF5733 (web standard)
-- **RGB values** - rgb(255, 87, 51) (design software)
-- **Percentage** - How much of the image uses this color
-- **Visual preview** - See the color in context
-
-## Best Practices for Color Extraction
-
-### 1. Choose the Right Images
-**Good for extraction:**
-- High contrast images
-- Clear color boundaries
-- Simple color schemes
-- Professional photography
-
-**Avoid for extraction:**
-- Very dark or light images
-- Complex patterns
-- Black and white photos
-- Low-resolution images
-
-### 2. Consider Your Use Case
-- **Brand colors** - Use logos and brand materials
-- **UI design** - Extract from existing interfaces
-- **Web design** - Use photos that match your theme
-- **Print design** - Consider color accuracy
-
-### 3. Test Your Colors
-- **Check contrast** - Ensure text is readable
-- **Test accessibility** - Meet WCAG guidelines
-- **Preview in context** - See how colors work together
-- **Consider mood** - Colors affect user emotions
-
-## Advanced Color Techniques
-
-### Creating CSS Variables
-The tool generates CSS custom properties:
 ```css
 :root {
-  --color-1: #FF5733; /* Primary color */
-  --color-2: #33FF57; /* Secondary color */
-  --color-3: #3357FF; /* Accent color */
-  --color-4: #F3F3F3; /* Background color */
-  --color-5: #333333; /* Text color */
+  --color-1: #ff0000;
+  --color-2: #0000ff;
 }
 ```
 
-### Using Colors in Design
-- **Primary colors** - Use for main elements
-- **Secondary colors** - Use for highlights
-- **Accent colors** - Use for calls-to-action
-- **Neutral colors** - Use for backgrounds and text
+JSON export includes the palette, proportions and matte used. The order follows the extracted proportions, so assign semantic names in your application rather than assuming `color-1` will always be its text color.
 
-## Color Theory Basics
+Select a text/background pair to check contrast. The displayed ratio applies to that pair, not every arrangement of the palette. The [W3C contrast explanation](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) describes the 4.5:1 normal-text and 3:1 large-text thresholds.
 
-### Color Harmony
-- **Monochromatic** - Different shades of one color
-- **Analogous** - Colors next to each other on the color wheel
-- **Complementary** - Colors opposite each other
-- **Triadic** - Three colors equally spaced
-
-### Color Psychology
-- **Red** - Energy, passion, urgency
-- **Blue** - Trust, calm, professionalism
-- **Green** - Growth, nature, health
-- **Yellow** - Optimism, creativity, warmth
-- **Purple** - Luxury, creativity, mystery
-
-## Real-World Applications
-
-### Web Design
-- **Website color schemes** - Extract from brand materials
-- **UI components** - Match existing design systems
-- **Landing pages** - Use colors from hero images
-- **E-commerce** - Product color coordination
-
-### Brand Design
-- **Logo analysis** - Understand brand colors
-- **Marketing materials** - Consistent color usage
-- **Social media** - Cohesive visual identity
-- **Print materials** - Accurate color reproduction
-
-### Art and Photography
-- **Color analysis** - Understand composition
-- **Style development** - Consistent color themes
-- **Print preparation** - Accurate color reproduction
-- **Digital art** - Color palette inspiration
-
-## Troubleshooting Common Issues
-
-### Poor Color Extraction
-**Issue: Colors don't match the image**
-- **Solution**: Try a higher resolution image
-- **Alternative**: Use images with clearer color boundaries
-
-**Issue: Too many similar colors**
-- **Solution**: The tool groups similar colors automatically
-- **Alternative**: Use images with more distinct colors
-
-### Technical Problems
-**Issue: Image won't upload**
-- **Solution**: Check file format (JPG, PNG, WebP supported)
-- **Alternative**: Try a smaller file size
-
-**Issue: URL images don't load**
-- **Solution**: Check if the URL is accessible
-- **Alternative**: Download and upload the image
-
-## Color Extraction Tips
-
-### For Better Results
-- **Use high-resolution images** - More pixels = better analysis
-- **Choose images with clear colors** - Avoid very dark or light images
-- **Consider the subject** - What colors do you want to extract?
-- **Test multiple images** - Compare different options
-
-### For Specific Use Cases
-- **Brand colors** - Use official logos and materials
-- **Web design** - Extract from competitor websites
-- **UI design** - Use popular app screenshots
-- **Print design** - Consider color accuracy and printing
-
-## Performance Considerations
-
-### Image Size and Processing
-- **Larger images** - More accurate but slower processing
-- **Smaller images** - Faster but less detailed analysis
-- **Optimal size** - 1000-2000px width works well
-- **File format** - JPG and PNG work best
-
-### Browser Compatibility
-- **Modern browsers** - Full feature support
-- **Mobile devices** - Works on phones and tablets
-- **Offline use** - Works without internet connection
-- **Privacy** - No data leaves your device
-
-## Integration with Design Tools
-
-### CSS and Web Development
-```css
-/* Use extracted colors in your CSS */
-.primary-button {
-  background-color: var(--color-1);
-  color: white;
-}
-
-.secondary-button {
-  background-color: var(--color-2);
-  color: var(--color-5);
-}
-```
-
-### Design Software
-- **Figma** - Import hex colors directly
-- **Adobe Creative Suite** - Use RGB values
-- **Sketch** - Create color palettes
-- **Canva** - Apply colors to templates
-
-## Conclusion
-
-Color extraction doesn't have to be complicated. With the right tools, you can create beautiful, cohesive color palettes from any image.
-
-The [Color Generator](https://www.konverter-online.com/color-generator) makes this process simple and efficient. Whether you're designing a website, creating brand materials, or just looking for inspiration, this tool has you covered.
-
-## Explore More Developer Tools
-
-Looking for other useful developer tools? Check out the complete toolkit:
-
-- **[SVG to React Converter](https://www.konverter-online.com)** - Convert SVGs to React components
-- **[Password Generator](https://www.konverter-online.com/password-generator)** - Create strong, secure passwords
-- **[URL Shortener](https://www.konverter-online.com/url-shortener)** - Shorten long URLs instantly
-- **[Base64 Converter](https://www.konverter-online.com/base64-converter)** - Encode and decode Base64 data
-- **[JSON Formatter](https://www.konverter-online.com/json-formatter)** - Format and validate JSON data
-- **[CSS Minifier](https://www.konverter-online.com/css-minifier)** - Optimize your CSS files
-- **[QR Code Generator](https://www.konverter-online.com/qr-generator)** - Create custom QR codes
-
-All tools are free, run entirely in your browser, and require no registration. Happy designing! 
+Move chosen colors into the [Design Token Generator](/design-token-generator) when you are ready to define surfaces, text and borders for an interface.

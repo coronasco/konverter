@@ -1,0 +1,1415 @@
+{
+  "checkedAt": "2026-12-04T11:59:57.136Z",
+  "origin": "https://www.konverter-online.com",
+  "canonicalOrigin": "https://www.konverter-online.com",
+  "sitemapStatus": 200,
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com",
+      "title": "Konverter | Frontend Tools for SVG, Assets, and Browser-Based Workflows",
+      "description": "Konverter helps developers and creators work faster with browser-based SVG utilities, asset tools, and code-ready frontend helpers.",
+      "h1": [
+        "Tools for SVG, icons, favicons, tokens, and the frontend cleanup work that keeps showing up."
+      ],
+      "robots": "",
+      "ogImage": "https://www.konverter-online.com/og-image.svg",
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 125589,
+      "initialMainTextLength": 4985,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/design-token-generator",
+        "/blog/time-tracking-guide",
+        "/blog/css-minifier-guide",
+        "/blog/design-token-generator-guide",
+        "/css-minifier",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "FAQPage",
+        "Product",
+        "WebApplication"
+      ],
+      "schemaValid": true,
+      "responseMs": 302,
+      "violations": [
+        "unsupported aggregate rating",
+        "unsupported SearchAction",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/svg-tools",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/svg-tools",
+      "title": "SVG Tools | Konverter",
+      "description": "SVG-focused frontend tools for conversion, icon packaging, favicon generation, and browser-based asset prep.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 65013,
+      "initialMainTextLength": 1629,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/#svg-workbench",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 98,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/frontend-tools",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/frontend-tools",
+      "title": "Frontend Tools | Konverter",
+      "description": "Frontend-focused browser tools for JSON, CSS, tokens, Base64, QR codes, links, color palettes, and day-to-day utility work.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 77169,
+      "initialMainTextLength": 2629,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/qr-generator",
+        "/url-shortener",
+        "/time-tracker",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 136,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch"
+      ]
+    },
+    {
+      "path": "/json-formatter",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/json-formatter",
+      "title": "JSON Formatter | Konverter",
+      "description": "Format, validate, minify, and convert JSON in the browser with a cleaner frontend-focused workflow.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 93051,
+      "initialMainTextLength": 3576,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 137,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/favicon-generator",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/favicon-generator",
+      "title": "Favicon + PWA Asset Pack Generator | Konverter",
+      "description": "Generate favicons, app icons, a web manifest, and HTML tags from one uploaded logo with a browser-based asset workflow.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 103108,
+      "initialMainTextLength": 4079,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/favicon-generator",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 162,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/svg-icon-pack-generator",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/svg-icon-pack-generator",
+      "title": "SVG Icon Pack Generator | Konverter",
+      "description": "Batch convert SVG icons into React components, Vue components, or a sprite sheet with normalized file names and ZIP export.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 103773,
+      "initialMainTextLength": 3804,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/svg-icon-pack-generator",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 126,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/design-token-generator",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/design-token-generator",
+      "title": "Design Token Generator | Konverter",
+      "description": "Generate CSS variables, Tailwind-ready config output, and JSON design tokens from a simple frontend style setup.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 109625,
+      "initialMainTextLength": 5511,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/css-minifier",
+        "/color-generator",
+        "/base64-converter",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/design-token-generator",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 120,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/css-minifier",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/css-minifier",
+      "title": "CSS Minifier | Konverter",
+      "description": "Minify CSS, estimate savings, and download cleaner stylesheet output with a browser-based frontend workflow.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 91055,
+      "initialMainTextLength": 3625,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/css-minifier",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 146,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/color-generator",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/color-generator",
+      "title": "Color Generator | Konverter",
+      "description": "Extract frontend-friendly color palettes from images and copy them as reusable CSS variables.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 91732,
+      "initialMainTextLength": 3673,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/base64-converter",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/color-generator",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 112,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/base64-converter",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/base64-converter",
+      "title": "Base64 Converter | Konverter",
+      "description": "Encode text or files to Base64, decode strings back to text, and keep the output easy to copy or download.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 95427,
+      "initialMainTextLength": 3846,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 119,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/password-generator",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/password-generator",
+      "title": "Password Generator | Konverter",
+      "description": "Generate stronger passwords with practical options, live strength feedback, and browser-based copy actions.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 101012,
+      "initialMainTextLength": 4176,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 125,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/qr-generator",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/qr-generator",
+      "title": "QR Code Generator | Konverter",
+      "description": "Create custom QR codes for URLs, text, email, phone numbers, and WiFi with logo and color controls.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 97172,
+      "initialMainTextLength": 3668,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 129,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/url-shortener",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/url-shortener",
+      "title": "URL Shortener | Konverter",
+      "description": "Shorten links quickly, copy the result, and move directly into QR generation from the same workflow.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 88539,
+      "initialMainTextLength": 3513,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 101,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/time-tracker",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/time-tracker",
+      "title": "Time Tracker | Konverter",
+      "description": "Track work sessions, rates, and totals locally in the browser with a lightweight frontend-friendly time tracker.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 90696,
+      "initialMainTextLength": 3322,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "schemaValid": true,
+      "responseMs": 130,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog",
+      "title": "Blog | Konverter",
+      "description": "Guides and articles about SVG workflows, frontend assets, browser-based utilities, and practical developer tooling.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 79679,
+      "initialMainTextLength": 4488,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/blog/time-tracking-guide",
+        "/blog/css-minifier-guide",
+        "/blog/design-token-generator-guide",
+        "/blog/svg-icon-pack-generator-guide",
+        "/blog/favicon-pwa-asset-pack-guide",
+        "/blog/css-background-techniques",
+        "/blog/json-formatter-guide",
+        "/blog/secure-password-generation-guide",
+        "/blog/svg-optimization-guide",
+        "/blog/svg-to-jsx-guide",
+        "/blog/color-generator-guide",
+        "/blog/url-shortener-guide",
+        "/blog/base64-converter-guide",
+        "/blog/qr-code-generator-guide",
+        "/blog/svg-to-react-converter-guide",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 117,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/support",
+      "title": "Support Konverter",
+      "description": "Support the project, follow the blog, or get in touch if Konverter has been useful in your frontend workflow.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 61866,
+      "initialMainTextLength": 1121,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 111,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/time-tracking-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/time-tracking-guide",
+      "title": "The Complete Guide to Time Tracking for Freelancers: Boost Productivity and Maximize Earnings | Konverter Blog",
+      "description": "Master the art of time tracking as a freelancer. Learn proven strategies to increase productivity, improve client billing accuracy, and maximize your earning potential with our comprehensive guide.",
+      "h1": [
+        "The Complete Guide to Time Tracking for Freelancers: Boost Productivity and Maximize Earnings",
+        "The Complete Guide to Time Tracking for Freelancers: Boost Productivity and Maximize Earnings"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 111170,
+      "initialMainTextLength": 15464,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 152,
+      "violations": [
+        "2 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/css-minifier-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/css-minifier-guide",
+      "title": "CSS Minifier: Optimize Your Stylesheets for Production | Konverter Blog",
+      "description": "Master CSS minification techniques to reduce file sizes, improve loading speeds, and optimize your stylesheets for production environments.",
+      "h1": [
+        "CSS Minifier: Optimize Your Stylesheets for Production"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 102797,
+      "initialMainTextLength": 9859,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/blog/design-token-generator-guide",
+        "/blog/css-background-techniques",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 124,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/design-token-generator-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/design-token-generator-guide",
+      "title": "Design Token Generator Guide: Generate CSS Variables, JSON Tokens, and Tailwind Output That You Can Actually Use | Konverter Blog",
+      "description": "A useful token system should make styling easier, not create another layer of clutter. Here is how to generate practical design tokens for real frontend work and export them as CSS variables, JSON, and Tailwind-ready output.",
+      "h1": [
+        "Design Token Generator Guide: Generate CSS Variables, JSON Tokens, and Tailwind Output That You Can Actually Use"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 90848,
+      "initialMainTextLength": 7194,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/blog/css-minifier-guide",
+        "/blog/css-background-techniques",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 104,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/svg-icon-pack-generator-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/svg-icon-pack-generator-guide",
+      "title": "SVG Icon Pack Generator Guide: Turn Raw SVG Icons into React, Vue, or Sprite Output | Konverter Blog",
+      "description": "A folder full of SVG icons is rarely ready for production as-is. Here is how to turn that raw set into clean React components, Vue components, or a sprite without doing the same cleanup by hand for every file.",
+      "h1": [
+        "SVG Icon Pack Generator Guide: Turn Raw SVG Icons into React, Vue, or Sprite Output"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 90543,
+      "initialMainTextLength": 7895,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/blog/svg-to-jsx-guide",
+        "/blog/svg-to-react-converter-guide",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 113,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/favicon-pwa-asset-pack-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/favicon-pwa-asset-pack-guide",
+      "title": "Favicon Generator Guide: How to Create a Complete Favicon and PWA Asset Pack | Konverter Blog",
+      "description": "If you have ever exported favicon files one by one and still ended up with blurry tabs or a broken manifest, this guide is for you. Here is what a proper favicon and PWA icon pack should include and how to generate it cleanly.",
+      "h1": [
+        "Favicon Generator Guide: How to Create a Complete Favicon and PWA Asset Pack"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 90044,
+      "initialMainTextLength": 8568,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 145,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/css-background-techniques",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/css-background-techniques",
+      "title": "CSS Background Techniques: From Basic to Advanced | Konverter Blog",
+      "description": "Master advanced CSS background techniques including gradients, patterns, and SVG backgrounds for creating stunning web designs.",
+      "h1": [
+        "CSS Background Techniques: From Basic to Advanced",
+        "Advanced CSS Background Techniques with SVG - Create Stunning Visual Effects! \ud83c\udfa8"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 101970,
+      "initialMainTextLength": 12806,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/blog/css-minifier-guide",
+        "/blog/design-token-generator-guide",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 151,
+      "violations": [
+        "2 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/json-formatter-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/json-formatter-guide",
+      "title": "JSON Formatter: Beautify, Validate, and Convert JSON Data | Konverter Blog",
+      "description": "Master JSON formatting, validation, and conversion techniques for better code readability and debugging. Learn best practices for working with JSON data in web development.",
+      "h1": [
+        "JSON Formatter: Beautify, Validate, and Convert JSON Data"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 99829,
+      "initialMainTextLength": 8648,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/blog/base64-converter-guide",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 159,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/secure-password-generation-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/secure-password-generation-guide",
+      "title": "Secure Password Generation: Best Practices for Developers | Konverter Blog",
+      "description": "Master the art of generating secure passwords with cryptographic randomness, understand password strength metrics, and learn best practices for implementing secure password generation in your applications.",
+      "h1": [
+        "Secure Password Generation: Best Practices for Developers"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 91495,
+      "initialMainTextLength": 7550,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 129,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/svg-optimization-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/svg-optimization-guide",
+      "title": "SVG Optimization: Reduce File Size and Improve Performance | Konverter Blog",
+      "description": "Master SVG optimization techniques to reduce file sizes, improve loading speeds, and create better-performing web graphics.",
+      "h1": [
+        "SVG Optimization: Reduce File Size and Improve Performance",
+        "Complete Guide to SVG Optimization - Make Your SVGs Lightning Fast! \u26a1"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 96615,
+      "initialMainTextLength": 9896,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 138,
+      "violations": [
+        "2 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/svg-to-jsx-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/svg-to-jsx-guide",
+      "title": "SVG to JSX: The Ultimate Guide to Converting Icons into React Components | Konverter Blog",
+      "description": "Master the art of converting SVG icons into reusable React components with TypeScript support, dynamic color customization, and best practices. Learn both manual conversion techniques and how to use my free online tool for effortless SVG to JSX transformation.",
+      "h1": [
+        "SVG to JSX: The Ultimate Guide to Converting Icons into React Components"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 92493,
+      "initialMainTextLength": 8392,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/blog/svg-optimization-guide",
+        "/blog/css-background-techniques",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/blog/svg-icon-pack-generator-guide",
+        "/blog/svg-to-react-converter-guide",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 127,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/color-generator-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/color-generator-guide",
+      "title": "Color Generator: Extract Beautiful Palettes from Images | Konverter Blog",
+      "description": "Master the art of color palette extraction from images, understand color theory principles, and create beautiful, harmonious color schemes for your web projects and designs.",
+      "h1": [
+        "Color Generator: Extract Beautiful Palettes from Images"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 97053,
+      "initialMainTextLength": 8325,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 132,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/url-shortener-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/url-shortener-guide",
+      "title": "URL Shortener: Create Clean, Shareable Links Instantly | Konverter Blog",
+      "description": "Discover the power of URL shortening for better user experience, social media sharing, and link tracking. Learn how URL shorteners work and how to use them effectively.",
+      "h1": [
+        "URL Shortener: Create Clean, Shareable Links Instantly"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 82296,
+      "initialMainTextLength": 4659,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/blog/qr-code-generator-guide",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 129,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/base64-converter-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/base64-converter-guide",
+      "title": "Base64 Converter: Encode and Decode Data with Ease | Konverter Blog",
+      "description": "Master Base64 encoding and decoding for web development, data transmission, and file embedding. Learn the fundamentals and practical applications of Base64 conversion.",
+      "h1": [
+        "Base64 Converter: Encode and Decode Data with Ease"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 98636,
+      "initialMainTextLength": 8482,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/blog/json-formatter-guide",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 141,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/qr-code-generator-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/qr-code-generator-guide",
+      "title": "QR Code Generator: Create Custom QR Codes for Any Purpose | Konverter Blog",
+      "description": "Master QR code generation for marketing, contact sharing, and digital content. Learn how to create custom, branded QR codes that stand out and work reliably.",
+      "h1": [
+        "QR Code Generator: Create Custom QR Codes for Any Purpose"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 104407,
+      "initialMainTextLength": 9744,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/blog/url-shortener-guide",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 122,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/blog/svg-to-react-converter-guide",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/blog/svg-to-react-converter-guide",
+      "title": "SVG to React Converter: Transform Your Icons into Reusable Components | Konverter Blog",
+      "description": "Master the art of converting SVG files into reusable React components with TypeScript support, dynamic color customization, and best practices. Learn both manual conversion techniques and how to use my free online tool for effortless SVG to React transformation.",
+      "h1": [
+        "SVG to React Converter: Transform Your Icons into Reusable Components"
+      ],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": null,
+      "initialHtmlBytes": 93236,
+      "initialMainTextLength": 7894,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/blog/svg-icon-pack-generator-guide",
+        "/blog/svg-to-jsx-guide",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 175,
+      "violations": [
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "canonical": "https://www.konverter-online.com/privacy",
+      "title": "Privacy Policy | Konverter",
+      "description": "How Konverter handles browser-side processing, analytics, local storage, and third-party services such as Google Analytics and AdSense.",
+      "h1": [],
+      "robots": "",
+      "ogImage": null,
+      "ogUrl": "https://www.konverter-online.com",
+      "initialHtmlBytes": 65255,
+      "initialMainTextLength": 1593,
+      "internalLinks": [
+        "/",
+        "/svg-tools",
+        "/frontend-tools",
+        "/blog",
+        "/support",
+        "/favicon-generator",
+        "/svg-icon-pack-generator",
+        "/json-formatter",
+        "/css-minifier",
+        "/design-token-generator",
+        "/color-generator",
+        "/base64-converter",
+        "/password-generator",
+        "/privacy"
+      ],
+      "schemaTypes": [
+        "WebSite"
+      ],
+      "schemaValid": true,
+      "responseMs": 115,
+      "violations": [
+        "0 H1 headings",
+        "unsupported SearchAction",
+        "missing OG image",
+        "OG URL mismatch",
+        "missing global tool links: /qr-generator, /url-shortener, /time-tracker"
+      ]
+    }
+  ],
+  "legacyAlias": {
+    "status": 404,
+    "location": null
+  },
+  "missingPageStatus": 404,
+  "robots": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /private/\nDisallow: /_vercel/\n\nUser-Agent: Googlebot\nAllow: /\nDisallow: /api/\nDisallow: /_vercel/\n\nHost: https://www.konverter-online.com\nSitemap: https://www.konverter-online.com/sitemap.xml\n",
+  "globalIssues": [
+    "legacy guide alias status 404",
+    "OAI-SearchBot not explicit (implicit permission may still apply)"
+  ]
+}

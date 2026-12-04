@@ -1,22 +1,7 @@
 import { MetadataRoute } from 'next'
-
+import { SITE_ORIGIN, IS_PREVIEW } from '@/lib/metadata'
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://www.konverter-online.com'
-
-  return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/admin/', '/private/', '/_vercel/'],
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: ['/api/', '/_vercel/'],
-      },
-    ],
-    sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
-  }
-} 
+  if (IS_PREVIEW) return { rules: [{ userAgent: '*', disallow: '/' }] }
+  const disallow = ['/api/', '/admin/', '/private/', '/_vercel/']
+  return { rules: [{ userAgent: '*', allow: '/', disallow }, { userAgent: 'OAI-SearchBot', allow: '/', disallow }], sitemap: `${SITE_ORIGIN}/sitemap.xml`, host: SITE_ORIGIN }
+}

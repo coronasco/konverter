@@ -1,328 +1,62 @@
 'use client'
 
-import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Switch } from '@/components/ui/switch'
-import { Label } from '@/components/ui/label'
-import { Copy, Check, Download, Minus, ArrowRight } from 'lucide-react'
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { tomorrow } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowDownToLine, Copy, FileUp, Minimize2, RotateCcw } from 'lucide-react'
+import { byteLength, copyText, downloadBlob } from '@/lib/studio'
+import { trackEvent } from '@/lib/analytics'
+import { runCodeJob } from '@/lib/local-code-job'
+import type { CssResult } from '@/lib/css-engine'
 
+const EXAMPLE = `/*! Example stylesheet — keep this license notice */\n@layer components {\n  .card {\n    --gutter: 1rem;\n    display: block;\n    display: grid;\n    width: calc(100% - 1rem);\n    padding: var(--gutter);\n    user-select: none;\n    &::before { content: "Ready; to ship"; }\n  }\n}`
 export default function CssMinifier() {
   const [input, setInput] = useState('')
-  const [output, setOutput] = useState('')
-  const [autoPrefixer, setAutoPrefixer] = useState(false)
+  const [result, setResult] = useState<CssResult | null>(null)
+  const [prefix, setPrefix] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [status, setStatus] = useState('')
   const [copied, setCopied] = useState(false)
-  const [originalSize, setOriginalSize] = useState(0)
-  const [minifiedSize, setMinifiedSize] = useState(0)
-
-  const minifyCss = () => {
-    if (!input.trim()) {
-      return
-    }
-
-    let css = input
-
-    // Apply auto-prefixer if enabled
-    if (autoPrefixer) {
-      css = addVendorPrefixes(css)
-    }
-
-    // Minify CSS
-    const minified = css
-      // Remove comments
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      // Remove unnecessary whitespace
-      .replace(/\s+/g, ' ')
-      // Remove whitespace around certain characters
-      .replace(/\s*([{}:;,>+~])\s*/g, '$1')
-      // Remove trailing semicolons before closing braces
-      .replace(/;}/g, '}')
-      // Remove leading/trailing whitespace
-      .trim()
-
-    setOutput(minified)
-    setOriginalSize(input.length)
-    setMinifiedSize(minified.length)
-  }
-
-  const addVendorPrefixes = (css: string): string => {
-    // Add vendor prefixes for common properties
-    const prefixes = {
-      'transform': ['-webkit-transform', '-moz-transform', '-ms-transform'],
-      'transition': ['-webkit-transition', '-moz-transition', '-o-transition'],
-      'animation': ['-webkit-animation', '-moz-animation', '-o-animation'],
-      'border-radius': ['-webkit-border-radius', '-moz-border-radius'],
-      'box-shadow': ['-webkit-box-shadow', '-moz-box-shadow'],
-      'flex': ['-webkit-box', '-moz-box', '-ms-flexbox'],
-      'flex-direction': ['-webkit-box-orient', '-webkit-box-direction'],
-      'justify-content': ['-webkit-box-pack', '-moz-box-pack', '-ms-flex-pack'],
-      'align-items': ['-webkit-box-align', '-moz-box-align', '-ms-flex-align'],
-      'user-select': ['-webkit-user-select', '-moz-user-select', '-ms-user-select']
-    }
-
-    let result = css
-
-    Object.entries(prefixes).forEach(([property, vendorPrefixes]) => {
-      const regex = new RegExp(`(${property}\\s*:\\s*[^;]+;)`, 'gi')
-      result = result.replace(regex, (match) => {
-        const value = match.split(':')[1].trim().replace(';', '')
-        const prefixedRules = vendorPrefixes.map(prefix => `${prefix}: ${value};`).join('\n  ')
-        return `${prefixedRules}\n  ${match}`
-      })
-    })
-
-    return result
-  }
-
-  const copyToClipboard = async () => {
+  const [pane, setPane] = useState('input')
+  const active = useRef<AbortController | null>(null)
+  const example = useRef(false)
+  useEffect(() => () => active.current?.abort(), [])
+  function invalidate() { active.current?.abort(); active.current = null; setBusy(false); setResult(null); setError(''); setStatus(''); setCopied(false) }
+  function update(value: string) { invalidate(); setInput(value); example.current = false }
+  async function minify() {
+    active.current?.abort(); const controller = new AbortController(); active.current = controller
+    setBusy(true); setError(''); setResult(null); setStatus(''); setCopied(false)
     try {
-      await navigator.clipboard.writeText(output)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch (err) {
-      console.error('Failed to copy text: ', err)
-    }
+      const next = await runCodeJob<CssResult>({ kind: 'css', input, options: { prefix } }, controller.signal)
+      if (active.current !== controller) return
+      setResult(next); setPane('output'); setStatus('CSS parsed, minified and checked. Declaration order is preserved.')
+      trackEvent('tool_start', { tool_id: 'css-minifier', action: 'minify', input_kind: example.current ? 'example' : 'text' })
+      trackEvent('conversion_success', { tool_id: 'css-minifier', action: 'minify', output_format: 'css', input_kind: example.current ? 'example' : 'text' })
+    } catch (issue) { if (!controller.signal.aborted) { setError(issue instanceof Error ? issue.message : 'CSS processing failed.'); trackEvent('tool_error', { tool_id: 'css-minifier', error_code: 'invalid_input' }) } }
+    finally { if (active.current === controller) setBusy(false) }
   }
-
-  const downloadFile = () => {
-    if (!output) return
-
-    const blob = new Blob([output], { type: 'text/css' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'styles.min.css'
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
+  async function upload(file?: File) {
+    if (!file) return
+    invalidate()
+    if (file.size > 2 * 1024 * 1024) { setError('Choose a CSS file smaller than 2 MB.'); return }
+    try { update(new TextDecoder('utf-8', { fatal: true }).decode(await file.arrayBuffer())) } catch { setError('The file could not be read as UTF-8 CSS.') }
   }
-
-  const clearAll = () => {
-    setInput('')
-    setOutput('')
-    setCopied(false)
-    setOriginalSize(0)
-    setMinifiedSize(0)
-  }
-
-  const compressionRatio = originalSize > 0 ? ((originalSize - minifiedSize) / originalSize * 100).toFixed(1) : 0
-
-  return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Input Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Minus className="h-5 w-5" />
-              Input CSS
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <Textarea
-              placeholder={`.example {
-  color: #333;
-  font-size: 16px;
-  margin: 10px 0;
-  padding: 20px;
-  border-radius: 5px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}`}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              className="min-h-[300px] font-mono text-sm"
-            />
-            
-            <div className="flex items-center space-x-2">
-              <Switch
-                id="auto-prefixer"
-                checked={autoPrefixer}
-                onCheckedChange={setAutoPrefixer}
-              />
-              <Label htmlFor="auto-prefixer">Auto-Prefixer (add vendor prefixes)</Label>
-            </div>
-            
-            <div className="flex flex-wrap gap-2">
-              <Button onClick={minifyCss} className="flex items-center gap-2">
-                <Minus className="h-4 w-4" />
-                Minify
-              </Button>
-              <Button onClick={clearAll} variant="ghost" size="sm">
-                Clear All
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Output Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <Minus className="h-5 w-5" />
-                Minified CSS
-              </span>
-              {output && (
-                <div className="flex gap-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={copyToClipboard}
-                    className="flex items-center gap-2"
-                  >
-                    {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                    {copied ? 'Copied!' : 'Copy'}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={downloadFile}
-                    className="flex items-center gap-2"
-                  >
-                    <Download className="h-4 w-4" />
-                    Download
-                  </Button>
-                </div>
-              )}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {output && (
-              <div className="bg-gray-900 rounded-lg overflow-hidden">
-                <SyntaxHighlighter
-                  language="css"
-                  style={tomorrow}
-                  customStyle={{
-                    margin: 0,
-                    padding: '1rem',
-                    fontSize: '0.875rem',
-                    minHeight: '300px'
-                  }}
-                >
-                  {output}
-                </SyntaxHighlighter>
-              </div>
-            )}
-            
-            {!output && (
-              <div className="min-h-[300px] bg-muted/50 rounded-lg flex items-center justify-center">
-                <p className="text-muted-foreground">Minified CSS will appear here...</p>
-              </div>
-            )}
-
-            {/* Statistics */}
-            {output && (
-              <div className="grid grid-cols-3 gap-4 p-4 bg-muted/50 rounded-lg">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-blue-600">{originalSize}</div>
-                  <div className="text-sm text-muted-foreground">Original (bytes)</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-green-600">{minifiedSize}</div>
-                  <div className="text-sm text-muted-foreground">Minified (bytes)</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-purple-600">{compressionRatio}%</div>
-                  <div className="text-sm text-muted-foreground">Reduction</div>
-                </div>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Preview Section */}
-      {output && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <ArrowRight className="h-5 w-5" />
-              Before & After Preview
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div>
-                <h4 className="font-semibold mb-2 text-muted-foreground">Original CSS</h4>
-                <div className="bg-gray-900 rounded-lg overflow-hidden">
-                  <SyntaxHighlighter
-                    language="css"
-                    style={tomorrow}
-                    customStyle={{
-                      margin: 0,
-                      padding: '1rem',
-                      fontSize: '0.75rem',
-                      maxHeight: '200px'
-                    }}
-                  >
-                    {input}
-                  </SyntaxHighlighter>
-                </div>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-2 text-muted-foreground">Minified CSS</h4>
-                <div className="bg-gray-900 rounded-lg overflow-hidden">
-                  <SyntaxHighlighter
-                    language="css"
-                    style={tomorrow}
-                    customStyle={{
-                      margin: 0,
-                      padding: '1rem',
-                      fontSize: '0.75rem',
-                      maxHeight: '200px'
-                    }}
-                  >
-                    {output}
-                  </SyntaxHighlighter>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Features */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <Minus className="h-6 w-6 text-green-600" />
-              <h3 className="font-semibold">Minification</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Remove comments, whitespace, and unnecessary characters to reduce file size.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <ArrowRight className="h-6 w-6 text-blue-600" />
-              <h3 className="font-semibold">Auto-Prefixer</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Automatically add vendor prefixes for better cross-browser compatibility.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-3">
-              <Download className="h-6 w-6 text-purple-600" />
-              <h3 className="font-semibold">Download</h3>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Download the minified CSS as a .min.css file ready for production use.
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+  return <div className="tool-workspace">
+    <div className="mobile-pane-tabs" role="group" aria-label="CSS workspace">{['input', 'output'].map(value => <button key={value} aria-pressed={pane === value} onClick={() => setPane(value)}>{value === 'input' ? 'Input' : 'Result'}</button>)}</div>
+    <div className="workbench" data-mobile-pane={pane}>
+      <section className="panel" data-pane="input" aria-labelledby="css-input-title"><div className="panel-header"><h2 id="css-input-title">Original stylesheet</h2><button className="button button-quiet" onClick={() => { update(EXAMPLE); example.current = true }}>Load example</button></div><div className="panel-body">
+        <label className="sr-only" htmlFor="css-input">CSS source</label><textarea id="css-input" className="code-editor" spellCheck={false} value={input} onChange={event => update(event.target.value)} placeholder={'.card {\n  padding: 1rem;\n  color: #087f5b;\n}'} />
+        <div className="toolbar"><label className="button button-quiet file-button"><FileUp size={16} />Upload CSS<input type="file" accept=".css,text/css" aria-label="Upload CSS file" onChange={event => { void upload(event.target.files?.[0]); event.target.value = '' }} /></label><span className="help-text">{byteLength(input).toLocaleString()} bytes · up to 2 MB</span></div>
+        <details className="advanced-options"><summary>Compatibility options</summary><label className="check-field"><input type="checkbox" checked={prefix} onChange={event => { invalidate(); setPrefix(event.target.checked) }} />Add vendor prefixes with Autoprefixer</label><p className="help-text">Targets Chrome, Edge and Firefox 100+, Safari and iOS 14+. Grid prefixing is disabled. This does not transpile CSS nesting.</p></details>
+        <div className="toolbar"><button className="button button-primary" disabled={busy} onClick={() => void minify()}><Minimize2 size={16} />Minify CSS</button><button className="button button-quiet" onClick={() => update('')}><RotateCcw size={15} />Reset</button></div>
+      </div></section>
+      <section className="panel" data-pane="output" aria-labelledby="css-output-title"><div className="panel-header"><h2 id="css-output-title">Minified CSS</h2>{result && <span className="help-text">{result.reduction >= 0 ? `${result.reduction.toFixed(1)}% smaller` : `${Math.abs(result.reduction).toFixed(1)}% larger`}</span>}</div><div className="panel-body">
+        <label className="sr-only" htmlFor="css-output">Minified CSS result</label><textarea id="css-output" readOnly className="code-editor output-code" spellCheck={false} value={result?.output || ''} placeholder="Production-ready CSS will appear here." />
+        {result && <div className="metrics-row"><span><strong>{result.inputBytes.toLocaleString()}</strong> input bytes</span><span><strong>{result.outputBytes.toLocaleString()}</strong> output bytes</span><span><strong>{result.licenses}</strong> license comments kept</span></div>}
+        <div className="toolbar"><button className="button" disabled={!result} onClick={async () => { if (result) { const ok = await copyText(result.output, 'css-minifier', 'css'); setCopied(ok); setError(ok ? '' : 'Clipboard access was denied. Select the result and copy it manually.') } }}><Copy size={16} />{copied ? 'Copied' : 'Copy CSS'}</button><button className="button" disabled={!result} onClick={() => { if (result) downloadBlob(new Blob([result.output], { type: 'text/css;charset=utf-8' }), 'styles.min.css', 'css-minifier', 'css') }}><ArrowDownToLine size={16} />Download CSS</button></div>
+      </div></section>
     </div>
-  )
+    {busy && <div className="status" role="status">Minifying locally…<button className="button button-quiet" onClick={() => { invalidate(); setStatus('Operation cancelled. Your input is preserved.') }}>Cancel</button></div>}
+    {error && <div role="alert" className="status status-error">{error}</div>}{status && <p className="status" role="status">{status}</p>}
+    <p className="help-text">Parser-based minification preserves the cascade, fallback declarations, custom properties, strings and important comments. Exports use UTF-8. No styles are applied to this page.</p>
+  </div>
 }

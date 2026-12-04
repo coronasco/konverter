@@ -1,254 +1,45 @@
 ---
 title: "QR Code Generator: Create Custom QR Codes for Any Purpose"
-description: "Learn how QR codes work, their applications, and how to generate custom QR codes with different styles and colors. Plus, discover my free online QR code generator tool."
+description: "Create static PNG or SVG QR codes, escape Wi-Fi payloads correctly and validate the exported image before using it."
 date: "2025-05-25"
 author: "Daniel"
-excerpt: "Master QR code generation for marketing, contact sharing, and digital content. Learn how to create custom, branded QR codes that stand out and work reliably."
+excerpt: "Create static PNG or SVG QR codes, escape Wi-Fi payloads correctly and validate the exported image before using it."
 category: "Tools"
-readTime: "10 min read"
+readTime: "3 min read"
 tags: ["qr", "code", "generator", "marketing", "contact"]
+modified: "2026-12-04"
 ---
 
-QR codes are everywhere these days - on business cards, restaurant menus, product packaging, and even in museums. I remember trying to create a QR code for my business card and getting frustrated with complicated online tools that required registration or had limited customization. That's exactly why I built the [QR Code Generator](https://www.konverter-online.com/qr-generator) - to make QR code creation simple and accessible.
+A QR code is useful only when its decoded content matches what you intended. The [QR Code Generator](/qr-generator) supports website URLs, plain text, email, phone numbers and Wi-Fi networks. It produces static PNG and SVG files containing that payload, without inserting a tracking redirect.
 
-## What are QR Codes?
+## Choose the content before the styling
 
-QR (Quick Response) codes are two-dimensional barcodes that can store various types of information. Unlike traditional barcodes that only store numbers, QR codes can contain:
-- **Website URLs** - Link directly to any website
-- **Contact information** - Name, phone, email, address
-- **WiFi credentials** - Network name and password
-- **Text messages** - Pre-written SMS messages
-- **Email addresses** - Pre-filled email composition
-- **Phone numbers** - Direct dialing
+For a website, paste the complete HTTP or HTTPS address, including any query string or fragment. For email, the address, subject and message are encoded as a `mailto:` payload. Phone entries become `tel:` values. Plain text can contain Unicode and emoji.
 
-## Why Use QR Codes?
+Wi-Fi credentials require escaping because characters such as semicolons and backslashes have structural meaning. For example, an SSID of `Cafe;Guest` and password `a:b` produce:
 
-QR codes offer several advantages for businesses and individuals:
+```text
+WIFI:T:WPA;S:Cafe\;Guest;P:a\:b;;
+```
 
-- **Easy sharing** - No typing required, just scan
-- **Contactless interaction** - Perfect for post-pandemic world
-- **Trackable** - Monitor scans and engagement
-- **Versatile** - Work with any type of information
-- **Professional** - Modern, tech-savvy appearance
+Use the Wi-Fi fields rather than manually joining the string. The selected security and hidden-network flag are included in the payload. Anyone who can scan a Wi-Fi QR can read its credentials; a QR image does not encrypt them.
 
-## How the QR Code Generator Works
+The interface does not currently offer a separate contact-card or SMS form. Text mode can encode text you provide, but that is different from promising a validated structured contact exporter.
 
-The [QR Code Generator](https://www.konverter-online.com/qr-generator) makes creating QR codes effortless:
+## Preserve a readable quiet zone
 
-1. **Enter your content** - URL, text, contact info, or WiFi details
-2. **Customize appearance** - Choose colors, size, and style
-3. **Generate QR code** - Get your custom QR code instantly
-4. **Download or share** - Save as image or copy the link
+The blank border around the modules is part of the code. Konverter requires at least four modules on each side, consistent with [DENSO WAVE's QR guidance](https://www.qrcode.com/en/howto/code.html/index.html). Cropping that border in a design tool can make an otherwise valid code difficult to scan.
 
-Everything runs in your browser, so your data never leaves your device.
+Use darker modules on a light background. The tool checks a minimum 4.5:1 contrast ratio as a conservative design rule, but physical printing, lighting and camera quality still matter. Output sizes range from 128 to 2048 pixels. Dense content may require a larger image to preserve at least two pixels per module.
 
-## Step-by-Step Guide to Creating QR Codes
+## Add a logo carefully
 
-### Step 1: Choose Your Content Type
-You can create QR codes for:
-- **Website URLs** - Link to any website or landing page
-- **Contact information** - Business card details
-- **WiFi networks** - Share network credentials
-- **Text messages** - Pre-written SMS
-- **Email addresses** - Pre-filled email composition
-- **Phone numbers** - Direct dialing
-- **Plain text** - Any text content
+PNG, JPEG or WebP logos up to 4 MB can be placed in the center. Round, square and original-aspect options are available. Logo width is limited to 8–18% of the image, and a logo automatically selects high error correction.
 
-### Step 2: Enter Your Information
-- **For URLs** - Paste the complete website address
-- **For contact info** - Fill in name, phone, email, etc.
-- **For WiFi** - Enter network name and password
-- **For text** - Type your message
+Generation then decodes the rendered image independently and compares the complete payload. If the logo blocks reliable decoding, the tool reports an error and asks for a smaller logo or no logo. This check is stronger than displaying a plausible grid, but it does not replace scanning the final printed sign or compressed image.
 
-### Step 3: Customize Your QR Code
-- **Choose colors** - Foreground and background colors
-- **Select size** - Small, medium, or large
-- **Add logo** - Include your brand logo (optional)
-- **Set error correction** - Choose reliability level
+## Download and verify the actual artifact
 
-### Step 4: Generate and Download
-- **Preview your QR code** - See how it looks
-- **Download as image** - PNG, JPG, or SVG format
-- **Copy the link** - Share the generated URL
-- **Print or use** - Add to materials or digital content
+Generate, inspect, and download PNG for a raster workflow or SVG for scalable placement. Both encode the same payload. Input changes invalidate previous outputs. The precheck limits payloads to 2,900 UTF-8 bytes; the actual capacity also depends on the selected correction level.
 
-## QR Code Content Types
-
-### Website URLs
-Perfect for:
-- **Business cards** - Link to any website
-- **Marketing materials** - Direct to landing pages
-- **Product packaging** - Link to product information
-- **Event materials** - Link to registration or details
-
-### Contact Information
-Include:
-- **Name** - Full name or business name
-- **Phone number** - Primary contact number
-- **Email address** - Contact email
-- **Website** - Company website
-- **Address** - Physical or mailing address
-
-### WiFi Networks
-Share network credentials:
-- **Network name (SSID)** - WiFi network name
-- **Password** - Network password
-- **Security type** - WEP, WPA, WPA2, etc.
-- **Hidden network** - Whether network is hidden
-
-### Text Messages
-Pre-written SMS:
-- **Phone number** - Recipient's number
-- **Message text** - Pre-filled message content
-- **Use cases** - Promotions, confirmations, reminders
-
-## Best Practices for QR Code Design
-
-### 1. Choose the Right Size
-- **Small (200px)** - Digital use, websites, emails
-- **Medium (400px)** - Business cards, flyers, posters
-- **Large (600px)** - Billboards, large signage, print materials
-
-### 2. Use High Contrast Colors
-- **Black on white** - Most reliable and readable
-- **Dark colors on light backgrounds** - Good readability
-- **Avoid similar colors** - Poor contrast reduces scanning success
-
-### 3. Test Your QR Code
-- **Multiple devices** - Test on different phones and apps
-- **Different lighting** - Test in various lighting conditions
-- **Various distances** - Ensure it works at intended distance
-- **Print test** - Verify it works when printed
-
-### 4. Consider Error Correction
-- **Low (7%)** - Minimal redundancy, smaller code
-- **Medium (15%)** - Good balance of size and reliability
-- **High (25%)** - Maximum reliability, larger code
-- **Highest (30%)** - Best for logos or damaged codes
-
-## Advanced QR Code Features
-
-### Custom Colors
-Personalize your QR code:
-- **Brand colors** - Match your company colors
-- **Theme colors** - Coordinate with design materials
-- **Seasonal colors** - Match campaign themes
-- **Accessibility** - Ensure good contrast for readability
-
-### Logo Integration
-Add your brand logo:
-- **Small logo** - Doesn't interfere with scanning
-- **Centered placement** - Professional appearance
-- **High contrast** - Logo should stand out
-- **Test thoroughly** - Ensure scanning still works
-
-### Error Correction Levels
-Choose based on your needs:
-- **Low (L)** - 7% recovery, smallest size
-- **Medium (M)** - 15% recovery, good balance
-- **High (H)** - 25% recovery, more reliable
-- **Highest (Q)** - 30% recovery, maximum reliability
-
-## Real-World Applications
-
-### Business and Marketing
-- **Business cards** - Link to website or portfolio
-- **Product packaging** - Link to product information
-- **Restaurant menus** - Link to online ordering
-- **Event materials** - Link to registration or details
-- **Brochures and flyers** - Link to more information
-
-### Digital Marketing
-- **Social media** - Share QR codes in posts
-- **Email campaigns** - Include QR codes in emails
-- **Landing pages** - QR codes for offline sharing
-- **Lead generation** - Track offline-to-online conversions
-
-### Personal Use
-- **Contact sharing** - Share contact info easily
-- **WiFi sharing** - Share network credentials
-- **Event invitations** - Link to event details
-- **Gift cards** - Link to digital gift cards
-
-## QR Code Analytics and Tracking
-
-### Basic Tracking
-- **Scan count** - Monitor how many times code is scanned
-- **Location data** - See where scans occur
-- **Device information** - Track device types used
-- **Time data** - Monitor when scans happen
-
-### Advanced Analytics
-- **Conversion tracking** - Monitor scan-to-action rates
-- **A/B testing** - Test different QR code designs
-- **Campaign attribution** - Link scans to marketing campaigns
-- **ROI measurement** - Calculate return on investment
-
-## Troubleshooting Common Issues
-
-### Scanning Problems
-**Issue: QR code won't scan**
-- **Solution**: Check for sufficient contrast
-- **Alternative**: Increase error correction level
-
-**Issue: Poor scan success rate**
-- **Solution**: Test with different QR code apps
-- **Alternative**: Simplify the design or increase size
-
-### Design Issues
-**Issue: Logo interferes with scanning**
-- **Solution**: Make logo smaller or use higher error correction
-- **Alternative**: Place logo in corner instead of center
-
-**Issue: Colors too similar**
-- **Solution**: Use higher contrast colors
-- **Alternative**: Test with black and white version
-
-## QR Code Security Considerations
-
-### Safe QR Code Usage
-- **Verify URLs** - Check destination before scanning
-- **Use HTTPS** - Ensure secure connections
-- **Avoid sensitive data** - Don't encode passwords or personal info
-- **Regular updates** - Update codes when content changes
-
-### Privacy Features
-The [QR Code Generator](https://www.konverter-online.com/qr-generator) prioritizes privacy:
-- **No data collection** - Your content never leaves your browser
-- **No tracking** - The tool doesn't monitor your usage
-- **Client-side generation** - All processing happens locally
-- **Secure transmission** - Use HTTPS for all operations
-
-## Integration with Other Tools
-
-### Design Software
-- **Adobe Creative Suite** - Import QR codes into designs
-- **Canva** - Add QR codes to templates
-- **Figma** - Include QR codes in UI designs
-- **Sketch** - Integrate QR codes into layouts
-
-### Marketing Platforms
-- **Email marketing** - Include QR codes in campaigns
-- **Social media** - Share QR codes in posts
-- **Print materials** - Add QR codes to physical materials
-- **Digital signage** - Display QR codes on screens
-
-## Conclusion
-
-QR codes are a powerful tool for bridging the gap between offline and online content. They're simple to create, easy to use, and can significantly improve user engagement.
-
-The [QR Code Generator](https://www.konverter-online.com/qr-generator) makes creating professional QR codes simple and efficient. Whether you're creating business cards, marketing materials, or just sharing information, this tool has you covered.
-
-## Explore More Developer Tools
-
-Looking for other useful developer tools? Check out the complete toolkit:
-
-- **[SVG to React Converter](https://www.konverter-online.com)** - Convert SVGs to React components
-- **[Password Generator](https://www.konverter-online.com/password-generator)** - Create strong, secure passwords
-- **[URL Shortener](https://www.konverter-online.com/url-shortener)** - Shorten long URLs instantly
-- **[Base64 Converter](https://www.konverter-online.com/base64-converter)** - Encode and decode Base64 data
-- **[Color Generator](https://www.konverter-online.com/color-generator)** - Extract color palettes from images
-- **[JSON Formatter](https://www.konverter-online.com/json-formatter)** - Format and validate JSON data
-- **[CSS Minifier](https://www.konverter-online.com/css-minifier)** - Optimize your CSS files
-
-All tools are free, run entirely in your browser, and require no registration. Happy generating! 
+For a shorter encoded URL, first use the [URL Shortener](/url-shortener), then transfer the real returned link to the QR tool. That introduces TinyURL as a redirect dependency. A direct static URL QR remains independent of that service, although its destination website still needs to exist.

@@ -1,0 +1,52 @@
+name: Verify Konverter
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - codex/konverter-rebuild-2026-12-04
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  production-and-browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --reporter=json --outputFile=docs/qa/unit-tests.json
+      - run: npm audit --omit=dev
+      - run: npm run build
+      - name: Install WebKit and required host libraries
+        run: npx playwright install --with-deps webkit
+      - name: Verify the production build in Chromium and WebKit
+        run: node scripts/run-browser-checks.mjs --reporter=list,json
+        env:
+          USE_BUNDLED_CHROMIUM: '1'
+          PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/browser-tests.json
+      - name: Preserve verification evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: konverter-verification
+          path: |
+            test-results/
+            docs/qa/
+          retention-days: 14

@@ -1,196 +1,54 @@
 ---
 title: "Secure Password Generation: Best Practices for Developers"
-description: "Learn how to generate cryptographically secure passwords, understand password strength, and implement secure password generation in your applications. Plus, discover my free online password generator tool."
+description: "Generate local passwords with cryptographic randomness, unbiased character selection and clearly explained entropy estimates."
 date: "2025-07-02"
 author: "Daniel"
-excerpt: "Master the art of generating secure passwords with cryptographic randomness, understand password strength metrics, and learn best practices for implementing secure password generation in your applications."
+excerpt: "Generate local passwords with cryptographic randomness, unbiased character selection and clearly explained entropy estimates."
 category: "Security"
-readTime: "10 min read"
+readTime: "3 min read"
 tags: ["password", "security", "cryptography", "random", "generator"]
+modified: "2026-12-04"
 ---
 
-Let's be honest - most of us are terrible at creating passwords. "password123" and "123456" are still among the most common passwords in the world, and that's just asking for trouble. I built the [Password Generator](https://www.konverter-online.com/password-generator) because I was tired of trying to come up with secure passwords on the spot.
+A password generator should make random choices correctly and explain its rules. The [Password Generator](/password-generator) runs locally, uses the browser's cryptographic random source and does not save generated passwords to local storage, logs or analytics.
 
-## Why Strong Passwords Matter
+## Configure the password the destination accepts
 
-In today's digital world, your password is often the only thing standing between your personal data and cybercriminals. Here's why strong passwords are crucial:
+Choose a length from 4 to 128 characters and enable the supported character categories. The lower bound exists for compatibility with constrained inputs; it is not a recommendation for account security. Use the longest practical password that the receiving system accepts, and keep a different password for each account.
 
-- **Prevent unauthorized access** - Keep your accounts secure
-- **Protect personal information** - Safeguard your data from breaches
-- **Avoid identity theft** - Reduce the risk of account compromise
-- **Meet security requirements** - Many services now require strong passwords
-- **Peace of mind** - Know your accounts are properly protected
+Optional exclusions remove similar or ambiguous characters when manual transcription matters. Those exclusions reduce the available alphabet. If every selected category must appear, enable that rule. A combination that cannot satisfy the length and category requirements is rejected rather than silently weakened.
 
-## How the Password Generator Works
+Choose **Generate password**, then copy the completed value. Clipboard success is shown only when the browser confirms the copy. Store the result in an appropriate password manager; refreshing the generator is not a recovery mechanism.
 
-The [Password Generator](https://www.konverter-online.com/password-generator) creates cryptographically secure passwords using a combination of:
+## Why the random selection algorithm matters
 
-- **Uppercase letters** (A-Z)
-- **Lowercase letters** (a-z)
-- **Numbers** (0-9)
-- **Special characters** (!@#$%^&*)
-- **Custom length** - Choose from 8 to 64 characters
+The browser provides [crypto.getRandomValues](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues) for cryptographically strong random values. Simply taking a random byte modulo an alphabet's size can bias some choices when the size does not divide 256 evenly.
 
-The tool runs entirely in your browser, so your passwords never leave your device. No server-side storage, no tracking, just pure password generation.
+This small example demonstrates rejection sampling for a 62-character alphabet:
 
-## Step-by-Step Guide to Creating Strong Passwords
+```js
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+const limit = 256 - (256 % alphabet.length);
+const byte = new Uint8Array(1);
 
-### Step 1: Choose Your Password Length
-Longer passwords are generally more secure. I recommend:
-- **12-16 characters** for most accounts
-- **20+ characters** for critical accounts (banking, email)
-- **8-12 characters** for less important accounts
-
-### Step 2: Select Character Types
-Enable the character types you want to include:
-- **Uppercase letters** - Adds complexity
-- **Lowercase letters** - Standard inclusion
-- **Numbers** - Essential for most services
-- **Special characters** - Maximum security
-
-### Step 3: Generate and Copy
-Click the generate button and copy your password immediately. The tool provides a strength indicator so you can see how secure your password is.
-
-## Understanding Password Strength
-
-### What Makes a Password Strong?
-
-A strong password typically includes:
-- **Length** - At least 12 characters
-- **Complexity** - Mix of character types
-- **Unpredictability** - Random generation
-- **Uniqueness** - Different for each account
-
-### Password Strength Levels
-
-The [Password Generator](https://www.konverter-online.com/password-generator) shows you the strength level:
-
-- **Weak** - Easily guessable or too short
-- **Fair** - Some complexity but could be stronger
-- **Good** - Meets most security requirements
-- **Strong** - Excellent security level
-- **Very Strong** - Maximum security
-
-## Best Practices for Password Management
-
-### 1. Use Different Passwords for Each Account
-Never reuse passwords across multiple accounts. If one account is compromised, all your other accounts remain safe.
-
-### 2. Store Passwords Securely
-Use a password manager to store your passwords. Don't write them down on paper or save them in plain text files.
-
-### 3. Enable Two-Factor Authentication
-Even the strongest password can be compromised. Two-factor authentication adds an extra layer of security.
-
-### 4. Update Passwords Regularly
-Change your passwords every 3-6 months, especially for critical accounts.
-
-### 5. Avoid Personal Information
-Don't use your name, birthday, or other easily guessable information in your passwords.
-
-## Common Password Mistakes to Avoid
-
-### ❌ Don't Use:
-- **Common words** - "password", "admin", "user"
-- **Sequential numbers** - "123456", "qwerty"
-- **Personal information** - Your name, birthday, pet's name
-- **Simple patterns** - "aaaaa", "11111"
-- **Dictionary words** - "apple", "computer", "house"
-
-### ✅ Do Use:
-- **Random combinations** - Generated by the tool
-- **Mixed character types** - Letters, numbers, symbols
-- **Adequate length** - 12+ characters
-- **Unique passwords** - Different for each account
-
-## Password Generation Examples
-
-Here are some examples of passwords generated by the tool:
-
-**Strong Password (16 characters):**
-```
-Kj9#mN2$pL5@vX8q
+function randomCharacter() {
+  do {
+    crypto.getRandomValues(byte);
+  } while (byte[0] >= limit);
+  return alphabet[byte[0] % alphabet.length];
+}
 ```
 
-**Very Strong Password (20 characters):**
-```
-H7$kL9#mN2@pQ5&vX8qR3!
-```
+The rejected upper range makes every remaining character equally likely. The tool also handles the required-category option by rejecting whole candidates that do not satisfy the rule, rather than inserting predictable characters at fixed positions. This example explains character sampling; it is not a complete password-management system.
 
-**Memorable but Secure (12 characters):**
-```
-Tr0ub4dor&3
-```
+## Interpret the entropy estimate honestly
 
-## When to Use a Password Generator
+For independent uniform choices from an alphabet of size `N`, a length-`L` password has `L × log2(N)` bits of search-space entropy. Requiring at least one character from each category changes the valid set, so the generator accounts for that restriction.
 
-### Perfect for:
-- **New account creation** - Start with a strong password
-- **Password updates** - Replace weak passwords
-- **Temporary passwords** - For account resets
-- **API keys** - Generate secure access tokens
-- **Test environments** - Secure development passwords
+This is a property of the generation method. It does not measure phishing resistance, how a service stores its password hashes, whether a password was reused or whether a device is compromised. The tool therefore does not promise an exact number of years before a password can be cracked.
 
-### Consider alternatives for:
-- **Master passwords** - For password managers (use a different method)
-- **PIN codes** - Usually need to be shorter and numeric only
-- **Passphrases** - For some systems that prefer words
+## Keep generation separate from account protection
 
-## Security Features of the Generator
+Use unique passwords, protect the password manager that stores them, and enable the account's supported additional authentication. Do not copy demonstration passwords from an article into a real account. For API credentials, prefer the service's own key-generation mechanism when it provides one.
 
-### Client-Side Generation
-All password generation happens in your browser. Your passwords never touch the servers, ensuring maximum privacy.
-
-### No Storage
-The tool doesn't store, log, or track any passwords you generate. Each password is created fresh and forgotten immediately.
-
-### Strength Indicators
-Real-time feedback on password strength helps you make informed decisions about your security.
-
-### Copy to Clipboard
-One-click copying ensures you don't lose your password while transferring it to your password manager.
-
-## Advanced Password Strategies
-
-### Passphrase Method
-For some systems, you might prefer passphrases over random passwords:
-- Choose 4-6 random words
-- Add numbers and symbols
-- Example: "correct horse battery staple"
-
-### Pattern-Based Passwords
-Create memorable patterns that are hard to guess:
-- Use the first letter of each word in a sentence
-- Add numbers and symbols
-- Example: "I love coding in JavaScript!" becomes "IlciJ!2024"
-
-## Password Recovery Planning
-
-### Backup Methods
-- **Recovery email** - Use a secure email account
-- **Phone number** - For SMS-based recovery
-- **Security questions** - Choose questions with unique answers
-- **Backup codes** - Store securely for emergency access
-
-### Emergency Access
-Consider setting up emergency access for critical accounts so trusted contacts can help if needed.
-
-## Conclusion
-
-Creating strong passwords doesn't have to be complicated. With the right tools and practices, you can secure your accounts effectively without sacrificing convenience.
-
-The [Password Generator](https://www.konverter-online.com/password-generator) makes it easy to create secure passwords instantly. Start using it today to improve your online security.
-
-## Explore More Developer Tools
-
-Looking for other useful developer tools? Check out the complete toolkit:
-
-- **[SVG to React Converter](https://www.konverter-online.com)** - Convert SVGs to React components
-- **[URL Shortener](https://www.konverter-online.com/url-shortener)** - Shorten long URLs instantly
-- **[Base64 Converter](https://www.konverter-online.com/base64-converter)** - Encode and decode Base64 data
-- **[Color Generator](https://www.konverter-online.com/color-generator)** - Extract color palettes from images
-- **[JSON Formatter](https://www.konverter-online.com/json-formatter)** - Format and validate JSON data
-- **[CSS Minifier](https://www.konverter-online.com/css-minifier)** - Optimize your CSS files
-- **[QR Code Generator](https://www.konverter-online.com/qr-generator)** - Create custom QR codes
-
-All tools are free, run entirely in your browser, and require no registration. Stay secure! 
+Base64 is not a way to make a password secret. The [Base64 guide](/blog/base64-converter-guide) explains why encoding can be reversed without a key. The [Privacy page](/privacy) distinguishes local processing from optional site analytics and external services used by other tools.
