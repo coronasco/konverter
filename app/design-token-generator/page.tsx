@@ -1,17 +1,10 @@
-import { Metadata } from 'next'
+import { getToolMetadata } from '@/lib/seo-config'
 import DesignTokenGenerator from '@/components/DesignTokenGenerator'
 import BreadcrumbSchema, { generateBreadcrumbs } from '@/components/BreadcrumbSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ToolPageLayout from '@/components/ToolPageLayout'
 
-export const metadata: Metadata = {
-  title: 'Design Token Generator | Konverter',
-  description:
-    'Generate CSS variables, Tailwind-ready config output, and JSON design tokens from a simple frontend style setup.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/design-token-generator',
-  },
-}
+export const metadata = getToolMetadata('/design-token-generator')
 
 const faqs = [
   {
@@ -57,19 +50,19 @@ export default function DesignTokenGeneratorPage() {
           },
         ]}
         helpfulPoints={[
-          {
-            title: 'Simple enough to use quickly',
-            description: 'Inputs stay small on purpose so the generator helps you get a practical base system instead of disappearing into configuration debt.',
-          },
-          {
-            title: 'Export formats that matter',
-            description: 'CSS variables, Tailwind snippets, and JSON cover the common places token files tend to land in frontend projects.',
-          },
-          {
-            title: 'Connected to the rest of the platform',
-            description: 'It pairs well with color extraction, SVG workflows, and broader asset prep rather than living as a separate design-only tool.',
-          },
-        ]}
+  {
+    "title": "1. Set the base styles",
+    "description": "Choose brand, accent, surface and text colors, then adjust spacing, radius, typography and shadows."
+  },
+  {
+    "title": "2. Review both themes",
+    "description": "Enable dark mode if needed and check the preview. Generated color combinations still need a contrast review in your actual interface."
+  },
+  {
+    "title": "3. Export for your project",
+    "description": "Copy CSS variables, JSON or the Tailwind theme snippet. Adapt names and configuration to your project and Tailwind version."
+  }
+]}
         faqs={faqs}
       >
         <DesignTokenGenerator />

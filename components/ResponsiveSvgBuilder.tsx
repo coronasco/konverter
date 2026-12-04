@@ -214,16 +214,16 @@ export default function ResponsiveSvgBuilder({ svgContent }: ResponsiveSvgBuilde
               </div>
 
               <div className="border rounded-lg p-4 bg-muted/20 overflow-hidden">
-                <div 
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  alt="Responsive SVG preview"
                   className="mx-auto"
                   style={{ 
                     width: `${Math.min(currentSize, 600)}px`,
                     maxWidth: '100%',
                     height: 'auto'
                   }}
-                  dangerouslySetInnerHTML={{ 
-                    __html: getScaledSvg(Math.min(currentSize, 600))
-                  }}
+                  src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(getScaledSvg(Math.min(currentSize, 600)))}`}
                 />
               </div>
 
@@ -251,16 +251,16 @@ export default function ResponsiveSvgBuilder({ svgContent }: ResponsiveSvgBuilde
                     {breakpoint.width}×{breakpoint.height}
                   </div>
                   <div className="border rounded bg-muted/20 p-2 overflow-hidden">
-                    <div 
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      alt={`${breakpoint.name} SVG preview`}
                       className="mx-auto"
                       style={{ 
                         width: `${Math.min(breakpoint.width * 0.2, 100)}px`,
                         maxWidth: '100%',
                         height: 'auto'
                       }}
-                      dangerouslySetInnerHTML={{ 
-                        __html: getScaledSvg(Math.min(breakpoint.width * 0.2, 100))
-                      }}
+                      src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(getScaledSvg(Math.min(breakpoint.width * 0.2, 100)))}`}
                     />
                   </div>
                 </div>

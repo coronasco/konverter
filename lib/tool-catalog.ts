@@ -15,6 +15,17 @@ export interface ToolDefinition {
 
 export const toolCatalog: ToolDefinition[] = [
   {
+    id: 'image-converter', href: '/image-converter', name: 'Image Converter', shortName: 'Image Converter',
+    category: 'svg', summary: 'Convert PNG, JPG and WebP images. Resize and adjust quality.',
+    description: 'Convert images locally in your browser, preserve aspect ratio and download the result.', featured: true, new: true,
+  },
+  {
+    id: 'url-encoder-decoder', href: '/url-encoder-decoder', name: 'URL Encoder & Decoder', shortName: 'URL Encoder & Decoder',
+    category: 'frontend', summary: 'Encode or decode URLs and query values, including Unicode.',
+    description: 'Use percent encoding for a whole URL or an individual query parameter.', new: true,
+  },
+
+  {
     id: 'svg-converter',
     href: '/',
     name: 'SVG Converter',
@@ -27,7 +38,7 @@ export const toolCatalog: ToolDefinition[] = [
   {
     id: 'favicon-generator',
     href: '/favicon-generator',
-    name: 'Favicon + PWA Asset Pack Generator',
+    name: 'Favicon Generator',
     shortName: 'Favicon Generator',
     category: 'svg',
     summary: 'Generate favicons, app icons, a manifest, and HTML tags from one logo upload.',
@@ -100,7 +111,7 @@ export const toolCatalog: ToolDefinition[] = [
     name: 'Password Generator',
     shortName: 'Password Generator',
     category: 'frontend',
-    summary: 'Generate stronger passwords with entropy and crack-time feedback.',
+    summary: 'Create random passwords with customizable length and characters.',
     description: 'Create practical passwords for development and operations work with live strength analysis.',
   },
   {
@@ -188,7 +199,8 @@ export function getRouteLabel(pathname: string) {
   }
 
   const staticLabels: Record<string, string> = {
-    '/blog': 'Blog',
+    '/tools': 'All tools',
+    '/blog': 'Guides',
     '/privacy': 'Privacy Policy',
     '/support': 'Support',
     '/svg-tools': 'SVG Tools',

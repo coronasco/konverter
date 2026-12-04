@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+import { createPageMetadata } from '@/lib/seo-config'
 import Link from 'next/link'
 import { ArrowRight, Calendar, Clock } from 'lucide-react'
 import SectionIntro from '@/components/SectionIntro'
@@ -6,14 +6,11 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { getAllPosts } from '@/lib/blog'
 
-export const metadata: Metadata = {
-  title: 'Blog | Konverter',
-  description:
-    'Guides and articles about SVG workflows, frontend assets, browser-based utilities, and practical developer tooling.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/blog',
-  },
-}
+export const metadata = createPageMetadata({
+  path: '/blog',
+  title: 'Developer Guides — SVG, CSS, JSON & Browser Tools | Konverter',
+  description: 'Practical guides to SVG conversion, CSS minification, JSON formatting and other browser tools. Read examples and open the matching free tool.',
+})
 
 export default function BlogPage() {
   const posts = getAllPosts()
@@ -24,9 +21,10 @@ export default function BlogPage() {
     <div className="space-y-16 md:space-y-20">
       <section className="section-frame section-grid-background">
         <SectionIntro
+          as="h1"
           eyebrow="Blog"
-          title="Posts about SVG, icons, favicons, tokens, and the small frontend jobs that always turn into a tab pile"
-          description="If you are in the middle of one of those jobs, start with the post that matches it."
+          title="Practical guides for SVG, code and images"
+          description="Follow examples for converting SVG, formatting JSON, preparing images and using the tools."
           align="center"
         />
       </section>
@@ -76,7 +74,7 @@ export default function BlogPage() {
         <SectionIntro
           eyebrow="Latest posts"
           title="Recent posts"
-          description="Pick one and get moving."
+          description="Choose a guide for the task you want to complete."
         />
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {remainingPosts.map((post) => (

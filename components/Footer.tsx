@@ -6,13 +6,13 @@ const frontendTools = getToolsByCategory('frontend')
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t border-border/70 bg-white/70">
+    <footer className="mt-16 border-t border-border bg-white">
       <div className="site-container py-12">
         <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr_0.9fr]">
           <div className="max-w-md space-y-4">
             <p className="font-display text-2xl font-semibold tracking-tight text-foreground">Konverter</p>
             <p className="text-sm leading-7 text-muted-foreground">
-              Tools for SVG cleanup, icons, favicons, tokens, and the small frontend jobs that are easier in the browser.
+              Simple tools for your next small task. Convert files, format code, and get back to work.
             </p>
             <a
               href="https://coff.ee/danielzahav"
@@ -25,7 +25,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">SVG tools</p>
+            <p className="text-sm font-semibold text-foreground">SVG & images</p>
             <div className="space-y-3 text-sm">
               {svgTools.map((tool) => (
                 <Link key={tool.id} href={tool.href} className="block text-foreground/85 hover:text-foreground">
@@ -36,9 +36,9 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Frontend tools</p>
+            <p className="text-sm font-semibold text-foreground">Code & utilities</p>
             <div className="space-y-3 text-sm">
-              {frontendTools.slice(0, 6).map((tool) => (
+              {frontendTools.map((tool) => (
                 <Link key={tool.id} href={tool.href} className="block text-foreground/85 hover:text-foreground">
                   {tool.shortName}
                 </Link>
@@ -47,10 +47,10 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">Project</p>
+            <p className="text-sm font-semibold text-foreground">Konverter</p>
             <div className="space-y-3 text-sm">
               <Link href="/blog" className="block text-foreground/85 hover:text-foreground">
-                Blog
+                Guides
               </Link>
               <Link href="/support" className="block text-foreground/85 hover:text-foreground">
                 Support
@@ -63,7 +63,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-border/70 pt-6 text-sm text-muted-foreground">
-          <p>Copyright © 2025 konverter-online.com. Built by Daniel Zaharia.</p>
+          <p>© {new Date().getFullYear()} Konverter Online. Built by Daniel Zaharia.</p>
         </div>
       </div>
     </footer>

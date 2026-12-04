@@ -1,17 +1,10 @@
-import { Metadata } from 'next'
+import { getToolMetadata } from '@/lib/seo-config'
 import QrCodeGenerator from '@/components/QrCodeGenerator'
 import BreadcrumbSchema, { generateBreadcrumbs } from '@/components/BreadcrumbSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ToolPageLayout from '@/components/ToolPageLayout'
 
-export const metadata: Metadata = {
-  title: 'QR Code Generator | Konverter',
-  description:
-    'Create custom QR codes for URLs, text, email, phone numbers, and WiFi with logo and color controls.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/qr-generator',
-  },
-}
+export const metadata = getToolMetadata('/qr-generator')
 
 const faqs = [
   {
@@ -38,14 +31,14 @@ export default function QrGeneratorPage() {
       <ToolPageLayout
         toolPath="/qr-generator"
         eyebrow="Frontend tools"
-        title="Make a QR code and export it without the usual junk"
-        description="Use it for links, contact details, WiFi, and short text, then copy or download the result."
+        title="Create a QR code for a link, message or WiFi network"
+        description="Create a QR code for a URL, text, email, phone number or WiFi network. Customize it and download a PNG."
         highlights={['Multiple QR types', 'Logo support', 'Copy and download actions']}
         toolNote="Helpful when a QR code needs to look presentable enough for a client handoff, print piece, or product page."
         useCases={[
           {
             title: 'Sharing URLs or product pages',
-            description: 'Generate a scannable code for a link and keep the output close to the rest of the asset prep tools.',
+            description: 'Encode the complete destination URL, then use the PNG on a poster, product page or presentation.',
           },
           {
             title: 'WiFi or event handoff',
@@ -57,19 +50,19 @@ export default function QrGeneratorPage() {
           },
         ]}
         helpfulPoints={[
-          {
-            title: 'Batch-adjacent workflow',
-            description: 'It sits near the favicon, icon, and frontend utility tools so QR generation feels like part of an asset workflow instead of a dead-end page.',
-          },
-          {
-            title: 'Customization without clutter',
-            description: 'You can adjust the important settings without the generator feeling crowded or confusing.',
-          },
-          {
-            title: 'Practical export path',
-            description: 'Copy and download remain available right where you need them, which matters for a tool that often feeds directly into documents or layouts.',
-          },
-        ]}
+  {
+    "title": "1. Choose the content type",
+    "description": "Select URL, text, email, phone or WiFi and enter the corresponding details."
+  },
+  {
+    "title": "2. Set colors and size",
+    "description": "Keep a dark code on a light background with a clear margin. If you add a logo, keep it small and test the result."
+  },
+  {
+    "title": "3. Download and scan-test",
+    "description": "Save the PNG or copy the image where supported. Test the actual printed size on a phone before distributing it."
+  }
+]}
         faqs={faqs}
       >
         <QrCodeGenerator />

@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Copy, Check, Download, FileCode, Palette, Settings, ChevronUp } from 'lucide-react'
-import { generateReactComponent } from '@/lib/svg-utils'
+import { generateReactComponent, convertToJsx } from '@/lib/svg-utils'
 import { showToast } from '@/components/Toast'
 import { logger } from '@/lib/logger'
 
@@ -55,15 +55,10 @@ export default function JsxExportModal({ svgString, onClose }: JsxExportModalPro
     }
   }
 
-  const simpleJsx = `const ${componentName} = (props) => (
-  <svg {...props}>
-    {/* SVG content */}
-  </svg>
-);
+  const validComponentName = /^[A-Z][A-Za-z0-9]*$/.test(componentName) ? componentName : 'SvgIcon'
+  const simpleJsx = convertToJsx(svgString).replace('function SvgIcon(', `function ${validComponentName}(`)
 
-export default ${componentName};`
-
-  const advancedComponent = generateReactComponent(svgString, componentName)
+  const advancedComponent = generateReactComponent(svgString, validComponentName)
 
   const usageExample = `import ${componentName} from './${componentName}'
 
@@ -76,8 +71,7 @@ function App() {
       {/* With custom colors */}
       <${componentName} 
         className="w-8 h-8" 
-        fill0="#ff0000"
-        stroke0="#000000"
+        fill="currentColor"
       />
       
       {/* With custom size */}
@@ -94,7 +88,7 @@ function App() {
     <>
       {/* Modal Overlay */}
       <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div className="bg-background rounded-lg shadow-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+        <div role="dialog" aria-modal="true" aria-label="Customize React component" className="bg-background rounded-lg shadow-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
           {/* Modal Header */}
           <div className="flex items-center justify-between p-6 border-b">
             <h2 className="text-xl font-semibold flex items-center gap-2">
@@ -119,6 +113,7 @@ function App() {
               value={componentName}
               onChange={(e) => setComponentName(e.target.value)}
               placeholder="SvgIcon"
+                    pattern="[A-Z][A-Za-z0-9]*"
               className="font-mono"
             />
           </div>

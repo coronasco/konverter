@@ -4,8 +4,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Switch } from '@/components/ui/switch'
-import { Label } from '@/components/ui/label'
+import { minifyCssSafely } from '@/lib/tool-transformations'
 import { Copy, Check, Download, Minus, ArrowRight } from 'lucide-react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { tomorrow } from 'react-syntax-highlighter/dist/esm/styles/prism'
@@ -13,7 +12,7 @@ import { tomorrow } from 'react-syntax-highlighter/dist/esm/styles/prism'
 export default function CssMinifier() {
   const [input, setInput] = useState('')
   const [output, setOutput] = useState('')
-  const [autoPrefixer, setAutoPrefixer] = useState(false)
+  const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
   const [originalSize, setOriginalSize] = useState(0)
   const [minifiedSize, setMinifiedSize] = useState(0)
@@ -23,58 +22,16 @@ export default function CssMinifier() {
       return
     }
 
-    let css = input
-
-    // Apply auto-prefixer if enabled
-    if (autoPrefixer) {
-      css = addVendorPrefixes(css)
+    try {
+      const minified = minifyCssSafely(input)
+      setOutput(minified)
+      setOriginalSize(new TextEncoder().encode(input).length)
+      setMinifiedSize(new TextEncoder().encode(minified).length)
+      setError('')
+    } catch (error) {
+      setOutput('')
+      setError(error instanceof Error ? error.message : 'Unable to minify this CSS.')
     }
-
-    // Minify CSS
-    const minified = css
-      // Remove comments
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      // Remove unnecessary whitespace
-      .replace(/\s+/g, ' ')
-      // Remove whitespace around certain characters
-      .replace(/\s*([{}:;,>+~])\s*/g, '$1')
-      // Remove trailing semicolons before closing braces
-      .replace(/;}/g, '}')
-      // Remove leading/trailing whitespace
-      .trim()
-
-    setOutput(minified)
-    setOriginalSize(input.length)
-    setMinifiedSize(minified.length)
-  }
-
-  const addVendorPrefixes = (css: string): string => {
-    // Add vendor prefixes for common properties
-    const prefixes = {
-      'transform': ['-webkit-transform', '-moz-transform', '-ms-transform'],
-      'transition': ['-webkit-transition', '-moz-transition', '-o-transition'],
-      'animation': ['-webkit-animation', '-moz-animation', '-o-animation'],
-      'border-radius': ['-webkit-border-radius', '-moz-border-radius'],
-      'box-shadow': ['-webkit-box-shadow', '-moz-box-shadow'],
-      'flex': ['-webkit-box', '-moz-box', '-ms-flexbox'],
-      'flex-direction': ['-webkit-box-orient', '-webkit-box-direction'],
-      'justify-content': ['-webkit-box-pack', '-moz-box-pack', '-ms-flex-pack'],
-      'align-items': ['-webkit-box-align', '-moz-box-align', '-ms-flex-align'],
-      'user-select': ['-webkit-user-select', '-moz-user-select', '-ms-user-select']
-    }
-
-    let result = css
-
-    Object.entries(prefixes).forEach(([property, vendorPrefixes]) => {
-      const regex = new RegExp(`(${property}\\s*:\\s*[^;]+;)`, 'gi')
-      result = result.replace(regex, (match) => {
-        const value = match.split(':')[1].trim().replace(';', '')
-        const prefixedRules = vendorPrefixes.map(prefix => `${prefix}: ${value};`).join('\n  ')
-        return `${prefixedRules}\n  ${match}`
-      })
-    })
-
-    return result
   }
 
   const copyToClipboard = async () => {
@@ -102,6 +59,7 @@ export default function CssMinifier() {
   }
 
   const clearAll = () => {
+    setError('')
     setInput('')
     setOutput('')
     setCopied(false)
@@ -124,6 +82,7 @@ export default function CssMinifier() {
           </CardHeader>
           <CardContent className="space-y-4">
             <Textarea
+              aria-label="CSS to minify"
               placeholder={`.example {
   color: #333;
   font-size: 16px;
@@ -137,15 +96,9 @@ export default function CssMinifier() {
               className="min-h-[300px] font-mono text-sm"
             />
             
-            <div className="flex items-center space-x-2">
-              <Switch
-                id="auto-prefixer"
-                checked={autoPrefixer}
-                onCheckedChange={setAutoPrefixer}
-              />
-              <Label htmlFor="auto-prefixer">Auto-Prefixer (add vendor prefixes)</Label>
-            </div>
-            
+            <p className="text-xs text-muted-foreground">Conservative minification preserves CSS strings, calc() spacing and custom properties.</p>
+            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+
             <div className="flex flex-wrap gap-2">
               <Button onClick={minifyCss} className="flex items-center gap-2">
                 <Minus className="h-4 w-4" />
@@ -161,7 +114,7 @@ export default function CssMinifier() {
         {/* Output Section */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center justify-between">
+            <CardTitle className="flex flex-wrap items-center justify-between gap-3">
               <span className="flex items-center gap-2">
                 <Minus className="h-5 w-5" />
                 Minified CSS
@@ -303,10 +256,10 @@ export default function CssMinifier() {
           <CardContent className="p-6">
             <div className="flex items-center gap-3 mb-3">
               <ArrowRight className="h-6 w-6 text-blue-600" />
-              <h3 className="font-semibold">Auto-Prefixer</h3>
+              <h3 className="font-semibold">Preserve CSS Values</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Automatically add vendor prefixes for better cross-browser compatibility.
+              Keep quoted strings, calculations, and existing vendor prefixes intact.
             </p>
           </CardContent>
         </Card>

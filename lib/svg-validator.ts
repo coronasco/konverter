@@ -55,7 +55,7 @@ export function validateSvg(svgString: string, strict = false): SVGValidationRes
     }
 
     // Verifică dacă are tag-ul de închidere
-    if (!trimmedSvg.includes('</svg>')) {
+    if (!trimmedSvg.includes('</svg>') && !/<svg\b[^>]*\/>/.test(trimmedSvg)) {
       return { isValid: false, error: 'SVG is missing closing tag' }
     }
 
@@ -74,8 +74,8 @@ export function validateSvg(svgString: string, strict = false): SVGValidationRes
       return { isValid: false, error: 'SVG parsing error: Invalid XML structure' }
     }
 
-    const svgElement = doc.querySelector('svg')
-    if (!svgElement) {
+    const svgElement = doc.documentElement
+    if (svgElement.localName !== 'svg' || (svgElement.namespaceURI && svgElement.namespaceURI !== 'http://www.w3.org/2000/svg')) {
       return { isValid: false, error: 'No SVG element found' }
     }
 
@@ -196,57 +196,55 @@ export function sanitizeSvg(svgString: string, options: SVGSanitizeOptions = {
   removeComments: true,
   removeMetadata: true
 }): string {
-  let sanitized = svgString
-
+  const doc = new DOMParser().parseFromString(svgString, 'image/svg+xml')
+  if (doc.querySelector('parsererror') || doc.documentElement.localName !== 'svg') {
+    throw new Error('Invalid SVG document.')
+  }
+  const svg = doc.documentElement
+  const blockedElements = new Set(['script', 'foreignobject', 'iframe', 'object', 'embed'])
+  const unsafeUrl = (value: string) => {
+    const normalized = value.replace(/[\u0000-\u0020]/g, '')
+    if (normalized.startsWith('#')) return false
+    if (/^data:image\/(png|jpeg|gif|webp);base64,/i.test(normalized)) return false
+    return options.removeExternalReferences || !/^https?:/i.test(normalized)
+  }
+  const hasUnsafeCssUrl = (value: string) => Array.from(value.matchAll(/url\(\s*(['"]?)(.*?)\1\s*\)/gi)).some(match => unsafeUrl(match[2]))
+  for (const element of Array.from(svg.querySelectorAll('*'))) {
+    const name = element.localName.toLowerCase()
+    if (blockedElements.has(name) || (element.namespaceURI && element.namespaceURI !== 'http://www.w3.org/2000/svg') ||
+      (options.allowedElements && !options.allowedElements.map(name => name.toLowerCase()).includes(name)) ||
+      (options.removeMetadata && name === 'metadata')) {
+      element.remove()
+    }
+  }
+  for (const element of [svg, ...Array.from(svg.querySelectorAll('*'))]) {
+    for (const attribute of Array.from(element.attributes)) {
+      const name = attribute.localName.toLowerCase()
+      const value = attribute.value
+      if ((options.removeEventHandlers && name.startsWith('on')) ||
+        (name === 'href' && unsafeUrl(value)) || name === 'src' ||
+        (name === 'attributename' && /href|src|^on/i.test(value)) ||
+        (name === 'style' && /@import|expression\s*\(|javascript:/i.test(value)) ||
+        (options.removeExternalReferences && hasUnsafeCssUrl(value))) {
+        element.removeAttributeNode(attribute)
+      }
+    }
+    // Do not allow CSS to fetch remote resources in the preview or exported SVG.
+    if (element.localName === 'style' && (/@import|expression\s*\(|javascript:/i.test(element.textContent ?? '') || hasUnsafeCssUrl(element.textContent ?? ''))) element.remove()
+  }
   if (options.removeComments) {
-    sanitized = sanitized.replace(/<!--[\s\S]*?-->/g, '')
+    const walker = doc.createTreeWalker(svg, NodeFilter.SHOW_COMMENT)
+    const comments: Node[] = []
+    while (walker.nextNode()) comments.push(walker.currentNode)
+    comments.forEach(comment => comment.parentNode?.removeChild(comment))
   }
-
-  if (options.removeScripts) {
-    sanitized = sanitized.replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+  // Preserve title/desc, IDs, namespaces, and local references used by accessible artwork.
+  if (!svg.hasAttribute('xmlns')) svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+  const sanitized = new XMLSerializer().serializeToString(svg)
+  if (options.maxFileSize && new Blob([sanitized]).size > options.maxFileSize) {
+    throw new Error(`Sanitized SVG exceeds maximum size limit (${options.maxFileSize} bytes)`)
   }
-
-  if (options.removeEventHandlers) {
-    sanitized = sanitized.replace(/\son\w+\s*=\s*["'][^"']*["']/gi, '')
-  }
-
-  if (options.removeExternalReferences) {
-    sanitized = sanitized.replace(/href\s*=\s*["']https?:\/\/[^"']*["']/gi, '')
-    sanitized = sanitized.replace(/src\s*=\s*["']https?:\/\/[^"']*["']/gi, '')
-  }
-
-  if (options.removeMetadata) {
-    sanitized = sanitized.replace(/<metadata[^>]*>[\s\S]*?<\/metadata>/gi, '')
-    sanitized = sanitized.replace(/<title[^>]*>[\s\S]*?<\/title>/gi, '')
-    sanitized = sanitized.replace(/<desc[^>]*>[\s\S]*?<\/desc>/gi, '')
-  }
-
-  // Verifică dimensiunea după sanitizare
-  if (options.maxFileSize) {
-    const size = new Blob([sanitized]).size
-    if (size > options.maxFileSize) {
-      throw new Error(`Sanitized SVG exceeds maximum size limit (${options.maxFileSize} bytes)`)
-    }
-  }
-
-  // Verifică elementele permise
-  if (options.allowedElements) {
-    const parser = new DOMParser()
-    const doc = parser.parseFromString(sanitized, 'image/svg+xml')
-    const allElements = doc.querySelectorAll('*')
-    
-    const disallowedElements = Array.from(allElements).filter(el => 
-      !options.allowedElements!.includes(el.tagName.toLowerCase())
-    )
-
-    if (disallowedElements.length > 0) {
-      logger.warn('Disallowed elements found during sanitization', {
-        elements: disallowedElements.map(el => el.tagName)
-      }, 'SVG_VALIDATOR')
-    }
-  }
-
-  return sanitized.trim()
+  return sanitized
 }
 
 /**
@@ -283,7 +281,7 @@ function isValidSVGElement(tagName: string): boolean {
     'feTurbulence', 'style'
   ]
   
-  return validElements.includes(tagName)
+  return validElements.some(element => element.toLowerCase() === tagName)
 }
 
 /**
@@ -308,6 +306,6 @@ function extractColors(svgString: string): Set<string> {
  */
 function isValidPathData(pathData: string): boolean {
   // Verificare simplă pentru comenzile path valide
-  const validCommands = /^[MmLlHhVvCcSsQqTtAaZz0-9\s,.-]+$/
+  const validCommands = /^[MmLlHhVvCcSsQqTtAaZz0-9eE+\s,.-]+$/
   return validCommands.test(pathData.trim())
 }

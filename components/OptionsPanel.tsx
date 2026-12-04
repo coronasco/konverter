@@ -36,25 +36,25 @@ export default function OptionsPanel({
       id: 'conservative',
       name: 'Light',
       description: 'Small cleanup with the lowest risk.',
-      reduction: '5-15%',
+      reduction: 'Comments',
     },
     {
       id: 'balanced',
       name: 'Safe',
       description: 'The best default for most SVG files.',
-      reduction: '15-30%',
+      reduction: 'Metadata',
     },
     {
       id: 'aggressive',
       name: 'Strong',
-      description: 'Cuts more size and may change some files.',
-      reduction: '30-50%',
+      description: 'Also removes indentation between structural elements.',
+      reduction: 'Whitespace',
     },
     {
       id: 'maximum',
       name: 'Maximum',
-      description: 'Use only if you are checking the result carefully.',
-      reduction: '50-70%',
+      description: 'Preserves paths, IDs and accessible text while removing indentation.',
+      reduction: 'Whitespace',
     },
   ] as const
 
@@ -134,7 +134,7 @@ export default function OptionsPanel({
             </div>
 
             <div className="rounded-[20px] border border-border/70 bg-[var(--surface-secondary)]/85 p-4 text-sm leading-6 text-muted-foreground">
-              Start with <strong className="text-foreground">Safe</strong>. Move up only if you care more about file size than preserving every little detail from the original export.
+              Start with <strong className="text-foreground">Safe</strong>. Savings depend on your file; IDs, geometry and accessibility text are preserved.
             </div>
 
             <div className="rounded-[20px] border border-border/70 bg-white/80 p-4">

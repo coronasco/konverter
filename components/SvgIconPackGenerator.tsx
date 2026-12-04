@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import JSZip from 'jszip'
 import { useDropzone } from 'react-dropzone'
 import {
@@ -56,6 +56,9 @@ export default function SvgIconPackGenerator() {
   const [includeIndexFiles, setIncludeIndexFiles] = useState(true)
   const [isExporting, setIsExporting] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [error, setError] = useState('')
+  const [activeTab, setActiveTab] = useState('react')
+  const uploadVersion = useRef(0)
 
   const parsedIcons = useMemo(
     () => parseIconFiles(uploadedIcons, useCurrentColor),
@@ -73,28 +76,37 @@ export default function SvgIconPackGenerator() {
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     multiple: true,
+    maxFiles: 100,
+    maxSize: 1024 * 1024,
+    onDropRejected: () => setError('Upload at most 100 SVG files, each smaller than 1 MB.'),
     accept: {
       'image/svg+xml': ['.svg'],
     },
     onDrop: async (files) => {
-      const nextFiles = await Promise.all(
-        files.map(async (file) => ({
-          name: file.name,
-          content: await file.text(),
-        }))
-      )
-
-      setUploadedIcons(nextFiles)
-      setSelectedIconId('')
+      if (!files.length) return
+      const version = ++uploadVersion.current
+      try {
+        if (files.reduce((bytes, file) => bytes + file.size, 0) > 10 * 1024 * 1024) throw new Error('The combined upload must be smaller than 10 MB.')
+        const nextFiles = await Promise.all(files.map(async file => ({ name: file.name, content: await file.text() })))
+        parseIconFiles(nextFiles, useCurrentColor)
+        if (version !== uploadVersion.current) return
+        setUploadedIcons(nextFiles)
+        setSelectedIconId('')
+        setError('')
+      } catch (error) {
+        if (version === uploadVersion.current) setError(error instanceof Error ? error.message : 'These files could not be read.')
+      }
     },
   })
 
   const handleCopy = async (value: string, label: string) => {
     if (!value) return
-    await navigator.clipboard.writeText(value)
-    setCopied(true)
-    showToast.success(`${label} copied to clipboard.`)
-    window.setTimeout(() => setCopied(false), 1500)
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(true)
+      showToast.success(`${label} copied to clipboard.`)
+      window.setTimeout(() => setCopied(false), 1500)
+    } catch { setError('Copy was blocked. Download the file instead.') }
   }
 
   const handleZipExport = async () => {
@@ -163,6 +175,7 @@ export default function SvgIconPackGenerator() {
 
   return (
     <div className="space-y-6 p-6">
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <div className="grid gap-6 lg:grid-cols-[0.9fr_minmax(0,1.1fr)]">
         <Card>
           <CardHeader>
@@ -262,8 +275,10 @@ export default function SvgIconPackGenerator() {
                   <p className="mb-3 text-sm font-medium text-foreground">Preview</p>
                   <div
                     className="flex min-h-[110px] items-center justify-center rounded-[18px] border border-dashed border-border/80 bg-[var(--surface-secondary)] p-4"
-                    dangerouslySetInnerHTML={{ __html: selectedIcon.svg }}
-                  />
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img alt={`Preview of ${selectedIcon.componentName}`} src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(selectedIcon.svg)}`} className="h-20 w-20 object-contain" />
+                  </div>
                 </div>
                 <div className="rounded-[24px] border border-border/70 bg-white/75 p-5">
                   <p className="text-sm font-medium text-foreground">Normalization</p>
@@ -290,7 +305,7 @@ export default function SvgIconPackGenerator() {
               variant="outline"
               onClick={() =>
                 void handleCopy(
-                  reactPreview || vuePreview || spritePreview,
+                  activeTab === 'react' ? reactPreview : activeTab === 'vue' ? vuePreview : spritePreview,
                   selectedIcon ? `${selectedIcon.componentName} output` : 'Output'
                 )
               }
@@ -302,34 +317,34 @@ export default function SvgIconPackGenerator() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <Tabs defaultValue="react" className="w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="react" disabled={!includeReact}>
+              <TabsTrigger value="react">
                 React
               </TabsTrigger>
-              <TabsTrigger value="vue" disabled={!includeVue}>
+              <TabsTrigger value="vue">
                 Vue
               </TabsTrigger>
-              <TabsTrigger value="sprite" disabled={!includeSprite}>
+              <TabsTrigger value="sprite">
                 Sprite
               </TabsTrigger>
             </TabsList>
             <TabsContent value="react">
               <div className="space-y-3">
                 <Label>React component preview</Label>
-                <Textarea readOnly value={reactPreview} className="min-h-[360px] font-mono text-sm" />
+                <Textarea aria-label="React component preview" readOnly value={reactPreview} className="min-h-[360px] font-mono text-sm" />
               </div>
             </TabsContent>
             <TabsContent value="vue">
               <div className="space-y-3">
                 <Label>Vue component preview</Label>
-                <Textarea readOnly value={vuePreview} className="min-h-[360px] font-mono text-sm" />
+                <Textarea aria-label="Vue component preview" readOnly value={vuePreview} className="min-h-[360px] font-mono text-sm" />
               </div>
             </TabsContent>
             <TabsContent value="sprite">
               <div className="space-y-3">
                 <Label>Sprite preview</Label>
-                <Textarea readOnly value={spritePreview} className="min-h-[360px] font-mono text-sm" />
+                <Textarea aria-label="Sprite preview" readOnly value={spritePreview} className="min-h-[360px] font-mono text-sm" />
               </div>
             </TabsContent>
           </Tabs>

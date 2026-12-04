@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { encodeBase64Text, decodeBase64Text } from '@/lib/tool-transformations'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -15,18 +16,20 @@ export default function Base64Converter() {
   const [base64Input, setBase64Input] = useState('')
   const [fileName, setFileName] = useState('')
   const [fileContent, setFileContent] = useState('')
+  const fileInput = useRef<HTMLInputElement>(null)
+  const uploadVersion = useRef(0)
   const [copied, setCopied] = useState({ text: false, base64: false, decoded: false })
   const [error, setError] = useState('')
 
   const encodeText = () => {
     try {
       setError('')
-      const input = fileContent || textInput
-      if (!input) {
-        setError('Nu există text sau fișier de codificat.')
+      const input = textInput
+      if (!input && !fileContent) {
+        setError('Enter text or choose a file to encode.')
         return
       }
-      const encoded = btoa(input)
+      const encoded = fileContent || encodeBase64Text(input)
       setBase64Output(encoded)
     } catch {
       setError('Failed to encode text. Please check your input.')
@@ -36,10 +39,11 @@ export default function Base64Converter() {
   const decodeBase64 = () => {
     try {
       setError('')
-      const decoded = atob(base64Input)
+      const decoded = decodeBase64Text(base64Input)
       setDecodedText(decoded)
-    } catch {
-      setError('Invalid Base64 string. Please check your input.')
+    } catch (error) {
+      setDecodedText('')
+      setError(error instanceof Error ? error.message : 'Invalid Base64 string.')
     }
   }
 
@@ -47,16 +51,23 @@ export default function Base64Converter() {
     const file = event.target.files?.[0]
     if (!file) return
 
+    if (file.size > 10 * 1024 * 1024) {
+      setError('Choose a file smaller than 10 MB.')
+      return
+    }
+    const version = ++uploadVersion.current
     setFileName(file.name)
+    setTextInput('')
     const reader = new FileReader()
     
     reader.onload = (e) => {
       try {
+        if (version !== uploadVersion.current) return
         const content = e.target?.result as string
-        setFileContent(content)
         
         // Remove data URL prefix if present
-        const base64Data = content.replace(/^data:[^;]+;base64,/, '')
+        const base64Data = content.slice(content.indexOf(',') + 1)
+        setFileContent(base64Data)
         setBase64Output(base64Data)
         setError('')
       } catch {
@@ -64,6 +75,7 @@ export default function Base64Converter() {
       }
     }
     
+    reader.onerror = () => setError('The file could not be read. Please try again.')
     reader.readAsDataURL(file)
   }
 
@@ -94,14 +106,16 @@ export default function Base64Converter() {
     
     try {
       await navigator.clipboard.writeText(text)
-      setCopied({ ...copied, [type]: true })
-      setTimeout(() => setCopied({ ...copied, [type]: false }), 2000)
+      setCopied(previous => ({ ...previous, [type]: true }))
+      setTimeout(() => setCopied(previous => ({ ...previous, [type]: false })), 2000)
     } catch (err) {
       console.error('Failed to copy to clipboard: ', err)
     }
   }
 
   const clearAll = () => {
+    uploadVersion.current++
+    if (fileInput.current) fileInput.current.value = ''
     setTextInput('')
     setBase64Output('')
     setDecodedText('')
@@ -142,7 +156,14 @@ export default function Base64Converter() {
                     id="text-input"
                     placeholder="Enter text to encode to Base64..."
                     value={textInput}
-                    onChange={(e) => setTextInput(e.target.value)}
+                    onChange={(e) => {
+                      uploadVersion.current++
+                      setTextInput(e.target.value)
+                      setFileContent('')
+                      setFileName('')
+                      setBase64Output('')
+                      if (fileInput.current) fileInput.current.value = ''
+                    }}
                     rows={8}
                   />
                 </div>
@@ -153,13 +174,14 @@ export default function Base64Converter() {
                     <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
                     <input
                       type="file"
+                      ref={fileInput}
                       onChange={handleFileUpload}
                       className="hidden"
                       id="file-upload"
                     />
                     <label htmlFor="file-upload" className="cursor-pointer">
                       <span className="text-sm text-muted-foreground">
-                        Click to upload or drag and drop
+                        Choose a file (up to 10 MB)
                       </span>
                     </label>
                     {fileName && (
@@ -170,7 +192,7 @@ export default function Base64Converter() {
                   </div>
                 </div>
 
-                <Button onClick={encodeText} className="w-full" disabled={!textInput.trim() && !fileContent}>
+                <Button onClick={encodeText} className="w-full" disabled={!textInput && !fileContent}>
                   <Code className="h-4 w-4 mr-2" />
                   Encode to Base64
                 </Button>
@@ -193,7 +215,7 @@ export default function Base64Converter() {
                         onClick={() => copyToClipboard(base64Output, 'base64')}
                         className="flex items-center gap-2"
                       >
-                        {copied.base64 ? 'Copied!' : <Copy className="h-4 w-4" />}
+                        {copied.base64 ? null : <Copy className="h-4 w-4" />}
                         {copied.base64 ? 'Copied!' : 'Copy'}
                       </Button>
                       <Button
@@ -214,6 +236,7 @@ export default function Base64Converter() {
                   <div className="space-y-4">
                     <Textarea
                       value={base64Output}
+                      aria-label="Base64 output"
                       readOnly
                       rows={8}
                       className="font-mono text-sm"
@@ -278,7 +301,7 @@ export default function Base64Converter() {
                         onClick={() => copyToClipboard(decodedText, 'decoded')}
                         className="flex items-center gap-2"
                       >
-                        {copied.decoded ? 'Copied!' : <Copy className="h-4 w-4" />}
+                        {copied.decoded ? null : <Copy className="h-4 w-4" />}
                         {copied.decoded ? 'Copied!' : 'Copy'}
                       </Button>
                       <Button
@@ -299,6 +322,7 @@ export default function Base64Converter() {
                   <div className="space-y-4">
                     <Textarea
                       value={decodedText}
+                      aria-label="Decoded text"
                       readOnly
                       rows={8}
                     />
@@ -340,7 +364,7 @@ export default function Base64Converter() {
               <h3 className="font-semibold">Text Encoding</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Encode any text string to Base64 format for safe transmission and storage.
+              Encode UTF-8 text, including accents and emoji, as Base64.
             </p>
           </CardContent>
         </Card>
@@ -389,7 +413,7 @@ export default function Base64Converter() {
             <div className="space-y-3">
               <h4 className="font-semibold">Decoding Examples:</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li>• Extract embedded images</li>
+                <li>• Inspect encoded UTF-8 text</li>
                 <li>• Decode API responses</li>
                 <li>• Convert stored data</li>
                 <li>• Debug encoded content</li>

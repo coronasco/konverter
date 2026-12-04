@@ -1,17 +1,10 @@
-import { Metadata } from 'next'
+import { getToolMetadata } from '@/lib/seo-config'
 import FaviconPwaGenerator from '@/components/FaviconPwaGenerator'
 import BreadcrumbSchema, { generateBreadcrumbs } from '@/components/BreadcrumbSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ToolPageLayout from '@/components/ToolPageLayout'
 
-export const metadata: Metadata = {
-  title: 'Favicon + PWA Asset Pack Generator | Konverter',
-  description:
-    'Generate favicons, app icons, a web manifest, and HTML tags from one uploaded logo with a browser-based asset workflow.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/favicon-generator',
-  },
-}
+export const metadata = getToolMetadata('/favicon-generator')
 
 const faqs = [
   {
@@ -57,19 +50,19 @@ export default function FaviconGeneratorPage() {
           },
         ]}
         helpfulPoints={[
-          {
-            title: 'Practical previews',
-            description: 'Preview how the icon set looks in a browser tab, on a home screen, and inside a maskable-safe area before you export it.',
-          },
-          {
-            title: 'Implementation details included',
-            description: 'Manifest content and HTML tags are part of the workflow, which makes the tool useful beyond simple image export.',
-          },
-          {
-            title: 'Good fit for SVG-first work',
-            description: 'This builds directly on the site’s SVG and asset-prep focus instead of expanding into unrelated product territory.',
-          },
-        ]}
+  {
+    "title": "1. Upload a clear logo",
+    "description": "Start with an SVG or high-resolution image. Keep the main mark recognizable at the smallest preview size."
+  },
+  {
+    "title": "2. Adjust the safe area",
+    "description": "Set background and padding. Check that the mark stays inside the maskable area and remains legible in a browser tab."
+  },
+  {
+    "title": "3. Install the icon pack",
+    "description": "Download the ZIP, put the files at the expected paths, and add the supplied HTML tags and manifest to your site."
+  }
+]}
         faqs={faqs}
       >
         <FaviconPwaGenerator />

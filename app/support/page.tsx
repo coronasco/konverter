@@ -1,18 +1,15 @@
-import { Metadata } from 'next'
+import { createPageMetadata } from '@/lib/seo-config'
 import Link from 'next/link'
 import { Coffee, MessageSquareMore } from 'lucide-react'
 import SectionIntro from '@/components/SectionIntro'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
-export const metadata: Metadata = {
-  title: 'Support Konverter',
-  description:
-    'Support the project, follow the blog, or get in touch if Konverter has been useful in your frontend workflow.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/support',
-  },
-}
+export const metadata = createPageMetadata({
+  path: '/support',
+  title: 'Support Konverter Online',
+  description: 'Help maintain Konverter Online, report a problem or get in touch about the free browser tools.',
+})
 
 const reasons = [
   {
@@ -35,8 +32,9 @@ export default function SupportPage() {
       <section className="section-frame section-grid-background">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
           <SectionIntro
+            as="h1"
             eyebrow="Support"
-            title="If Konverter helped, this is where you can support it"
+            title="Support Konverter Online"
             description="Use the tools, share them if they were useful, and if you want to help me keep building more of them, you can buy me a coffee."
           />
           <Card className="border-border/70">
@@ -48,7 +46,7 @@ export default function SupportPage() {
             </CardHeader>
             <CardContent className="space-y-4 text-sm leading-6 text-muted-foreground">
               <p>
-                A coffee helps me keep working on the site without turning it into a mess of popups, paywalls, or junk.
+                Your support helps fund hosting, fixes and improvements to the free tools.
               </p>
               <Button asChild className="w-full">
                 <a href="https://coff.ee/danielzahav" target="_blank" rel="noopener noreferrer">

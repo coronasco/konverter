@@ -50,12 +50,12 @@ export default function Breadcrumbs() {
   if (!breadcrumbs) return null
 
   return (
-    <nav className="site-container mb-6 flex items-center space-x-1 text-sm text-muted-foreground">
+    <nav aria-label="Breadcrumb" className="site-container flex flex-wrap items-center gap-y-2 text-sm text-muted-foreground">
       {breadcrumbs.map((breadcrumb, index) => (
         <div key={breadcrumb.href} className="flex items-center">
           {index > 0 && <ChevronRight className="h-4 w-4 mx-1" />}
           {breadcrumb.current ? (
-            <span className="font-medium text-foreground">
+            <span aria-current="page" className="font-medium text-foreground">
               {breadcrumb.label}
             </span>
           ) : (

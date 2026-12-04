@@ -1,341 +1,153 @@
-export interface SEOConfig {
+import type { Metadata } from 'next'
+import { getToolByHref } from '@/lib/tool-catalog'
+
+export const SITE_URL = 'https://www.konverter-online.com'
+export const SITE_NAME = 'Konverter Online'
+export const SOCIAL_IMAGE = `${SITE_URL}/opengraph-image`
+
+interface PageMeta {
+  path: string
   title: string
   description: string
-  keywords: string
-  canonical: string
-  ogTitle: string
-  ogDescription: string
-  ogImage: string
-  ogImageAlt: string
-  twitterTitle: string
-  twitterDescription: string
-  structuredData: Record<string, unknown>
 }
 
-export const seoConfig: Record<string, SEOConfig> = {
-  home: {
-    title: "Konverter Online - Free Developer Tools for SVG, JSON, CSS & More",
-    description: "🚀 Convert SVG to React/CSS instantly! Free developer tools: JSON formatter, CSS minifier, password generator, QR codes & more. No signup required. Try now!",
-    keywords: "developer tools, svg converter, json formatter, css minifier, color generator, password generator, qr code generator, url shortener, base64 converter, online tools, free tools, web development tools, coding tools, programming utilities, svg to react converter online free, json beautifier validator online, css compressor optimizer tool, how to convert svg to jsx component, free password generator strong secure, online qr code maker custom logo, developer productivity tools 2024, web development utilities free online, svg optimization tool reduce file size, json formatter with syntax highlighting",
-    canonical: "https://www.konverter-online.com/",
-    ogTitle: "Konverter Online - Free Developer Tools",
-    ogDescription: "Professional developer tools for SVG, JSON, CSS, and more. Free online utilities for web developers.",
-    ogImage: "https://www.konverter-online.com/og-image.svg",
-    ogImageAlt: "Konverter Online Developer Tools",
-    twitterTitle: "Konverter Online - Free Developer Tools",
-    twitterDescription: "Professional developer tools for SVG, JSON, CSS, and more.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Konverter Online",
-      "url": "https://www.konverter-online.com/",
-      "description": "Free online developer tools for SVG conversion, JSON formatting, CSS minification, and color palette generation.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+/** Use the same page identity in search results, link previews, and canonical URLs. */
+export function createPageMetadata({ path, title, description }: PageMeta): Metadata {
+  const canonical = `${SITE_URL}${path === '/' ? '/' : path}`
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
       },
-      "featureList": [
-        "SVG to React/JSX Converter",
-        "JSON Formatter and Validator",
-        "CSS Minifier",
-        "Color Palette Generator",
-        "Password Generator",
-        "QR Code Generator",
-        "URL Shortener",
-        "Base64 Converter"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Daniel Zaharia"
-      }
-    }
-  },
-  "password-generator": {
-    title: "Password Generator - Create Strong Secure Passwords | Free Online Tool",
-    description: "🔒 Generate unbreakable passwords instantly! Customizable length, symbols & strength analysis. Military-grade security. Copy with one click!",
-    keywords: "password generator, strong password, secure password, random password, password creator, password maker, online password generator, free password generator, secure password generator, password strength checker, password generator online, random password generator, strong password generator, secure password creator, password maker online, password strength analyzer, password entropy calculator, password security tool, password generator free, password strength meter",
-    canonical: "https://www.konverter-online.com/password-generator",
-    ogTitle: "Password Generator - Create Strong Secure Passwords",
-    ogDescription: "Generate strong, secure passwords with our free online password generator. Customize length, character types, and strength.",
-    ogImage: "https://www.konverter-online.com/og-image.svg",
-    ogImageAlt: "Password Generator Tool",
-    twitterTitle: "Password Generator - Create Strong Secure Passwords",
-    twitterDescription: "Generate strong, secure passwords with our free online password generator.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Password Generator",
-      "url": "https://www.konverter-online.com/password-generator",
-      "description": "Generate strong, secure passwords with customizable options and real-time strength analysis.",
-      "applicationCategory": "SecurityApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "Customizable password length (4-64 characters)",
-        "Character type selection (uppercase, lowercase, numbers, symbols)",
-        "Exclude similar characters",
-        "Exclude ambiguous characters",
-        "Real-time password strength analysis",
-        "Entropy calculation",
-        "Crack time estimation",
-        "Copy to clipboard functionality"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Daniel Zaharia"
-      }
-    }
-  },
-  "qr-generator": {
-    title: "QR Code Generator - Create Custom QR Codes Online | Free Tool",
-    description: "📱 Create custom QR codes in seconds! URLs, WiFi, email, phone numbers. Add logos, colors & download PNG/SVG. Free & unlimited!",
-    keywords: "qr code generator, qr code creator, custom qr codes, wifi qr code, email qr code, phone qr code, qr code download, online qr generator, free qr code maker, qr code customizer, qr code generator online, qr code maker, qr code creator online, qr code with logo, custom qr code generator, qr code for wifi, qr code for email, qr code for phone, qr code for url, qr code generator free, qr code maker online, qr code customizer online",
-    canonical: "https://www.konverter-online.com/qr-generator",
-    ogTitle: "QR Code Generator - Create Custom QR Codes Online",
-    ogDescription: "Generate custom QR codes for URLs, text, email, phone numbers, and WiFi networks. Download as PNG or copy to clipboard.",
-    ogImage: "https://www.konverter-online.com/og-image.svg",
-    ogImageAlt: "QR Code Generator Tool",
-    twitterTitle: "QR Code Generator - Create Custom QR Codes Online",
-    twitterDescription: "Generate custom QR codes for URLs, text, email, phone numbers, and WiFi networks.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "QR Code Generator",
-      "url": "https://www.konverter-online.com/qr-generator",
-      "description": "Generate custom QR codes for URLs, text, email, phone numbers, and WiFi networks with advanced customization options.",
-      "applicationCategory": "UtilityApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "Multiple QR code types (URL, text, email, phone, WiFi)",
-        "Custom colors and styling",
-        "Logo integration in center",
-        "Adjustable size and margins",
-        "High-resolution PNG download",
-        "Copy to clipboard functionality",
-        "Real-time preview",
-        "Error correction support"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Daniel Zaharia"
-      }
-    }
-  },
-  "color-generator": {
-    title: "Color Generator - Extract Color Palettes from Images | Free Online Tool",
-    description: "🎨 Extract perfect color palettes from any image! Get HEX, RGB, HSL codes instantly. Create stunning color schemes for design projects. Free & unlimited!",
-    keywords: "color generator, color palette, color extractor, image color picker, color scheme generator, hex color codes, rgb color values, color palette from image, online color tool, free color generator, color picker tool, color scheme creator, color palette generator, image color analysis, color extraction tool, color palette maker, color scheme builder, color tool online, color generator free",
-    canonical: "https://www.konverter-online.com/color-generator",
-    ogTitle: "Color Generator - Extract Color Palettes from Images",
-    ogDescription: "Extract beautiful color palettes from images. Get hex codes, RGB values, and create stunning color schemes.",
-    ogImage: "https://www.konverter-online.com/og-image.svg",
-    ogImageAlt: "Color Generator Tool",
-    twitterTitle: "Color Generator - Extract Color Palettes from Images",
-    twitterDescription: "Extract beautiful color palettes from images with hex codes and RGB values.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Color Generator",
-      "url": "https://www.konverter-online.com/color-generator",
-      "description": "Extract beautiful color palettes from images with hex codes, RGB values, and color scheme generation.",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "Image color extraction",
-        "Multiple color formats (HEX, RGB, HSL)",
-        "Color palette generation",
-        "Color scheme suggestions",
-        "Color contrast analysis",
-        "Export color codes",
-        "Image upload support",
-        "Real-time color preview"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Daniel Zaharia"
-      }
-    }
-  },
-  "json-formatter": {
-    title: "JSON Formatter - Format, Validate & Beautify JSON Online | Free Tool",
-    description: "✨ Format messy JSON in seconds! Free JSON beautifier with syntax highlighting, validation & error detection. Copy, download & share instantly. No limits!",
-    keywords: "json formatter, json beautifier, json validator, json prettifier, json syntax checker, json formatter online, free json tool, json beautifier online, json validator online, json syntax highlighter, json formatter tool, json beautifier tool, json validator tool, json prettifier online, json syntax checker online, json formatter free, json beautifier free, json validator free",
-    canonical: "https://www.konverter-online.com/json-formatter",
-    ogTitle: "JSON Formatter - Format, Validate & Beautify JSON Online",
-    ogDescription: "Format, validate, and beautify JSON data with syntax highlighting and error detection.",
-    ogImage: "https://www.konverter-online.com/og-image.svg",
-    ogImageAlt: "JSON Formatter Tool",
-    twitterTitle: "JSON Formatter - Format, Validate & Beautify JSON Online",
-    twitterDescription: "Format, validate, and beautify JSON data with syntax highlighting.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "JSON Formatter",
-      "url": "https://www.konverter-online.com/json-formatter",
-      "description": "Format, validate, and beautify JSON data with syntax highlighting and error detection.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "JSON formatting and beautification",
-        "Syntax validation",
-        "Error detection and highlighting",
-        "Multiple indentation options",
-        "Syntax highlighting",
-        "Copy to clipboard",
-        "Minify JSON",
-        "Export formatted JSON"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Daniel Zaharia"
-      }
-    }
-  },
-  "css-minifier": {
-    title: "CSS Minifier - Compress CSS Code Online | Free Tool",
-    description: "Minify and compress CSS code with our free online CSS minifier. Reduce file size, improve loading speed, and optimize your stylesheets. Perfect for web developers and performance optimization.",
-    keywords: "css minifier, css compressor, css optimizer, css minification, css compression tool, css minifier online, free css tool, css optimizer online, css compression online, css minification tool, css compressor tool, css optimizer tool, css minifier free, css compressor free, css optimizer free, css minification online, css compression online",
-    canonical: "https://www.konverter-online.com/css-minifier",
-    ogTitle: "CSS Minifier - Compress CSS Code Online",
-    ogDescription: "Minify and compress CSS code to reduce file size and improve loading speed.",
-    ogImage: "https://www.konverter-online.com/og-image.svg",
-    ogImageAlt: "CSS Minifier Tool",
-    twitterTitle: "CSS Minifier - Compress CSS Code Online",
-    twitterDescription: "Minify and compress CSS code to reduce file size and improve performance.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "CSS Minifier",
-      "url": "https://www.konverter-online.com/css-minifier",
-      "description": "Minify and compress CSS code to reduce file size and improve loading speed.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "CSS minification",
-        "Comment removal",
-        "Whitespace optimization",
-        "File size reduction",
-        "Performance optimization",
-        "Copy to clipboard",
-        "Download minified CSS",
-        "Original vs minified comparison"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Daniel Zaharia"
-      }
-    }
-  },
-  "url-shortener": {
-    title: "URL Shortener - Create Short Links Online | Free Tool",
-    description: "Create short, shareable URLs with our free online URL shortener. Track clicks, generate QR codes, and share links easily. Perfect for social media, marketing campaigns, and link sharing.",
-    keywords: "url shortener, link shortener, short url generator, url shortener online, free url shortener, link shortener online, short url creator, url shortener tool, link shortener tool, short url maker, url shortener free, link shortener free, short url generator online, url shortener tool online, link shortener tool online",
-    canonical: "https://www.konverter-online.com/url-shortener",
-    ogTitle: "URL Shortener - Create Short Links Online",
-    ogDescription: "Create short, shareable URLs with click tracking and QR code generation.",
-    ogImage: "https://www.konverter-online.com/og-image.svg",
-    ogImageAlt: "URL Shortener Tool",
-    twitterTitle: "URL Shortener - Create Short Links Online",
-    twitterDescription: "Create short, shareable URLs with click tracking and QR codes.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "URL Shortener",
-      "url": "https://www.konverter-online.com/url-shortener",
-      "description": "Create short, shareable URLs with click tracking and QR code generation.",
-      "applicationCategory": "UtilityApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "URL shortening",
-        "Click tracking",
-        "QR code generation",
-        "Link sharing",
-        "Custom short URLs",
-        "Analytics dashboard",
-        "Bulk URL shortening",
-        "API access"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Daniel Zaharia"
-      }
-    }
-  },
-  "base64-converter": {
-    title: "Base64 Converter - Encode/Decode Base64 Online | Free Tool",
-    description: "Convert text, images, and files to Base64 encoding with our free online Base64 converter. Encode and decode Base64 strings easily. Perfect for developers working with data encoding and file transfers.",
-    keywords: "base64 converter, base64 encoder, base64 decoder, base64 converter online, free base64 tool, base64 encoder online, base64 decoder online, base64 converter tool, base64 encoder tool, base64 decoder tool, base64 converter free, base64 encoder free, base64 decoder free, base64 encoding tool, base64 decoding tool",
-    canonical: "https://www.konverter-online.com/base64-converter",
-    ogTitle: "Base64 Converter - Encode/Decode Base64 Online",
-    ogDescription: "Convert text, images, and files to Base64 encoding. Encode and decode Base64 strings easily.",
-    ogImage: "https://www.konverter-online.com/og-image.svg",
-    ogImageAlt: "Base64 Converter Tool",
-    twitterTitle: "Base64 Converter - Encode/Decode Base64 Online",
-    twitterDescription: "Convert text, images, and files to Base64 encoding with our free tool.",
-    structuredData: {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Base64 Converter",
-      "url": "https://www.konverter-online.com/base64-converter",
-      "description": "Convert text, images, and files to Base64 encoding. Encode and decode Base64 strings easily.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "Text to Base64 encoding",
-        "Base64 to text decoding",
-        "File to Base64 conversion",
-        "Image to Base64 encoding",
-        "Copy to clipboard",
-        "Download encoded files",
-        "Batch processing",
-        "URL-safe encoding"
-      ],
-      "author": {
-        "@type": "Person",
-        "name": "Daniel Zaharia"
-      }
-    }
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: SITE_NAME,
+      type: 'website',
+      locale: 'en_US',
+      images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, alt: 'Konverter Online — free browser tools' }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [SOCIAL_IMAGE] },
   }
 }
 
-export function getSEOConfig(path: string): SEOConfig {
-  const key = path === '/' ? 'home' : path.slice(1)
-  return seoConfig[key] || seoConfig.home
-} 
+const toolMeta: Record<string, Omit<PageMeta, 'path'>> = {
+  '/': {
+    title: 'SVG Converter — SVG to JSX, CSS & Base64 | Konverter',
+    description: 'Convert SVG to React JSX, CSS backgrounds or Base64 online. Preview, optimize and export your SVG in the browser. Free, with no sign-up.',
+  },
+  '/json-formatter': {
+    title: 'JSON Formatter & Validator — Format JSON Online | Konverter',
+    description: 'Format, validate and minify JSON online. Paste a JSON document, find syntax errors, convert to YAML and copy the result. Processing stays in your browser.',
+  },
+  '/css-minifier': {
+    title: 'CSS Minifier — Compress CSS Online | Konverter',
+    description: 'Minify CSS online, compare the input and output sizes, and copy or download your stylesheet. Free browser tool with no sign-up.',
+  },
+  '/base64-converter': {
+    title: 'Base64 Encoder & Decoder — Text and Files | Konverter',
+    description: 'Encode text or files to Base64 and decode Base64 to text online. Copy or download the result with processing in your browser. No sign-up needed.',
+  },
+  '/favicon-generator': {
+    title: 'Favicon Generator — ICO, PNG & PWA Icons | Konverter',
+    description: 'Turn an SVG or PNG logo into a favicon and PWA icon pack. Preview the icons and download the assets, web manifest and HTML tags in one ZIP.',
+  },
+  '/svg-icon-pack-generator': {
+    title: 'SVG Icon Pack Generator — React, Vue & Sprites | Konverter',
+    description: 'Batch convert SVG icons into React or Vue components and SVG sprites. Normalize file names and download an icon pack as a ZIP in your browser.',
+  },
+  '/design-token-generator': {
+    title: 'Design Token Generator — CSS, JSON & Tailwind | Konverter',
+    description: 'Create color, spacing, radius and typography tokens. Export CSS variables, JSON design tokens or Tailwind configuration from one browser tool.',
+  },
+  '/color-generator': {
+    title: 'Color Palette from Image — Color Generator | Konverter',
+    description: 'Extract a color palette from an image. Preview HEX and RGB values, and copy CSS color variables directly in your browser.',
+  },
+  '/password-generator': {
+    title: 'Random Password Generator — Free Online Tool | Konverter',
+    description: 'Generate random passwords in your browser. Choose the length and character types, exclude similar characters, and copy your password without an account.',
+  },
+  '/qr-generator': {
+    title: 'QR Code Generator — URL, WiFi & Text | Konverter',
+    description: 'Create QR codes for URLs, text, WiFi, email and phone numbers. Customize colors and download a PNG. Free online QR code maker with no sign-up.',
+  },
+  '/url-shortener': {
+    title: 'URL Shortener — Create Short Links with TinyURL | Konverter',
+    description: 'Shorten a link through TinyURL, copy it or make a QR code. This tool sends your URL to TinyURL; it does not offer click analytics or custom domains.',
+  },
+  '/time-tracker': {
+    title: 'Online Time Tracker — Work Timer & Hourly Rates | Konverter',
+    description: 'Track work sessions, projects and hourly rates with a free online time tracker. Session history is saved in this browser. No account required.',
+  },
+  '/image-converter': {
+    title: 'Image Converter — PNG, JPG & WebP, Resize Online | Konverter',
+    description: 'Convert PNG, JPG and WebP images in your browser. Resize the image, choose an output format and download the result. No file upload to a server.',
+  },
+  '/url-encoder-decoder': {
+    title: 'URL Encoder & Decoder — Percent Encoding Online | Konverter',
+    description: 'Encode or decode URLs and query values online. Choose full URL or component mode, handle Unicode text and copy the result. Runs in your browser.',
+  },
+}
+
+export function getToolMetadata(path: string): Metadata {
+  const tool = getToolByHref(path)
+  const details = toolMeta[path] ?? (tool ? {
+    title: `${tool.shortName} — Free Online Tool | Konverter`,
+    description: tool.description,
+  } : undefined)
+  if (!details) throw new Error(`Missing metadata for tool: ${path}`)
+  return createPageMetadata({ path, ...details })
+}
+
+export function getToolStructuredData(path: string): Record<string, unknown> | null {
+  const tool = getToolByHref(path)
+  if (!tool) return null
+  const url = `${SITE_URL}${path}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#application`,
+    name: tool.shortName,
+    url,
+    description: toolMeta[path]?.description ?? tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires a modern web browser with JavaScript enabled.',
+    inLanguage: 'en',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+  }
+}
+
+/** JSON-LD belongs in a script element; escape markup even for local content. */
+export function serializeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+
+// Compatibility for the older SEOHead helper. Unknown tools must never claim the home canonical.
+export function getSEOConfig(path: string) {
+  const metadata = getToolMetadata(path)
+  const title = String(metadata.title)
+  const description = String(metadata.description)
+  return {
+    title, description, keywords: undefined,
+    canonical: `${SITE_URL}${path}`,
+    ogTitle: title, ogDescription: description,
+    ogImage: SOCIAL_IMAGE, ogImageAlt: 'Konverter Online — free browser tools',
+    twitterTitle: title, twitterDescription: description,
+    structuredData: getToolStructuredData(path),
+  }
+}

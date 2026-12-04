@@ -2,6 +2,7 @@
 title: "QR Code Generator: Create Custom QR Codes for Any Purpose"
 description: "Learn how QR codes work, their applications, and how to generate custom QR codes with different styles and colors. Plus, discover my free online QR code generator tool."
 date: "2025-05-25"
+updated: "2026-12-04"
 author: "Daniel"
 excerpt: "Master QR code generation for marketing, contact sharing, and digital content. Learn how to create custom, branded QR codes that stand out and work reliably."
 category: "Tools"
@@ -17,7 +18,7 @@ QR (Quick Response) codes are two-dimensional barcodes that can store various ty
 - **Website URLs** - Link directly to any website
 - **Contact information** - Name, phone, email, address
 - **WiFi credentials** - Network name and password
-- **Text messages** - Pre-written SMS messages
+- **Text** - Encode a plain-text message; there is no dedicated SMS form messages
 - **Email addresses** - Pre-filled email composition
 - **Phone numbers** - Direct dialing
 
@@ -35,28 +36,28 @@ QR codes offer several advantages for businesses and individuals:
 
 The [QR Code Generator](https://www.konverter-online.com/qr-generator) makes creating QR codes effortless:
 
-1. **Enter your content** - URL, text, contact info, or WiFi details
+1. **Enter your content** - URL, text, email, phone number or WiFi details
 2. **Customize appearance** - Choose colors, size, and style
 3. **Generate QR code** - Get your custom QR code instantly
-4. **Download or share** - Save as image or copy the link
+4. **Download or copy** - Save the PNG image or copy it where supported
 
-Everything runs in your browser, so your data never leaves your device.
+QR generation runs in your browser. The website also uses analytics and advertising services described in the [privacy policy](/privacy).
 
 ## Step-by-Step Guide to Creating QR Codes
 
 ### Step 1: Choose Your Content Type
 You can create QR codes for:
 - **Website URLs** - Link to any website or landing page
-- **Contact information** - Business card details
+- **Contact link** - Use a website URL that points to your contact page; there is no dedicated vCard form
 - **WiFi networks** - Share network credentials
-- **Text messages** - Pre-written SMS
+- **Text** - Encode a plain-text message; there is no dedicated SMS form
 - **Email addresses** - Pre-filled email composition
 - **Phone numbers** - Direct dialing
 - **Plain text** - Any text content
 
 ### Step 2: Enter Your Information
 - **For URLs** - Paste the complete website address
-- **For contact info** - Fill in name, phone, email, etc.
+- **For email or phone** - Fill in the corresponding address or number
 - **For WiFi** - Enter network name and password
 - **For text** - Type your message
 
@@ -64,12 +65,12 @@ You can create QR codes for:
 - **Choose colors** - Foreground and background colors
 - **Select size** - Small, medium, or large
 - **Add logo** - Include your brand logo (optional)
-- **Set error correction** - Choose reliability level
+- **Error correction** - The tool selects medium correction normally and high correction when a logo is added
 
 ### Step 4: Generate and Download
 - **Preview your QR code** - See how it looks
-- **Download as image** - PNG, JPG, or SVG format
-- **Copy the link** - Share the generated URL
+- **Download as image** - Save a PNG file
+- **Copy the image** - Use the clipboard action if your browser supports it
 - **Print or use** - Add to materials or digital content
 
 ## QR Code Content Types
@@ -143,11 +144,11 @@ Add your brand logo:
 - **Test thoroughly** - Ensure scanning still works
 
 ### Error Correction Levels
-Choose based on your needs:
+The QR standard has four levels. Konverter selects M without a logo and H with a logo; it does not expose a manual level selector. These rates refer to codewords, not the percentage of the picture that can safely be covered. See [DENSO WAVE’s error correction explanation](https://www.qrcode.com/en/about/error_correction.html).
 - **Low (L)** - 7% recovery, smallest size
 - **Medium (M)** - 15% recovery, good balance
-- **High (H)** - 25% recovery, more reliable
-- **Highest (Q)** - 30% recovery, maximum reliability
+- **Quartile (Q)** - About 25% of codewords can be restored
+- **High (H)** - About 30% of codewords can be restored
 
 ## Real-World Applications
 
@@ -171,6 +172,8 @@ Choose based on your needs:
 - **Gift cards** - Link to digital gift cards
 
 ## QR Code Analytics and Tracking
+
+Konverter creates static QR images and does not record scans, locations or devices. The options below require a separate destination website or analytics service that you configure and disclose appropriately.
 
 ### Basic Tracking
 - **Scan count** - Monitor how many times code is scanned
@@ -214,8 +217,8 @@ Choose based on your needs:
 
 ### Privacy Features
 The [QR Code Generator](https://www.konverter-online.com/qr-generator) prioritizes privacy:
-- **No data collection** - Your content never leaves your browser
-- **No tracking** - The tool doesn't monitor your usage
+- **Local generation** - QR content is processed in the browser
+- **Site services** - The site uses analytics and advertising; see the [privacy policy](/privacy)
 - **Client-side generation** - All processing happens locally
 - **Secure transmission** - Use HTTPS for all operations
 
@@ -251,4 +254,4 @@ Looking for other useful developer tools? Check out the complete toolkit:
 - **[JSON Formatter](https://www.konverter-online.com/json-formatter)** - Format and validate JSON data
 - **[CSS Minifier](https://www.konverter-online.com/css-minifier)** - Optimize your CSS files
 
-All tools are free, run entirely in your browser, and require no registration. Happy generating! 
+The tools are free and do not require registration. Most processing happens in your browser; the URL shortener uses TinyURL. See the [privacy policy](/privacy) for analytics and third-party services. Happy generating!

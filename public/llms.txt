@@ -1,0 +1,34 @@
+# Konverter Online
+
+> Free browser tools for SVG, images, text and development tasks. No account is required.
+
+This file is a directory for readers and assistants. It is not a guarantee of search indexing, rankings or AI citations. Each linked page is the authoritative description of that tool's current behavior and limitations.
+
+## Tools
+
+- [SVG converter](https://www.konverter-online.com/): Convert SVG to React JSX, CSS data URIs or Base64; preview, optimize and export.
+- [All tools](https://www.konverter-online.com/tools): Browse and search the complete tool collection.
+- [Image converter](https://www.konverter-online.com/image-converter): Convert PNG, JPG and WebP images and change their dimensions in the browser.
+- [URL encoder and decoder](https://www.konverter-online.com/url-encoder-decoder): Percent-encode or decode a full URL or a component such as a query value.
+- [JSON formatter](https://www.konverter-online.com/json-formatter): Format, validate and minify JSON.
+- [CSS minifier](https://www.konverter-online.com/css-minifier): Minify a stylesheet and compare input and output sizes.
+- [Base64 converter](https://www.konverter-online.com/base64-converter): Encode text or files and decode Base64 text.
+- [Favicon generator](https://www.konverter-online.com/favicon-generator): Generate favicon and PWA assets from a logo.
+- [SVG icon pack generator](https://www.konverter-online.com/svg-icon-pack-generator): Export SVG icons as React or Vue components or a sprite.
+- [Design token generator](https://www.konverter-online.com/design-token-generator): Export CSS variables, JSON tokens and Tailwind configuration.
+- [Color generator](https://www.konverter-online.com/color-generator): Extract an image palette and copy color values.
+- [Password generator](https://www.konverter-online.com/password-generator): Generate a password with configurable length and character types.
+- [QR code generator](https://www.konverter-online.com/qr-generator): Create QR codes for URLs, text, WiFi, email and phone numbers.
+- [Time tracker](https://www.konverter-online.com/time-tracker): Track work sessions and rates, with history stored in this browser.
+- [URL shortener](https://www.konverter-online.com/url-shortener): Submit a URL to the third-party TinyURL service to obtain a short link.
+
+## Guides and site information
+
+- [Developer guides](https://www.konverter-online.com/blog): Examples and background information for the tools.
+- [Privacy policy](https://www.konverter-online.com/privacy): Browser storage, analytics, advertising and third-party services.
+- [Support](https://www.konverter-online.com/support): Project support and contact information.
+- [Sitemap](https://www.konverter-online.com/sitemap.xml): Canonical public page URLs.
+
+## Processing and limitations
+
+Image conversion, code formatting and encoding run locally in the browser. The URL shortener sends the entered URL to TinyURL. The website uses analytics and advertising services; browser-side processing does not mean the site has no tracking. Password strength estimates are not security guarantees. No tool guarantees search rankings, file size savings or lossless conversion between every format.

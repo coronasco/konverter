@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Copy, Download, QrCode, Palette, Upload, X } from 'lucide-react'
 import QRCode from 'qrcode'
+import { escapeWifiValue, normalizeHttpUrl } from '@/lib/tool-transformations'
 
 interface QrData {
   type: 'url' | 'text' | 'email' | 'phone' | 'wifi'
@@ -46,9 +47,20 @@ export default function QrCodeGenerator() {
     size: 20
   })
   const [copied, setCopied] = useState(false)
+  const [error, setError] = useState('')
+  const generationVersion = useRef(0)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-    const generateQRWithLogo = useCallback(async () => {
+  useEffect(() => {
+    const url = new URLSearchParams(window.location.search).get('url')
+    if (url) {
+      try { setQrData({ type: 'url', content: normalizeHttpUrl(url) }) } catch { /* Ignore invalid URL prefills. */ }
+    }
+  }, [])
+
+  const generateQRWithLogo = useCallback(async () => {
+    const version = ++generationVersion.current
+    setError('')
     let hasContent = false
     let qrContent = ''
     
@@ -71,13 +83,18 @@ export default function QrCodeGenerator() {
         break
       case 'wifi':
         hasContent = !!qrData.ssid?.trim()
-        qrContent = `WIFI:T:${qrData.encryption || 'WPA'};S:${qrData.ssid};P:${qrData.password || ''};;`
+        qrContent = `WIFI:T:${qrData.encryption || 'WPA'};S:${escapeWifiValue(qrData.ssid || '')};P:${qrData.encryption === 'nopass' ? '' : escapeWifiValue(qrData.password || '')};;`
         break
     }
 
-    if (!hasContent) return
+    if (!hasContent) {
+      setQrImage('')
+      return
+    }
+    setQrImage('')
 
     try {
+      if (qrData.type === 'url') qrContent = normalizeHttpUrl(qrContent)
       // Calculăm dimensiunea logo-ului
       const logoSize = logoConfig.image ? (customization.size * logoConfig.size) / 100 : 0
       
@@ -92,6 +109,7 @@ export default function QrCodeGenerator() {
         errorCorrectionLevel: logoConfig.image ? 'H' : 'M' // Nivel mai înalt de corectare erori când avem logo
       })
 
+      if (version !== generationVersion.current) return
       // Dacă nu avem logo, folosim QR code-ul de bază
       if (!logoConfig.image) {
         setQrImage(qrImageData)
@@ -109,11 +127,13 @@ export default function QrCodeGenerator() {
       // Desenăm QR code-ul
       const qrImg = new Image()
       qrImg.onload = () => {
+        if (version !== generationVersion.current) return
         ctx.drawImage(qrImg, 0, 0, customization.size, customization.size)
 
         // Adăugăm logo-ul în centru
         const logoImg = new Image()
         logoImg.onload = () => {
+          if (version !== generationVersion.current) return
           const logoX = (customization.size - logoSize) / 2
           const logoY = (customization.size - logoSize) / 2
 
@@ -138,22 +158,33 @@ export default function QrCodeGenerator() {
 
           setQrImage(canvas.toDataURL('image/png'))
         }
+        logoImg.onerror = () => { if (version === generationVersion.current) setError('The logo could not be loaded. Remove it and try again.') }
         logoImg.src = logoConfig.image!
       }
+      qrImg.onerror = () => { if (version === generationVersion.current) setError('The QR image could not be generated.') }
       qrImg.src = qrImageData
 
     } catch (err) {
-      console.error('Error generating QR code:', err)
+      if (version === generationVersion.current) {
+        setQrImage('')
+        setError(err instanceof Error ? err.message : 'Unable to generate QR code. Try shorter content.')
+      }
     }
   }, [qrData, customization, logoConfig])
 
   useEffect(() => {
     generateQRWithLogo()
+    const version = generationVersion.current
+    return () => { generationVersion.current = version + 1 }
   }, [generateQRWithLogo])
 
   const handleLogoUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (file) {
+      if (!file.type.startsWith('image/') || file.size > 2 * 1024 * 1024) {
+        setError('Choose an image smaller than 2 MB for the logo.')
+        return
+      }
       const reader = new FileReader()
       reader.onload = (e) => {
         setLogoConfig(prev => ({
@@ -223,6 +254,8 @@ export default function QrCodeGenerator() {
   }
 
   const clearAll = () => {
+    generationVersion.current++
+    setError('')
     setQrData({
       type: 'url',
       content: ''
@@ -246,6 +279,7 @@ export default function QrCodeGenerator() {
 
   return (
     <div className="container mx-auto p-6 space-y-6">
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Input Section */}
         <Card>
@@ -605,7 +639,7 @@ export default function QrCodeGenerator() {
               <h3 className="font-semibold">Customizable</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              Customize colors, size, margins, and add your logo with different shapes (round, square, original).
+              Customize colors and size, and add your logo with different shapes (round, square, original).
             </p>
           </CardContent>
         </Card>

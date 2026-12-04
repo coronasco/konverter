@@ -1,149 +1,66 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState, type ReactNode } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Upload, ChevronDown, ChevronUp } from 'lucide-react'
-import Toast from './Toast'
+import { Upload } from 'lucide-react'
+
+const example = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">\n  <circle cx="50" cy="50" r="40" fill="#087f75" />\n</svg>'
 
 interface SvgInputAreaProps {
   value: string
   onChange: (value: string) => void
+  footer?: ReactNode
 }
 
-export default function SvgInputArea({ value, onChange }: SvgInputAreaProps) {
-  const [isExpanded, setIsExpanded] = useState(false)
-  const [toast, setToast] = useState<{
-    message: string
-    type: 'success' | 'error'
-    isVisible: boolean
-  }>({
-    message: '',
-    type: 'success',
-    isVisible: false
-  })
-  
-  const showToast = (message: string, type: 'success' | 'error') => {
-    setToast({ message, type, isVisible: true })
+export default function SvgInputArea({ value, onChange, footer }: SvgInputAreaProps) {
+  const [error, setError] = useState('')
+  const uploadVersion = useRef(0)
+  const update = (value: string) => {
+    uploadVersion.current++
+    setError('')
+    onChange(value)
   }
-
-  const hideToast = () => {
-    setToast(prev => ({ ...prev, isVisible: false }))
-  }
-  
-  const onDrop = useCallback((acceptedFiles: File[]) => {
-    const file = acceptedFiles[0]
-    if (file && file.type === 'image/svg+xml') {
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        const content = e.target?.result as string
-        onChange(content)
-        showToast('SVG file loaded successfully!', 'success')
-      }
-      reader.readAsText(file)
+  const onDrop = useCallback((files: File[]) => {
+    const file = files[0]
+    if (!file) return
+    const version = ++uploadVersion.current
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (version !== uploadVersion.current) return
+      onChange(String(reader.result))
+      setError('')
     }
+    reader.onerror = () => setError('Unable to read this file. Please try again.')
+    reader.readAsText(file)
   }, [onChange])
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+  const { getRootProps, getInputProps, open, isDragActive } = useDropzone({
     onDrop,
-    accept: {
-      'image/svg+xml': ['.svg']
-    },
-    multiple: false
+    onDropRejected: () => setError('Choose an SVG file smaller than 5 MB.'),
+    accept: { 'image/svg+xml': ['.svg'] }, maxSize: 5 * 1024 * 1024, multiple: false,
+    noClick: true, noKeyboard: true,
   })
-
-  const handlePaste = (e: React.ClipboardEvent) => {
-    const pastedText = e.clipboardData.getData('text')
-    if (pastedText && pastedText.includes('<svg')) {
-      // Detectează paste-ul de SVG
-      setTimeout(() => {
-        showToast('SVG copied!', 'success')
-      }, 100)
-    }
-  }
-
-  const isLargeContent = value.length > 1000
-  const shouldShowExpandButton = isLargeContent && !isExpanded
 
   return (
-    <>
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Upload className="h-5 w-5" />
-            Input SVG
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div
-            {...getRootProps()}
-            className={`border-2 border-dashed rounded-lg p-4 text-center cursor-pointer transition-colors ${
-              isDragActive
-                ? 'border-primary bg-primary/5'
-                : 'border-muted-foreground/25 hover:border-primary/50'
-            }`}
-          >
-            <input {...getInputProps()} />
-            {isDragActive ? (
-              <p className="text-primary">Drop SVG file here...</p>
-            ) : (
-              <p className="text-muted-foreground">
-                Drag & drop an SVG file here, or click to select
-              </p>
-            )}
-          </div>
-          <div className="mt-4 relative">
-            <Textarea
-              placeholder="Or paste your SVG code here..."
-              value={value}
-              onChange={(e) => onChange(e.target.value)}
-              onPaste={handlePaste}
-              className={`font-mono text-sm transition-all duration-200 ${
-                isExpanded 
-                  ? 'min-h-[600px]' 
-                  : shouldShowExpandButton 
-                    ? 'min-h-[200px] max-h-[200px] overflow-hidden' 
-                    : 'min-h-[200px]'
-              }`}
-            />
-            {shouldShowExpandButton && (
-              <div className="absolute bottom-2 right-2">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setIsExpanded(true)}
-                  className="bg-background/80 backdrop-blur-sm border shadow-sm"
-                >
-                  <ChevronDown className="h-4 w-4 mr-1" />
-                  Expand
-                </Button>
-              </div>
-            )}
-            {isExpanded && isLargeContent && (
-              <div className="absolute bottom-2 right-2">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setIsExpanded(false)}
-                  className="bg-background/80 backdrop-blur-sm border shadow-sm"
-                >
-                  <ChevronUp className="h-4 w-4 mr-1" />
-                  Collapse
-                </Button>
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
-
-      <Toast
-        message={toast.message}
-        type={toast.type}
-        isVisible={toast.isVisible}
-        onClose={hideToast}
-      />
-    </>
+    <Card className="h-full gap-4">
+      <CardHeader className="flex flex-wrap items-center justify-between gap-3">
+        <CardTitle>Input SVG</CardTitle>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button size="sm" onClick={open}><Upload className="h-4 w-4" />Upload SVG</Button>
+          <Button size="sm" variant="outline" onClick={() => update(example)}>Try an example</Button>
+          <Button size="sm" variant="outline" disabled={!value} onClick={() => update('')}>Clear</Button>
+        </div>
+      </CardHeader>
+      <CardContent className="flex flex-1 flex-col gap-4">
+        <div {...getRootProps()} className={`flex flex-1 flex-col rounded-xl ${isDragActive ? 'outline-2 outline-primary' : ''}`}>
+          <input {...getInputProps()} aria-label="Upload SVG file" />
+          <Textarea aria-label="SVG code" placeholder={'Paste SVG code here, or drop an .svg file.\n\n<svg xmlns="http://www.w3.org/2000/svg" …>\n  …\n</svg>'} value={value} onChange={event => update(event.target.value)} spellCheck={false} className="min-h-[280px] flex-1 resize-y rounded-xl bg-muted/25 font-mono text-sm leading-6" />
+        </div>
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        {footer}
+      </CardContent>
+    </Card>
   )
-} 
+}

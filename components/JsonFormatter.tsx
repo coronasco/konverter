@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { jsonToYaml } from '@/lib/tool-transformations'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -37,8 +38,9 @@ export default function JsonFormatter() {
       setOutput(beautified)
       setError(null)
       setOutputMode('json')
-    } catch {
-      setError('Invalid JSON format')
+    } catch (error) {
+      setOutput('')
+      setError(error instanceof Error ? error.message : 'Invalid JSON format')
     }
   }
 
@@ -54,8 +56,9 @@ export default function JsonFormatter() {
       setOutput(minified)
       setError(null)
       setOutputMode('json')
-    } catch {
-      setError('Invalid JSON format')
+    } catch (error) {
+      setOutput('')
+      setError(error instanceof Error ? error.message : 'Invalid JSON format')
     }
   }
 
@@ -67,10 +70,11 @@ export default function JsonFormatter() {
 
     if (validateJson(input)) {
       setError(null)
-      setOutput('✅ Valid JSON!')
+      setOutput(JSON.stringify(JSON.parse(input), null, 2))
       setOutputMode('json')
     } else {
-      setError('❌ Invalid JSON format')
+      setOutput('')
+      setError('Invalid JSON format. Check quotes, commas and brackets.')
     }
   }
 
@@ -86,36 +90,10 @@ export default function JsonFormatter() {
       setOutput(yaml)
       setError(null)
       setOutputMode('yaml')
-    } catch {
-      setError('Invalid JSON format')
+    } catch (error) {
+      setOutput('')
+      setError(error instanceof Error ? error.message : 'Invalid JSON format')
     }
-  }
-
-  const jsonToYaml = (obj: unknown, indent: number = 0): string => {
-    const spaces = '  '.repeat(indent)
-    let yaml = ''
-
-    if (Array.isArray(obj)) {
-      obj.forEach((item) => {
-        if (typeof item === 'object' && item !== null) {
-          yaml += `${spaces}- ${jsonToYaml(item, indent + 1)}`
-        } else {
-          yaml += `${spaces}- ${item}\n`
-        }
-      })
-    } else if (typeof obj === 'object' && obj !== null) {
-      Object.entries(obj as Record<string, unknown>).forEach(([key, value]) => {
-        if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-          yaml += `${spaces}${key}:\n${jsonToYaml(value, indent + 1)}`
-        } else if (Array.isArray(value)) {
-          yaml += `${spaces}${key}:\n${jsonToYaml(value, indent + 1)}`
-        } else {
-          yaml += `${spaces}${key}: ${value}\n`
-        }
-      })
-    }
-
-    return yaml
   }
 
   const copyToClipboard = async () => {
@@ -148,6 +126,7 @@ export default function JsonFormatter() {
           </CardHeader>
           <CardContent className="space-y-4">
             <Textarea
+              aria-label="JSON input"
               placeholder='{ "example": "value", "array": [1, 2, 3], "nested": { "key": "value" } }'
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -181,7 +160,7 @@ export default function JsonFormatter() {
         {/* Output Section */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center justify-between">
+            <CardTitle className="flex flex-wrap items-center justify-between gap-3">
               <span className="flex items-center gap-2">
                 <FileText className="h-5 w-5" />
                 Output

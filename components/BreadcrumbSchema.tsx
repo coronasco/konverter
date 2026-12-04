@@ -1,4 +1,5 @@
 import { getRouteLabel } from '@/lib/tool-catalog'
+import { serializeJsonLd, SITE_URL } from '@/lib/seo-config'
 
 interface BreadcrumbItem {
   name: string
@@ -24,14 +25,14 @@ export default function BreadcrumbSchema({ items }: BreadcrumbSchemaProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
     />
   )
 }
 
 // Helper pentru generarea breadcrumbs
 export function generateBreadcrumbs(pathname: string): BreadcrumbItem[] {
-  const baseUrl = "https://www.konverter-online.com"
+  const baseUrl = SITE_URL
   const breadcrumbs: BreadcrumbItem[] = [
     { name: "Home", url: baseUrl }
   ]

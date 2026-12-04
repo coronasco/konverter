@@ -2,6 +2,7 @@
 title: "Color Generator: Extract Beautiful Palettes from Images"
 description: "Learn how to extract color palettes from images, understand color theory, and create harmonious color schemes for your designs. Plus, discover my free online color generator tool."
 date: "2025-06-15"
+updated: "2026-12-04"
 author: "Daniel"
 excerpt: "Master the art of color palette extraction from images, understand color theory principles, and create beautiful, harmonious color schemes for your web projects and designs."
 category: "Design"
@@ -31,7 +32,7 @@ The [Color Generator](https://www.konverter-online.com/color-generator) uses adv
 4. **Palette generation** - Creates a cohesive color scheme
 5. **CSS export** - Get ready-to-use color variables
 
-Everything happens in your browser, so your images never leave your device.
+Color extraction runs in your browser. A local file is read on your device; entering an image URL requests that image from its host, which must permit cross-origin access. The site also uses analytics and advertising services described in the [privacy policy](/privacy).
 
 ## Step-by-Step Guide to Color Extraction
 
@@ -197,8 +198,8 @@ The tool generates CSS custom properties:
 ### Browser Compatibility
 - **Modern browsers** - Full feature support
 - **Mobile devices** - Works on phones and tablets
-- **Offline use** - Works without internet connection
-- **Privacy** - No data leaves your device
+- **Connection** - Internet is needed to load the page or retrieve a remote image; offline reloads are not guaranteed
+- **Local files** - Uploaded image files are processed by your browser
 
 ## Integration with Design Tools
 
@@ -240,4 +241,4 @@ Looking for other useful developer tools? Check out the complete toolkit:
 - **[CSS Minifier](https://www.konverter-online.com/css-minifier)** - Optimize your CSS files
 - **[QR Code Generator](https://www.konverter-online.com/qr-generator)** - Create custom QR codes
 
-All tools are free, run entirely in your browser, and require no registration. Happy designing! 
+The tools are free and do not require registration. Most processing happens in your browser; the URL shortener uses TinyURL. See the [privacy policy](/privacy) for analytics and third-party services. Happy designing!

@@ -2,6 +2,7 @@
 title: "JSON Formatter: Beautify, Validate, and Convert JSON Data"
 description: "Learn how to format, validate, and convert JSON data for better readability and debugging. Plus, discover my free online JSON formatter tool with syntax highlighting."
 date: "2025-07-05"
+updated: "2026-12-04"
 author: "Daniel"
 excerpt: "Master JSON formatting, validation, and conversion techniques for better code readability and debugging. Learn best practices for working with JSON data in web development."
 category: "Development"
@@ -272,4 +273,4 @@ Looking for other useful developer tools? Check out the complete toolkit:
 - **[CSS Minifier](https://www.konverter-online.com/css-minifier)** - Optimize your CSS files
 - **[QR Code Generator](https://www.konverter-online.com/qr-generator)** - Create custom QR codes
 
-All tools are free, run entirely in your browser, and require no registration. Happy coding! 
+The tools are free and do not require registration. Most processing happens in your browser; the URL shortener uses TinyURL. See the [privacy policy](/privacy) for analytics and third-party services. Happy coding!

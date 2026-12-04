@@ -10,258 +10,105 @@ import ExportFormats from './ExportFormats'
 import ResponsiveSvgBuilder from './ResponsiveSvgBuilder'
 import SvgAnimationEditor from './SvgAnimationEditor'
 import JsxExportModal from './JsxExportModal'
-import { optimizeSvg, urlEncodeSvg, base64EncodeSvg, convertToJsx, validateSvgAdvanced } from '@/lib/svg-utils'
+import { optimizeSvg, prepareSvg, urlEncodeSvg, base64EncodeSvg, convertToJsx, validateSvgAdvanced } from '@/lib/svg-utils'
 import { exportToImage, exportToPdf } from '@/lib/export-utils'
 import { useDebounce } from '@/lib/hooks'
-import { logger } from '@/lib/logger'
-import { showToast } from '@/components/Toast'
 import SvgStats from '@/components/SvgStats'
 import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Switch } from '@/components/ui/switch'
 
 export default function SvgConverter() {
-  const [inputSvg, setInputSvg] = useState<string>('')
-  const [optimizedSvg, setOptimizedSvg] = useState<string>('')
-  const [isOptimized, setIsOptimized] = useState<boolean>(false)
+  const [inputSvg, setInputSvg] = useState('')
+  const [optimizedSvg, setOptimizedSvg] = useState('')
+  const [isOptimized, setIsOptimized] = useState(false)
   const [optimizationLevel, setOptimizationLevel] = useState<'conservative' | 'balanced' | 'aggressive' | 'maximum'>('balanced')
-  const [fileStats, setFileStats] = useState<{
-    originalSize: number
-    optimizedSize: number
-    reduction: number
-  } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [isExporting, setIsExporting] = useState(false)
   const [showJsxExport, setShowJsxExport] = useState(false)
-
-  const debouncedInputSvg = useDebounce(inputSvg, 300)
   const [isOptimizing, setIsOptimizing] = useState(false)
+  const debouncedInputSvg = useDebounce(inputSvg, 300)
 
-  const handleSvgChange = useCallback((newSvg: string) => {
-    setInputSvg(newSvg)
+  const handleSvgChange = useCallback((svg: string) => {
+    setInputSvg(svg)
     setError(null)
+    setOptimizedSvg('')
   }, [])
 
-  const handleExport = useCallback(async (format: string, options: { format: string; width: number; height: number; backgroundColor: string; quality?: number }) => {
-    const currentSvg = isOptimized ? optimizedSvg : inputSvg
-    if (!currentSvg) {
-      setError('No SVG to export')
-      return
-    }
-
-    setIsExporting(true)
-    try {
-      if (format.startsWith('image-')) {
-        const imageFormat = format.replace('image-', '') as 'png' | 'jpg' | 'webp'
-        await exportToImage(currentSvg, { ...options, format: imageFormat })
-      } else if (format.startsWith('icon-')) {
-        const size = parseInt(format.replace('icon-', '').replace('px', ''))
-        await exportToImage(currentSvg, { ...options, width: size, height: size, format: 'png' })
-      } else if (format.startsWith('responsive-')) {
-        await exportToImage(currentSvg, { ...options, format: 'png' })
-      } else if (format === 'pdf') {
-        await exportToPdf(currentSvg, options)
-      }
-    } catch (error) {
-      logger.error('Export failed', error, 'SVG_CONVERTER')
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error'
-      setError(`Export failed: ${errorMessage}`)
-      showToast.error(`Export failed: ${errorMessage}`)
-    } finally {
-      setIsExporting(false)
-    }
-  }, [optimizedSvg, inputSvg, isOptimized])
-
-  const handleSvgPreviewChange = useCallback((modifiedSvg: string) => {
-    if (isOptimized) {
-      setOptimizedSvg(modifiedSvg)
-    } else {
-      handleSvgChange(modifiedSvg)
-    }
-  }, [isOptimized, handleSvgChange])
-
-  const validationResult = useMemo(() => {
-    if (!debouncedInputSvg.trim()) {
-      return null
-    }
-    return validateSvgAdvanced(debouncedInputSvg)
-  }, [debouncedInputSvg])
-
-  const processedSvgData = useMemo(() => {
-    if (!debouncedInputSvg.trim()) {
-      return null
-    }
-
-    if (!validationResult?.isValid) {
-      return { error: validationResult?.error || 'Input is not a valid SVG' }
-    }
-
-    return {
-      svg: debouncedInputSvg,
-      originalSize: new Blob([debouncedInputSvg]).size,
-    }
+  const validationResult = useMemo(() => debouncedInputSvg.trim() ? validateSvgAdvanced(debouncedInputSvg) : null, [debouncedInputSvg])
+  const safeSvg = useMemo(() => {
+    if (!validationResult?.isValid) return ''
+    try { return prepareSvg(debouncedInputSvg) } catch { return '' }
   }, [debouncedInputSvg, validationResult])
 
   useEffect(() => {
-    const processSvg = async () => {
-      if (!processedSvgData) {
-        setOptimizedSvg('')
-        setFileStats(null)
-        setError(null)
-        return
-      }
-
-      if ('error' in processedSvgData) {
-        setError(processedSvgData.error || 'Unknown error')
-        setOptimizedSvg('')
-        setFileStats(null)
-        return
-      }
-
-      try {
-        const { originalSize } = processedSvgData
-
-        if (isOptimized) {
-          logger.debug('Starting SVG optimization', { level: optimizationLevel }, 'SVG_CONVERTER')
-
-          try {
-            setIsOptimizing(true)
-            const optimized = await optimizeSvg(processedSvgData.svg, optimizationLevel)
-            setOptimizedSvg(optimized)
-
-            const optimizedSize = new Blob([optimized]).size
-            const reduction = ((originalSize - optimizedSize) / originalSize) * 100
-
-            setFileStats({
-              originalSize,
-              optimizedSize,
-              reduction,
-            })
-          } catch (optimizeError) {
-            logger.warn('Optimization failed, using original SVG', optimizeError, 'SVG_CONVERTER')
-            setOptimizedSvg(processedSvgData.svg)
-            setFileStats({
-              originalSize,
-              optimizedSize: originalSize,
-              reduction: 0,
-            })
-            showToast.warning('SVG optimization failed, using original version')
-          } finally {
-            setIsOptimizing(false)
-          }
-        } else {
-          setOptimizedSvg(processedSvgData.svg)
-          setFileStats({
-            originalSize,
-            optimizedSize: originalSize,
-            reduction: 0,
-          })
-        }
-
-        setError(null)
-      } catch (error) {
-        logger.error('Failed to process SVG', error, 'SVG_CONVERTER')
-        const errorMessage = 'Failed to process SVG. Please check your input.'
-        setError(errorMessage)
-        setFileStats(null)
-        showToast.error(errorMessage)
-      }
+    let cancelled = false
+    setOptimizedSvg('')
+    if (!safeSvg || !isOptimized) {
+      setIsOptimizing(false)
+      return
     }
+    setIsOptimizing(true)
+    optimizeSvg(safeSvg, optimizationLevel)
+      .then(result => { if (!cancelled) setOptimizedSvg(result) })
+      .catch(() => { if (!cancelled) setError('Optimization failed. Turn optimization off to use the cleaned original.') })
+      .finally(() => { if (!cancelled) setIsOptimizing(false) })
+    return () => { cancelled = true }
+  }, [safeSvg, isOptimized, optimizationLevel])
 
-    processSvg()
-  }, [processedSvgData, optimizationLevel, isOptimized])
+  const activeSvg = inputSvg === debouncedInputSvg ? (isOptimized ? optimizedSvg : safeSvg) : ''
+  const output = useMemo(() => activeSvg ? {
+    urlEncoded: urlEncodeSvg(activeSvg), base64: base64EncodeSvg(activeSvg), jsx: convertToJsx(activeSvg),
+  } : { urlEncoded: '', base64: '', jsx: '' }, [activeSvg])
+  const originalSize = new Blob([inputSvg]).size
+  const optimizedSize = new Blob([activeSvg]).size
+  const fileStats = activeSvg ? { originalSize, optimizedSize, reduction: originalSize ? ((originalSize - optimizedSize) / originalSize) * 100 : 0 } : undefined
+  const visibleError = error || (inputSvg === debouncedInputSvg && validationResult && !validationResult.isValid ? validationResult.error : null)
 
-  const activeSvg = isOptimized ? optimizedSvg : debouncedInputSvg
-
-  const output = useMemo(() => {
-    if (!activeSvg.trim()) {
-      return { urlEncoded: '', base64: '', jsx: '' }
-    }
-
-    logger.debug('Generating output formats', { isOptimized }, 'SVG_CONVERTER')
-
-    return {
-      urlEncoded: urlEncodeSvg(activeSvg),
-      base64: base64EncodeSvg(activeSvg),
-      jsx: convertToJsx(activeSvg),
-    }
-  }, [activeSvg, isOptimized])
+  const handleExport = async (format: string, options: { format: string; width: number; height: number; backgroundColor: string; quality?: number }) => {
+    if (!activeSvg) return
+    setIsExporting(true)
+    try {
+      if (format.startsWith('image-')) await exportToImage(activeSvg, { ...options, format: format.replace('image-', '') })
+      else if (format.startsWith('icon-')) {
+        const size = parseInt(format.replace('icon-', ''), 10)
+        await exportToImage(activeSvg, { ...options, width: size, height: size, format: 'png' })
+      } else if (format.startsWith('responsive-')) await exportToImage(activeSvg, { ...options, format: 'png' })
+      else if (format === 'pdf') await exportToPdf(activeSvg, options)
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Export failed. Try another format.')
+    } finally { setIsExporting(false) }
+  }
 
   return (
-    <div className="space-y-6">
-      {error ? (
-        <Alert variant="destructive">
-          <AlertCircle className="h-4 w-4" />
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-      ) : null}
-
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <div className="space-y-6">
-          <SvgInputArea value={inputSvg} onChange={handleSvgChange} />
-          <OutputTabs
-            urlEncoded={output.urlEncoded}
-            base64={output.base64}
-            jsx={output.jsx}
-            svgString={activeSvg}
-            onOpenJsxModal={() => setShowJsxExport(true)}
-          />
-          <ExportFormats
-            onExport={handleExport}
-            hasSvg={!!activeSvg}
-            onOpenJsxModal={() => setShowJsxExport(true)}
-          />
-        </div>
-
-        <div className="space-y-6">
-          <SvgPreview
-            svgString={activeSvg}
-            originalSvg={inputSvg}
-            isOptimized={isOptimized}
-            onSvgChange={handleSvgPreviewChange}
-          />
-          <OptionsPanel
-            isOptimized={isOptimized}
-            optimizationLevel={optimizationLevel}
-            onOptimizedChange={setIsOptimized}
-            onOptimizationLevelChange={setOptimizationLevel}
-            isOptimizing={isOptimizing}
-          />
-          {isOptimizing ? (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--brand-accent)] border-t-transparent"></div>
-              Cleaning up the SVG...
-            </div>
-          ) : null}
-          <SvgStats
-            validation={validationResult || undefined}
-            fileStats={fileStats || undefined}
-            isOptimized={isOptimized}
-          />
-        </div>
-      </div>
-
-      {activeSvg ? (
-        <details className="group rounded-[28px] border border-border/70 bg-card/86 shadow-sm">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-5 text-sm font-medium text-foreground">
-            Advanced tools
-            <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" />
-          </summary>
-          <div className="grid grid-cols-1 gap-6 px-6 pb-6 lg:grid-cols-2">
-            <ResponsiveSvgBuilder svgContent={activeSvg} />
-            <SvgAnimationEditor svgContent={activeSvg} />
+    <div className="space-y-4">
+      {visibleError && <Alert variant="destructive"><AlertCircle className="h-4 w-4" /><AlertDescription>{visibleError}</AlertDescription></Alert>}
+      <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
+        <SvgInputArea value={inputSvg} onChange={handleSvgChange} footer={
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <label htmlFor="optimize-svg">Optimize SVG</label>
+            <Switch id="optimize-svg" checked={isOptimized} onCheckedChange={setIsOptimized} />
+            {isOptimizing && <span role="status" className="text-muted-foreground">Optimizing…</span>}
+            {isOptimized && fileStats && <span className="text-xs text-muted-foreground">{optimizedSize.toLocaleString()} bytes · {Math.abs(fileStats.reduction).toFixed(1)}% {fileStats.reduction >= 0 ? 'smaller' : 'larger'}</span>}
           </div>
-        </details>
-      ) : null}
-
-      {isExporting ? (
-        <div className="text-center text-sm text-muted-foreground">Exporting...</div>
-      ) : null}
-
-      {showJsxExport ? (
-        <JsxExportModal
-          svgString={activeSvg}
-          onClose={() => setShowJsxExport(false)}
-        />
-      ) : null}
+        } />
+        <OutputTabs urlEncoded={output.urlEncoded} base64={output.base64} jsx={output.jsx} svgString={activeSvg} onOpenJsxModal={() => setShowJsxExport(true)}>
+          <SvgPreview compact svgString={activeSvg} originalSvg={safeSvg} isOptimized={isOptimized} onSvgChange={handleSvgChange} />
+        </OutputTabs>
+      </div>
+      <p className="text-xs text-muted-foreground">SVG processing stays in your browser. Active content and external references are removed from the output.</p>
+      {activeSvg && <details className="group rounded-xl border border-border bg-card">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-medium">More options: image export, colors & optimization<ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" /></summary>
+        <div className="grid gap-4 p-4 pt-0 lg:grid-cols-2">
+          <ExportFormats onExport={handleExport} hasSvg={!!activeSvg} onOpenJsxModal={() => setShowJsxExport(true)} />
+          <SvgPreview svgString={activeSvg} originalSvg={safeSvg} isOptimized={isOptimized} onSvgChange={handleSvgChange} />
+          <OptionsPanel isOptimized={isOptimized} optimizationLevel={optimizationLevel} onOptimizedChange={setIsOptimized} onOptimizationLevelChange={setOptimizationLevel} isOptimizing={isOptimizing} />
+          <SvgStats validation={validationResult || undefined} fileStats={fileStats} isOptimized={isOptimized} />
+          <ResponsiveSvgBuilder svgContent={activeSvg} />
+          <SvgAnimationEditor svgContent={activeSvg} />
+        </div>
+      </details>}
+      {isExporting && <p role="status" className="text-sm text-muted-foreground">Exporting…</p>}
+      {showJsxExport && activeSvg && <JsxExportModal svgString={activeSvg} onClose={() => setShowJsxExport(false)} />}
     </div>
   )
 }

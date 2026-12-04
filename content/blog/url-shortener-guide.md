@@ -1,9 +1,10 @@
 ---
 title: "URL Shortener: Create Clean, Shareable Links Instantly"
-description: "Learn how URL shorteners work, their benefits, and how to create short, memorable links for better user experience and tracking. Plus, discover my free online URL shortener tool."
+description: "Learn how URL shorteners work and how to create a short link with the TinyURL-backed Konverter tool, including its limitations and QR-code handoff."
 date: "2025-06-08"
+updated: "2026-12-04"
 author: "Daniel"
-excerpt: "Discover the power of URL shortening for better user experience, social media sharing, and link tracking. Learn how URL shorteners work and how to use them effectively."
+excerpt: "Create shorter links for sharing with the TinyURL-backed Konverter tool. Learn what is sent to TinyURL, how to test the result and when to use a QR code."
 category: "Tools"
 readTime: "6 min read"
 tags: ["url", "shortener", "links", "sharing", "tracking"]
@@ -18,7 +19,7 @@ Long URLs are a pain. They're hard to read, difficult to share, and look unprofe
 - **Social media friendly** - Fit within character limits
 - **Clean appearance** - Professional-looking links
 - **Easy sharing** - Simple to copy and paste
-- **Better tracking** - Some services provide analytics
+- **Optional tracking elsewhere** - Some dedicated shortening services offer analytics; Konverter does not
 - **Mobile friendly** - Easier to type on phones
 
 ## How the URL Shortener Works
@@ -29,7 +30,7 @@ The [URL Shortener](https://www.konverter-online.com/url-shortener) creates shor
 2. **Generate short link** - Get a clean, shortened version
 3. **Copy and share** - Use it anywhere you need
 
-The tool runs entirely in your browser, so your URLs never leave your device. No tracking, no analytics, just pure URL shortening.
+The page sends your URL to TinyURL to create the short link. An internet connection and an available TinyURL service are required. Konverter does not provide a click-analytics dashboard, custom domains or a link-expiry guarantee. The site also uses analytics and advertising services described in the [privacy policy](/privacy).
 
 ## Step-by-Step Guide to Shortening URLs
 
@@ -45,7 +46,7 @@ The tool generates a short, clean link that you can copy with one click. It's re
 ## When to Use URL Shortening
 
 ### Perfect for Social Media
-- **Twitter** - Stay within the 280-character limit
+- **Social posts** - Make a long destination easier to recognize and copy
 - **Instagram** - Clean bio links
 - **LinkedIn** - Professional-looking posts
 - **Facebook** - Neater status updates
@@ -71,7 +72,7 @@ If you have control over the original URL, make it descriptive:
 Always test shortened links before sharing to ensure they work correctly.
 
 ### 3. Be Mindful of Link Expiration
-Some URL shorteners expire links after a certain time. The tool creates permanent links.
+A shortened link depends on TinyURL and the original destination remaining available. Konverter cannot guarantee permanence; test links periodically, especially before printing them.
 
 ### 4. Consider Branding
 For business use, consider using branded URL shorteners that include your company name.
@@ -107,7 +108,7 @@ Here are some examples of how URL shortening works:
 https://www.example.com/blog/2024/01/15/how-to-build-a-web-application-with-react-and-typescript-best-practices-and-tips-for-beginners
 ```
 
-**Shortened URL:**
+**Illustrative shortened URL (not a working link):**
 ```
-https://www.konverter-online.com/abc123
+https://tinyurl.com/example-code
 ```

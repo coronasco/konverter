@@ -80,7 +80,7 @@ export default function SvgAnimationEditor({ svgContent, onAnimationChange }: Sv
   const generateCssAnimation = useCallback(() => {
     if (keyframes.length < 2) return ''
 
-    const keyframeRules = keyframes
+    const keyframeRules = [...keyframes]
       .sort((a, b) => a.time - b.time)
       .map(keyframe => {
         const properties = []
@@ -137,7 +137,7 @@ export default function SvgAnimationEditor({ svgContent, onAnimationChange }: Sv
   const generateJsAnimation = useCallback(() => {
     if (keyframes.length < 2) return ''
 
-    const keyframeData = keyframes
+    const keyframeData = [...keyframes]
       .sort((a, b) => a.time - b.time)
       .map(k => `{ time: ${k.time / 100}, ...${JSON.stringify(k.properties)} }`)
       .join(',\n  ')
@@ -243,37 +243,6 @@ export default function SvgAnimationEditor({ svgContent, onAnimationChange }: Sv
     onAnimationChange?.(css, js)
   }, [generateCssAnimation, generateJsAnimation, onAnimationChange, codeUpdateTrigger])
 
-  // Apply CSS animation to preview
-  useEffect(() => {
-    const css = generateCssAnimation()
-    if (!css) return
-
-    // Remove existing style tag
-    const existingStyle = document.getElementById('svg-animation-style')
-    if (existingStyle) {
-      existingStyle.remove()
-    }
-
-    // Add new style tag
-    const style = document.createElement('style')
-    style.id = 'svg-animation-style'
-    style.textContent = css
-    document.head.appendChild(style)
-
-    return () => {
-      const style = document.getElementById('svg-animation-style')
-      if (style) {
-        style.remove()
-      }
-    }
-  }, [generateCssAnimation])
-
-
-
-
-
-
-
   const addKeyframe = () => {
     const newKeyframe: AnimationKeyframe = {
       id: Date.now().toString(),
@@ -311,10 +280,13 @@ export default function SvgAnimationEditor({ svgContent, onAnimationChange }: Sv
   const getAnimatedSvg = () => {
     if (!svgContent) return ''
     
-    return svgContent.replace(
-      /<svg([^>]*)>/g,
-      `<svg$1 class="animated-svg" style="max-width: 100%; height: auto;">`
-    )
+    const doc = new DOMParser().parseFromString(svgContent, 'image/svg+xml')
+    const svg = doc.documentElement
+    svg.classList.add('animated-svg')
+    const style = doc.createElementNS('http://www.w3.org/2000/svg', 'style')
+    style.textContent = generateCssAnimation()
+    svg.appendChild(style)
+    return new XMLSerializer().serializeToString(svg)
   }
 
   if (!svgContent) {
@@ -373,12 +345,8 @@ export default function SvgAnimationEditor({ svgContent, onAnimationChange }: Sv
 
               {/* Animation Preview */}
               <div className="border rounded-lg p-4 bg-muted/20 overflow-hidden">
-                <div 
-                  className="mx-auto w-32 h-32 flex items-center justify-center"
-                  dangerouslySetInnerHTML={{ 
-                    __html: getAnimatedSvg()
-                  }}
-                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img alt="Animated SVG preview" className="mx-auto h-32 w-32 object-contain" src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(getAnimatedSvg())}`} />
               </div>
             </div>
           </TabsContent>

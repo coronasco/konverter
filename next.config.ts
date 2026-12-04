@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep local verification predictable on laptops instead of spawning one worker per core.
+  experimental: {
+    cpus: 1,
+    staticGenerationMaxConcurrency: 1,
+    webpackMemoryOptimizations: true,
+  },
   async redirects() {
     return [
       // Redirect old URLs to new ones if needed

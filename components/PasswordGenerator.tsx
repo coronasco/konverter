@@ -1,22 +1,13 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import { generateSecurePassword, getPasswordGroups, type PasswordOptions } from '@/lib/password-utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Copy, RefreshCw, Eye, EyeOff, Shield, Zap, Lock, Clock, BarChart3, AlertTriangle } from 'lucide-react'
-
-interface PasswordOptions {
-  length: number
-  includeUppercase: boolean
-  includeLowercase: boolean
-  includeNumbers: boolean
-  includeSymbols: boolean
-  excludeSimilar: boolean
-  excludeAmbiguous: boolean
-}
 
 interface PasswordAnalysis {
   entropy: number
@@ -30,6 +21,8 @@ export default function PasswordGenerator() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [error, setError] = useState('')
+  const [generatedPoolSize, setGeneratedPoolSize] = useState(0)
   const [options, setOptions] = useState<PasswordOptions>({
     length: 16,
     includeUppercase: true,
@@ -41,38 +34,15 @@ export default function PasswordGenerator() {
   })
 
   const generatePassword = useCallback(() => {
-    const uppercase = 'ABCDEFGHIJKL MNOPQRSTUVWXYZ'
-    const lowercase = 'abcdefghijklmnopqrstuvwxyz'
-    const numbers = '0123456789'
-    const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?'
-    const similar = 'il1Lo0O'
-    const ambiguous = '{}[]()/\\\'"`~,;:.<>'
-
-    let charset = ''
-    if (options.includeUppercase) charset += uppercase
-    if (options.includeLowercase) charset += lowercase
-    if (options.includeNumbers) charset += numbers
-    if (options.includeSymbols) charset += symbols
-
-    if (options.excludeSimilar) {
-      charset = charset.split('').filter(char => !similar.includes(char)).join('')
-    }
-    if (options.excludeAmbiguous) {
-      charset = charset.split('').filter(char => !ambiguous.includes(char)).join('')
-    }
-
-    if (charset.length === 0) {
+    try {
+      setPassword(generateSecurePassword(options))
+      setGeneratedPoolSize(getPasswordGroups(options).join('').length)
+      setError('')
+      setCopied(false)
+    } catch (error) {
       setPassword('')
-      return
+      setError(error instanceof Error ? error.message : 'Secure randomness is unavailable in this browser.')
     }
-
-    let generatedPassword = ''
-    for (let i = 0; i < options.length; i++) {
-      const randomIndex = Math.floor(Math.random() * charset.length)
-      generatedPassword += charset[randomIndex]
-    }
-
-    setPassword(generatedPassword)
   }, [options])
 
   const analyzePassword = useCallback((pass: string): PasswordAnalysis => {
@@ -86,12 +56,9 @@ export default function PasswordGenerator() {
       }
     }
 
-    // Calculăm entropia
-    let charsetSize = 0
-    if (/[a-z]/.test(pass)) charsetSize += 26
-    if (/[A-Z]/.test(pass)) charsetSize += 26
-    if (/[0-9]/.test(pass)) charsetSize += 10
-    if (/[^A-Za-z0-9]/.test(pass)) charsetSize += 32
+    // Upper-bound estimate based on the actual selected alphabet. Requiring each
+    // selected group means generated passwords are not uniform over all strings.
+    const charsetSize = generatedPoolSize
 
     const entropy = Math.log2(Math.pow(charsetSize, pass.length))
 
@@ -186,7 +153,7 @@ export default function PasswordGenerator() {
       patterns,
       suggestions
     }
-  }, [])
+  }, [generatedPoolSize])
 
   const copyToClipboard = async () => {
     if (!password) return
@@ -247,6 +214,7 @@ export default function PasswordGenerator() {
                   size="sm"
                   onClick={() => setShowPassword(!showPassword)}
                   className="h-8 w-8 p-0"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </Button>
@@ -254,6 +222,8 @@ export default function PasswordGenerator() {
                   variant="ghost"
                   size="sm"
                   onClick={copyToClipboard}
+                  aria-label="Copy password"
+                  disabled={!password}
                   className="h-8 w-8 p-0"
                 >
                   {copied ? '✓' : <Copy className="h-4 w-4" />}
@@ -286,6 +256,8 @@ export default function PasswordGenerator() {
               </div>
             )}
 
+            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+            <p className="text-xs text-muted-foreground">Generated locally using your browser’s cryptographic random generator.</p>
             <Button
               onClick={generatePassword}
               className="w-full"
@@ -409,11 +381,11 @@ export default function PasswordGenerator() {
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <BarChart3 className="h-4 w-4 text-blue-600" />
-                  <span className="font-semibold">Entropy</span>
+                  <span className="font-semibold">Entropy upper bound</span>
                 </div>
                 <p className="text-2xl font-bold text-blue-600">{analysis.entropy}</p>
                 <p className="text-xs text-muted-foreground">
-                  Higher entropy = more random and secure
+                  Estimated bits before character-group requirements; not a security guarantee.
                 </p>
               </div>
 
@@ -421,11 +393,11 @@ export default function PasswordGenerator() {
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-orange-600" />
-                  <span className="font-semibold">Crack Time</span>
+                  <span className="font-semibold">Illustrative guess time</span>
                 </div>
                 <p className="text-2xl font-bold text-orange-600">{analysis.crackTime}</p>
                 <p className="text-xs text-muted-foreground">
-                  Estimated time to crack at 1 billion attempts/second
+                  Assumes 1 billion guesses/second and the full character pool. Real attacks and password storage vary.
                 </p>
               </div>
 

@@ -2,6 +2,7 @@
 title: "Base64 Converter: Encode and Decode Data with Ease"
 description: "Learn how Base64 encoding works, when to use it, and how to convert text, images, and files to Base64 format. Plus, discover my free online Base64 converter tool."
 date: "2025-05-29"
+updated: "2026-12-04"
 author: "Daniel"
 excerpt: "Master Base64 encoding and decoding for web development, data transmission, and file embedding. Learn the fundamentals and practical applications of Base64 conversion."
 category: "Development"
@@ -32,11 +33,11 @@ Base64 encoding is essential for many web development tasks:
 The [Base64 Converter](https://www.konverter-online.com/base64-converter) makes encoding and decoding simple:
 
 1. **Upload a file or paste text** - Any file type or text content
-2. **Choose encoding or decoding** - Convert to Base64 or back to original
+2. **Choose encoding or decoding** - Encode text or a file; decode Base64 into UTF-8 text
 3. **Get instant results** - Copy the encoded/decoded data
 4. **Download if needed** - Save the result as a file
 
-Everything runs in your browser, so your data never leaves your device.
+Encoding and decoding are performed in your browser. The site also uses analytics and advertising services, described in the [privacy policy](/privacy).
 
 ## Step-by-Step Guide to Base64 Encoding
 
@@ -44,7 +45,7 @@ Everything runs in your browser, so your data never leaves your device.
 You can encode:
 - **Text** - Paste any text content
 - **Files** - Upload images, documents, or any file type
-- **URLs** - Convert web images to Base64
+- **Images** - Save an image locally, then choose the file to encode it
 
 ### Step 2: Select Operation
 - **Encode** - Convert your data to Base64
@@ -149,9 +150,9 @@ Check if your Base64 data is valid:
 
 ### Privacy Features
 The [Base64 Converter](https://www.konverter-online.com/base64-converter) prioritizes security:
-- **Client-side processing** - Data never leaves your browser
+- **Client-side processing** - The encoding and decoding operations run in your browser
 - **No storage** - Encoded data is not saved
-- **No tracking** - The tool doesn't monitor your usage
+- **Site services** - The site uses analytics and advertising; see the [privacy policy](/privacy)
 - **Secure transmission** - Use HTTPS for all operations
 
 ### Safe Base64 Usage
@@ -263,4 +264,4 @@ Looking for other useful developer tools? Check out the complete toolkit:
 - **[CSS Minifier](https://www.konverter-online.com/css-minifier)** - Optimize your CSS files
 - **[QR Code Generator](https://www.konverter-online.com/qr-generator)** - Create custom QR codes
 
-All tools are free, run entirely in your browser, and require no registration. Happy encoding! 
+The tools are free and do not require registration. Most processing happens in your browser; the URL shortener uses TinyURL. See the [privacy policy](/privacy) for analytics and third-party services. Happy encoding!

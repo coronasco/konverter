@@ -1,17 +1,10 @@
-import { Metadata } from 'next'
+import { getToolMetadata } from '@/lib/seo-config'
 import ColorGenerator from '@/components/ColorGenerator'
 import BreadcrumbSchema, { generateBreadcrumbs } from '@/components/BreadcrumbSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ToolPageLayout from '@/components/ToolPageLayout'
 
-export const metadata: Metadata = {
-  title: 'Color Generator | Konverter',
-  description:
-    'Extract frontend-friendly color palettes from images and copy them as reusable CSS variables.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/color-generator',
-  },
-}
+export const metadata = getToolMetadata('/color-generator')
 
 const faqs = [
   {
@@ -23,8 +16,8 @@ const faqs = [
     answer: 'You get a palette preview and a copy-ready block of CSS variables that you can drop into a stylesheet or design system starting point.',
   },
   {
-    question: 'Why is this useful on Konverter?',
-    answer: 'Color extraction often sits next to SVG work, tokens, and asset prep in frontend projects, so it belongs close to the rest of the platform.',
+    question: 'Why can a remote image fail to load?',
+    answer: 'The image host must allow cross-origin access. If a public image URL cannot be read, save the image to your device and upload the local file instead.',
   },
 ]
 
@@ -57,19 +50,19 @@ export default function ColorGeneratorPage() {
           },
         ]}
         helpfulPoints={[
-          {
-            title: 'Better than guessing',
-            description: 'The palette is sampled from a real image, which gives you a practical baseline when you need to move quickly.',
-          },
-          {
-            title: 'Close to frontend output',
-            description: 'The copied result is shaped like something you would actually paste into code rather than a purely visual color list.',
-          },
-          {
-            title: 'Useful with the new token tool',
-            description: 'Once a palette is extracted, it becomes a solid starting point for semantic color tokens and broader frontend styling work.',
-          },
-        ]}
+  {
+    "title": "1. Choose your image",
+    "description": "Upload an image or enter a public image URL. A remote host must allow cross-origin access for palette extraction to work."
+  },
+  {
+    "title": "2. Review the palette",
+    "description": "The tool groups similar pixel colors and shows the most frequent colors. It is an approximation, not a replacement for official brand values."
+  },
+  {
+    "title": "3. Copy CSS variables",
+    "description": "Copy the palette into your stylesheet. Check text contrast and your final design before choosing which colors to use."
+  }
+]}
         faqs={faqs}
       >
         <ColorGenerator />

@@ -44,44 +44,36 @@
 }
 
 :root {
-  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
-  --font-mono: "SFMono-Regular", "SF Mono", "Consolas", "Liberation Mono", monospace;
-  --radius: 1rem;
-  --background: oklch(0.982 0.006 95.1);
-  --foreground: oklch(0.255 0.025 251.1);
-  --card: oklch(1 0 0 / 0.88);
-  --card-foreground: oklch(0.255 0.025 251.1);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.255 0.025 251.1);
-  --primary: oklch(0.31 0.06 248.5);
-  --primary-foreground: oklch(0.985 0.005 106.4);
-  --secondary: oklch(0.945 0.012 84.1);
-  --secondary-foreground: oklch(0.255 0.025 251.1);
-  --muted: oklch(0.955 0.009 98.9);
-  --muted-foreground: oklch(0.52 0.02 251.3);
-  --accent: oklch(0.93 0.018 88.3);
-  --accent-foreground: oklch(0.255 0.025 251.1);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.014 89.3);
-  --input: oklch(0.88 0.014 89.3);
-  --ring: oklch(0.66 0.05 231.7);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0.006 95.1);
-  --sidebar-foreground: oklch(0.255 0.025 251.1);
-  --sidebar-primary: oklch(0.31 0.06 248.5);
-  --sidebar-primary-foreground: oklch(0.985 0.005 106.4);
-  --sidebar-accent: oklch(0.945 0.012 84.1);
-  --sidebar-accent-foreground: oklch(0.255 0.025 251.1);
-  --sidebar-border: oklch(0.88 0.014 89.3);
-  --sidebar-ring: oklch(0.66 0.05 231.7);
-  --surface-secondary: rgba(245, 240, 231, 0.72);
-  --brand-accent: #1d7c74;
-  --brand-accent-foreground: #f5f1e8;
-  --brand-warm: #b8753b;
+  --font-sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+  --radius: 0.75rem;
+  --background: #f6f8fa;
+  --foreground: #182b36;
+  --card: #ffffff;
+  --card-foreground: #182b36;
+  --popover: #ffffff;
+  --popover-foreground: #182b36;
+  --primary: #087f75;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3f5;
+  --secondary-foreground: #182b36;
+  --muted: #f1f5f7;
+  --muted-foreground: #536572;
+  --accent: #e6f5f1;
+  --accent-foreground: #075e57;
+  --destructive: #b42335;
+  --border: #dce5e7;
+  --input: #c8d5d9;
+  --ring: #087f75;
+  --chart-1: #087f75;
+  --chart-2: #397aab;
+  --chart-3: #8058ab;
+  --chart-4: #aa6421;
+  --chart-5: #ba4776;
+  --surface-secondary: #eef3f5;
+  --brand-accent: #087f75;
+  --brand-accent-foreground: #ffffff;
+  --brand-warm: #9c601e;
 }
 
 @layer base {
@@ -101,10 +93,6 @@
   body {
     @apply bg-background text-foreground;
     min-height: 100vh;
-    background-image:
-      radial-gradient(circle at top, rgba(29, 124, 116, 0.08), transparent 36%),
-      radial-gradient(circle at 85% 10%, rgba(184, 117, 59, 0.09), transparent 22%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.92));
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
@@ -125,7 +113,7 @@
   }
 
   .section-frame {
-    @apply rounded-[32px] border border-border/70 bg-white/72 p-6 shadow-[0_24px_70px_-40px_rgba(20,43,67,0.65)] backdrop-blur md:p-8;
+    @apply rounded-xl border border-border bg-white p-6 md:p-8;
   }
 
   .section-grid-background {
@@ -136,10 +124,12 @@
     background-size: 28px 28px;
   }
 
-  .tool-card {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(251, 248, 242, 0.92));
-  }
+  .tool-card { background: white; }
+  .page-title { @apply text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl; line-height: 1.15; }
+  .section-title { @apply text-2xl font-bold tracking-tight md:text-3xl; }
+  .tool-heading { @apply flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-8; }
+  .tool-heading > p { @apply md:pt-3; }
+
 }
 
 /* Markdown Styles */
@@ -229,4 +219,15 @@
 
 .prose img {
   @apply max-w-full h-auto rounded-lg mb-4;
+}
+
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+textarea, pre { tab-size: 2; }
+input, textarea, select { max-width: 100%; }
+summary { list-style-position: outside; margin-left: 1.1em; }
+#tool-interface, #svg-workbench { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

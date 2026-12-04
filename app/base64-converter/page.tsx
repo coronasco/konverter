@@ -1,17 +1,10 @@
-import { Metadata } from 'next'
+import { getToolMetadata } from '@/lib/seo-config'
 import Base64Converter from '@/components/Base64Converter'
 import BreadcrumbSchema, { generateBreadcrumbs } from '@/components/BreadcrumbSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ToolPageLayout from '@/components/ToolPageLayout'
 
-export const metadata: Metadata = {
-  title: 'Base64 Converter | Konverter',
-  description:
-    'Encode text or files to Base64, decode strings back to text, and keep the output easy to copy or download.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/base64-converter',
-  },
-}
+export const metadata = getToolMetadata('/base64-converter')
 
 const faqs = [
   {
@@ -24,7 +17,7 @@ const faqs = [
   },
   {
     question: 'Can I decode Base64 back into plain text?',
-    answer: 'Yes. The decode tab keeps the reverse workflow simple so you can inspect or recover string content quickly.',
+    answer: 'Yes, if the encoded bytes represent UTF-8 text. Binary images and documents cannot be restored by this text decoder.',
   },
 ]
 
@@ -57,19 +50,19 @@ export default function Base64ConverterPage() {
           },
         ]}
         helpfulPoints={[
-          {
-            title: 'Straight to the task',
-            description: 'The encode and decode views are separated cleanly so the page stays understandable on both desktop and mobile.',
-          },
-          {
-            title: 'Built for copy-paste work',
-            description: 'This is a utility page, so the important actions stay obvious: encode, decode, copy, and download.',
-          },
-          {
-            title: 'Fits alongside SVG and assets',
-            description: 'Base64 often shows up in frontend asset workflows, which makes it a natural part of the broader Konverter toolset.',
-          },
-        ]}
+  {
+    "title": "1. Choose text or a file",
+    "description": "Paste text or select a local file in the encode tab. Text, including emoji, is encoded as UTF-8."
+  },
+  {
+    "title": "2. Encode or decode",
+    "description": "Encode creates Base64 text. Decode reads a Base64 string or data URL as UTF-8 text; it does not recreate a binary image or document."
+  },
+  {
+    "title": "3. Copy or download",
+    "description": "Save the output as text. Base64 is reversible encoding, not encryption, and usually makes data larger."
+  }
+]}
         faqs={faqs}
       >
         <Base64Converter />

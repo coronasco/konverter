@@ -1,17 +1,10 @@
-import { Metadata } from 'next'
+import { getToolMetadata } from '@/lib/seo-config'
 import SvgIconPackGenerator from '@/components/SvgIconPackGenerator'
 import BreadcrumbSchema, { generateBreadcrumbs } from '@/components/BreadcrumbSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ToolPageLayout from '@/components/ToolPageLayout'
 
-export const metadata: Metadata = {
-  title: 'SVG Icon Pack Generator | Konverter',
-  description:
-    'Batch convert SVG icons into React components, Vue components, or a sprite sheet with normalized file names and ZIP export.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/svg-icon-pack-generator',
-  },
-}
+export const metadata = getToolMetadata('/svg-icon-pack-generator')
 
 const faqs = [
   {
@@ -57,19 +50,19 @@ export default function SvgIconPackGeneratorPage() {
           },
         ]}
         helpfulPoints={[
-          {
-            title: 'Batch-oriented UI',
-            description: 'The layout focuses on upload, naming, preview, and export so you can understand what the generator is doing to the set.',
-          },
-          {
-            title: 'Real file structure output',
-            description: 'ZIP export includes folders and optional index files, which is more useful than a one-off code preview.',
-          },
-          {
-            title: 'Built for frontend teams',
-            description: 'The tool preserves viewBox data, shows the normalized result, and keeps the final artifacts close to how a team would actually consume them.',
-          },
-        ]}
+  {
+    "title": "1. Upload your SVG files",
+    "description": "Choose the icons and review their previews. Each icon needs a viewBox or numeric width and height."
+  },
+  {
+    "title": "2. Choose names and color behavior",
+    "description": "Check the normalized names. Enable currentColor for single-color icons; leave it off when the original colors matter."
+  },
+  {
+    "title": "3. Export and integrate",
+    "description": "Choose React, Vue or a sprite, then download the ZIP. Review the generated files and test an icon in your application."
+  }
+]}
         faqs={faqs}
       >
         <SvgIconPackGenerator />

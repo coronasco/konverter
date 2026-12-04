@@ -6,6 +6,7 @@ interface SectionIntroProps {
   description?: string
   align?: 'left' | 'center'
   className?: string
+  as?: 'h1' | 'h2'
 }
 
 export default function SectionIntro({
@@ -14,6 +15,7 @@ export default function SectionIntro({
   description,
   align = 'left',
   className,
+  as: Heading = 'h2',
 }: SectionIntroProps) {
   const isCentered = align === 'center'
 
@@ -30,9 +32,9 @@ export default function SectionIntro({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="font-display text-3xl tracking-tight text-foreground md:text-5xl">
+      <Heading className="section-title text-foreground">
         {title}
-      </h2>
+      </Heading>
       {description ? (
         <p className="text-base leading-7 text-muted-foreground md:text-lg">{description}</p>
       ) : null}

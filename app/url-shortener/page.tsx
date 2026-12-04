@@ -1,17 +1,10 @@
-import { Metadata } from 'next'
+import { getToolMetadata } from '@/lib/seo-config'
 import UrlShortener from '@/components/UrlShortener'
 import BreadcrumbSchema, { generateBreadcrumbs } from '@/components/BreadcrumbSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ToolPageLayout from '@/components/ToolPageLayout'
 
-export const metadata: Metadata = {
-  title: 'URL Shortener | Konverter',
-  description:
-    'Shorten links quickly, copy the result, and move directly into QR generation from the same workflow.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/url-shortener',
-  },
-}
+export const metadata = getToolMetadata('/url-shortener')
 
 const faqs = [
   {
@@ -23,8 +16,8 @@ const faqs = [
     answer: 'You can copy it, open it, share it to common platforms, or send it straight into the QR code generator.',
   },
   {
-    question: 'Why keep this inside Konverter?',
-    answer: 'Short links often feed into QR codes, printed materials, and frontend asset work, so it makes sense to keep that step connected to the rest of the platform.',
+    question: 'Can I track clicks or edit the destination later?',
+    answer: 'This tool does not provide click analytics, destination editing or custom domains. The short link is created and operated by TinyURL.',
   },
 ]
 
@@ -52,24 +45,24 @@ export default function UrlShortenerPage() {
             description: 'Shorten a long project or documentation link when you need something easier to send in chat or show on screen.',
           },
           {
-            title: 'Keeping adjacent tools connected',
-            description: 'The handoff into QR generation makes more sense now that the navigation is organized around frontend asset workflows.',
+            title: 'Making a QR code from a short link',
+            description: 'After shortening, choose Generate QR Code to open the QR tool with the short link already entered.',
           },
         ]}
         helpfulPoints={[
-          {
-            title: 'Small job, clearer flow',
-            description: 'Shorten the link, copy it, share it, or jump into QR generation without getting dragged into a bigger workflow than you need.',
-          },
-          {
-            title: 'Useful for printed output',
-            description: 'Short links pair naturally with QR codes and physical materials, which makes this more than a generic utility page.',
-          },
-          {
-            title: 'Easy to scan on mobile',
-            description: 'The main form and actions stay readable on smaller screens, which matters for quick one-off link work.',
-          },
-        ]}
+  {
+    "title": "1. Enter a web address",
+    "description": "Paste an http:// or https:// URL. Creating the short link sends that address to the external TinyURL service."
+  },
+  {
+    "title": "2. Shorten and test",
+    "description": "Open the returned link and check the destination. Availability depends on TinyURL and the original website."
+  },
+  {
+    "title": "3. Copy or make a QR code",
+    "description": "Copy the link or pass it to the QR generator. This tool does not include click analytics, custom domains or a link-management account."
+  }
+]}
         faqs={faqs}
       >
         <UrlShortener />

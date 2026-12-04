@@ -5,15 +5,17 @@ import { ArrowRight, Eye, Grid2X2, Moon, Palette, SunMedium, Upload } from 'luci
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import SvgColorEditor from './SvgColorEditor'
+import { prepareSvg } from '@/lib/svg-utils'
 
 interface SvgPreviewProps {
   svgString: string
+  compact?: boolean
   originalSvg?: string
   isOptimized?: boolean
   onSvgChange?: (modifiedSvg: string) => void
 }
 
-export default function SvgPreview({ svgString, originalSvg, isOptimized = false, onSvgChange }: SvgPreviewProps) {
+export default function SvgPreview({ svgString, originalSvg, isOptimized = false, onSvgChange, compact = false }: SvgPreviewProps) {
   const [showColorEditor, setShowColorEditor] = useState(false)
   const [currentSvg, setCurrentSvg] = useState(svgString)
   const [originalSvgState, setOriginalSvgState] = useState(originalSvg || svgString)
@@ -40,28 +42,23 @@ export default function SvgPreview({ svgString, originalSvg, isOptimized = false
     dark: 'bg-slate-950',
   } as const
 
-  const renderSvgPreview = (svgContent: string, className: string = '') => (
-    <div className={`flex h-56 w-full items-center justify-center rounded-[22px] border p-4 ${surfaceClasses[previewSurface]} ${className}`}>
-      {svgContent ? (
-        <div className="flex h-full w-full items-center justify-center">
-          <div
-            className="flex h-full w-full items-center justify-center"
-            dangerouslySetInnerHTML={{
-              __html: svgContent.replace(
-                /<svg([^>]*)>/g,
-                '<svg$1 style="max-width: 100%; max-height: 100%; width: auto; height: auto; display: block;">'
-              ),
-            }}
-          />
-        </div>
-      ) : (
-        <div className="text-center">
-          <Upload className="mx-auto mb-2 h-8 w-8 text-muted-foreground" />
-          <p className="text-sm text-muted-foreground">Upload an SVG to see the preview</p>
-        </div>
-      )}
-    </div>
-  )
+  const renderSvgPreview = (svgContent: string, className = '') => {
+    let source = ''
+    try { if (svgContent) source = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(prepareSvg(svgContent))}` } catch { /* Invalid input has no preview. */ }
+    return (
+      <div className={`flex ${compact ? 'h-40' : 'h-56'} w-full items-center justify-center overflow-hidden rounded-xl border border-border p-3 ${surfaceClasses[previewSurface]} ${className}`}>
+        {source ? (
+          // Image context isolates SVG CSS and active content from the application document.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={source} alt="Preview of your SVG" className="h-full max-w-full object-contain" />
+        ) : (
+          <div className="text-center text-sm text-muted-foreground"><Upload className="mx-auto mb-2 h-6 w-6" />Your SVG preview will appear here</div>
+        )}
+      </div>
+    )
+  }
+
+  if (compact) return renderSvgPreview(svgString)
 
   return (
     <div className="space-y-4">
@@ -162,16 +159,7 @@ export default function SvgPreview({ svgString, originalSvg, isOptimized = false
         />
       ) : null}
 
-      {!currentSvg ? (
-        <Card className="border-dashed border-2 border-muted-foreground/20">
-          <CardContent className="p-4">
-            <div className="text-center">
-              <Palette className="mx-auto mb-2 h-6 w-6 text-muted-foreground" />
-              <p className="text-sm text-muted-foreground">Upload an SVG to unlock color editing</p>
-            </div>
-          </CardContent>
-        </Card>
-      ) : null}
+
     </div>
   )
 }

@@ -1,17 +1,10 @@
-import { Metadata } from 'next'
+import { getToolMetadata } from '@/lib/seo-config'
 import PasswordGenerator from '@/components/PasswordGenerator'
 import BreadcrumbSchema, { generateBreadcrumbs } from '@/components/BreadcrumbSchema'
 import FAQSchema from '@/components/FAQSchema'
 import ToolPageLayout from '@/components/ToolPageLayout'
 
-export const metadata: Metadata = {
-  title: 'Password Generator | Konverter',
-  description:
-    'Generate stronger passwords with practical options, live strength feedback, and browser-based copy actions.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/password-generator',
-  },
-}
+export const metadata = getToolMetadata('/password-generator')
 
 const faqs = [
   {
@@ -39,9 +32,9 @@ export default function PasswordGeneratorPage() {
         toolPath="/password-generator"
         eyebrow="Frontend tools"
         title="Generate a password, check it, copy it, move on"
-        description="Useful when you need something strong quickly and do not want to guess whether it is any good."
+        description="Choose the length and characters, generate a random password in your browser, then copy it to your password manager."
         highlights={['Strength feedback', 'Entropy analysis', 'Copy in one click']}
-        toolNote="Generate a password, sanity-check it, copy it, and move on without overthinking the setup."
+        toolNote="Use a unique password for each account. Strength and crack-time estimates do not guarantee account security."
         useCases={[
           {
             title: 'Setting up accounts or environments',
@@ -53,23 +46,23 @@ export default function PasswordGeneratorPage() {
           },
           {
             title: 'Avoiding weak defaults',
-            description: 'Use the controls to avoid repeated characters, similar-looking glyphs, or ambiguous symbols depending on the context.',
+            description: 'Exclude similar-looking glyphs or ambiguous symbols when needed. The generator permits repeated characters and includes the groups you select.',
           },
         ]}
         helpfulPoints={[
-          {
-            title: 'More than random output',
-            description: 'Strength checks and pattern warnings stay close to the password, so you can judge it before you copy it.',
-          },
-          {
-            title: 'Easy to scan',
-            description: 'The password, options, and feedback are easier to read at a glance on both desktop and mobile.',
-          },
-          {
-            title: 'Fits the broader utility set',
-            description: 'Security helpers still belong here when they are practical browser tools rather than separate account products.',
-          },
-        ]}
+  {
+    "title": "1. Choose your options",
+    "description": "Set the password length and permitted character groups. Exclude similar or ambiguous characters if you need to type the result."
+  },
+  {
+    "title": "2. Generate a fresh password",
+    "description": "The tool uses the browser cryptographic random-number API and includes each selected character group. Repeated characters can still occur."
+  },
+  {
+    "title": "3. Store it safely",
+    "description": "Copy the result into your password manager and use a different password for each account. Strength feedback is an estimate, not a guarantee."
+  }
+]}
         faqs={faqs}
       >
         <PasswordGenerator />

@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { getAllPosts, getPostById } from '@/lib/blog'
 import { getFeaturedTools, getToolsByCategory, ToolDefinition } from '@/lib/tool-catalog'
+import { createPageMetadata, serializeJsonLd, SITE_NAME, SITE_URL } from '@/lib/seo-config'
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -42,22 +43,26 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   if (!post) {
     return {
       title: 'Post Not Found | Konverter Blog',
+      robots: { index: false, follow: true },
     }
   }
 
-  return {
+  const metadata = createPageMetadata({
+    path: `/blog/${post.id}`,
     title: `${post.title} | Konverter Blog`,
     description: post.excerpt,
-    keywords: post.tags,
+  })
+
+  return {
+    ...metadata,
     openGraph: {
+      ...metadata.openGraph,
       title: post.title,
       description: post.excerpt,
       type: 'article',
       publishedTime: post.date,
-      authors: ['Daniel Zahav'],
-    },
-    alternates: {
-      canonical: `https://www.konverter-online.com/blog/${post.id}`,
+      modifiedTime: post.updated,
+      authors: post.author ? [post.author] : undefined,
     },
   }
 }
@@ -78,7 +83,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const processedContent = await remark().use(html).process(post.content)
-  const contentHtml = processedContent.toString()
+  // The page already has its article title as h1; imported article headings are subordinate.
+  const contentHtml = processedContent.toString().replace(/<h1>/g, '<h2>').replace(/<\/h1>/g, '</h2>')
 
   const relatedPosts = getAllPosts()
     .filter((candidate) => candidate.id !== post.id && candidate.category === post.category)
@@ -88,6 +94,22 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <div className="space-y-16 md:space-y-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          url: `${SITE_URL}/blog/${post.id}`,
+          mainEntityOfPage: `${SITE_URL}/blog/${post.id}`,
+          datePublished: post.date,
+          ...(post.updated ? { dateModified: post.updated } : {}),
+          ...(post.author ? { author: { '@type': 'Person', name: post.author } } : {}),
+          inLanguage: 'en',
+          publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+        }) }}
+      />
       <div>
         <Button variant="ghost" asChild className="mb-6">
           <Link href="/blog">
@@ -105,6 +127,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </h1>
             <p className="max-w-3xl text-lg leading-8 text-muted-foreground">{post.excerpt}</p>
             <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
+              {post.author && <span>By {post.author}</span>}
               <span className="flex items-center gap-2">
                 <Calendar className="h-4 w-4" />
                 {new Date(post.date).toLocaleDateString('en-US', {
@@ -117,6 +140,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Clock className="h-4 w-4" />
                 {post.readTime}
               </span>
+              {post.updated && <span>Updated {new Date(`${post.updated}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>}
             </div>
           </div>
         </section>

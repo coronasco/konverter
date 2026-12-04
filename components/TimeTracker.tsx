@@ -10,18 +10,7 @@ import { Badge } from '@/components/ui/badge'
 import { Trash2, Play, Square, Clock, DollarSign, FolderOpen } from 'lucide-react'
 import { showToast } from '@/components/Toast'
 
-interface TimeSession {
-  id: string
-  projectName: string
-  category: string
-  hourlyRate: number
-  currency: string
-  startTime: number
-  endTime?: number
-  duration: number
-  earnings: number
-  isActive: boolean
-}
+import { earningsByCurrency, isTimeSession, type TimeSession } from '@/lib/time-tracker-utils'
 
 const CURRENCIES = [
   { code: 'USD', symbol: '$', name: 'US Dollar' },
@@ -54,32 +43,50 @@ export default function TimeTracker() {
   const [currency, setCurrency] = useState('USD')
   const [elapsedTime, setElapsedTime] = useState(0)
   const [isTracking, setIsTracking] = useState(false)
+  const [storageReady, setStorageReady] = useState(false)
+  const [storageWarning, setStorageWarning] = useState('')
   const intervalRef = useRef<NodeJS.Timeout | null>(null)
 
-  // Load sessions from localStorage on component mount
+  // Read before writing so the first render never erases saved history.
   useEffect(() => {
-    const savedSessions = localStorage.getItem('timeTrackerSessions')
-    if (savedSessions) {
-      try {
-        const parsedSessions = JSON.parse(savedSessions)
-        setSessions(parsedSessions)
-      } catch (error) {
-        console.error('Error loading sessions:', error)
+    try {
+      const raw = localStorage.getItem('timeTrackerSessions')
+      if (raw) {
+        const saved: unknown = JSON.parse(raw)
+        if (!Array.isArray(saved) || !saved.every(isTimeSession)) throw new Error('Invalid saved history')
+        setSessions(saved)
       }
+      const activeRaw = localStorage.getItem('timeTrackerActiveSession')
+      if (activeRaw) {
+        const active: unknown = JSON.parse(activeRaw)
+        if (!isTimeSession(active) || !active.isActive) throw new Error('Invalid active session')
+        setCurrentSession(active)
+        setElapsedTime(Math.max(0, Math.floor((Date.now() - active.startTime) / 1000)))
+        setIsTracking(true)
+      }
+      setStorageReady(true)
+    } catch {
+      setStorageWarning('Saved data could not be read. Existing storage has been left untouched; this session will stay in memory only.')
     }
   }, [])
 
-  // Save sessions to localStorage whenever sessions change
   useEffect(() => {
-    localStorage.setItem('timeTrackerSessions', JSON.stringify(sessions))
-  }, [sessions])
+    if (!storageReady) return
+    try {
+      localStorage.setItem('timeTrackerSessions', JSON.stringify(sessions))
+      if (currentSession) localStorage.setItem('timeTrackerActiveSession', JSON.stringify(currentSession))
+      else localStorage.removeItem('timeTrackerActiveSession')
+    } catch {
+      setStorageWarning('Browser storage is unavailable or full. Keep this page open to retain your current session.')
+    }
+  }, [sessions, currentSession, storageReady])
 
   // Update elapsed time every second when tracking
   useEffect(() => {
     if (isTracking && currentSession) {
       intervalRef.current = setInterval(() => {
         const now = Date.now()
-        const elapsed = Math.floor((now - currentSession.startTime) / 1000)
+        const elapsed = Math.max(0, Math.floor((now - currentSession.startTime) / 1000))
         setElapsedTime(elapsed)
       }, 1000)
     } else {
@@ -111,16 +118,17 @@ export default function TimeTracker() {
   }
 
   const startTracking = () => {
-    if (!projectName.trim()) {
-      showToast.error('Please enter the project name')
+    const rate = hourlyRate.trim() ? Number(hourlyRate) : 0
+    if (!Number.isFinite(rate) || rate < 0) {
+      showToast.error('Enter a non-negative hourly rate')
       return
     }
 
     const newSession: TimeSession = {
       id: Date.now().toString(),
-      projectName: projectName.trim(),
+      projectName: projectName.trim() || 'Quick session',
       category: category || 'Other',
-      hourlyRate: parseFloat(hourlyRate) || 0,
+      hourlyRate: rate,
       currency,
       startTime: Date.now(),
       duration: 0,
@@ -138,7 +146,7 @@ export default function TimeTracker() {
     if (!currentSession) return
 
     const endTime = Date.now()
-    const duration = Math.floor((endTime - currentSession.startTime) / 1000)
+    const duration = Math.max(0, Math.floor((endTime - currentSession.startTime) / 1000))
     const earnings = currentSession.hourlyRate > 0 ? (duration / 3600) * currentSession.hourlyRate : 0
 
     const completedSession: TimeSession = {
@@ -168,13 +176,12 @@ export default function TimeTracker() {
   }
 
   const clearAllSessions = () => {
+    if (!window.confirm('Clear all completed sessions from this browser?')) return
     setSessions([])
     showToast.success('All sessions cleared')
   }
 
-  const getTotalEarnings = (): number => {
-    return sessions.reduce((total, session) => total + session.earnings, 0)
-  }
+  const earnings = earningsByCurrency(sessions)
 
   const getTotalTime = (): number => {
     return sessions.reduce((total, session) => total + session.duration, 0)
@@ -186,15 +193,16 @@ export default function TimeTracker() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-4xl mx-auto space-y-8">
+    <div>
+      <div className="mx-auto">
+        <div className="max-w-4xl mx-auto space-y-6">
+          {storageWarning && <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">{storageWarning}</p>}
           {/* Main Timer Card */}
           <Card className="border-0 shadow-lg">
-            <CardContent className="p-8">
+            <CardContent className="p-5 sm:p-8">
               {/* Timer Display */}
               <div className="text-center mb-8">
-                <div className="text-6xl md:text-7xl font-mono font-bold text-primary mb-4">
+                <div className="text-4xl sm:text-6xl md:text-7xl font-mono font-bold text-primary mb-4">
                   {formatTime(elapsedTime)}
                 </div>
                 {isTracking && currentSession && (
@@ -213,19 +221,19 @@ export default function TimeTracker() {
               {!isTracking && (
                 <div className="grid md:grid-cols-2 gap-4 mb-8">
                   <div className="space-y-2">
-                    <Label htmlFor="projectName">Project Name *</Label>
+                    <Label htmlFor="projectName">Project name (optional)</Label>
                     <Input
                       id="projectName"
                       value={projectName}
                       onChange={(e) => setProjectName(e.target.value)}
-                      placeholder="e.g., Website Development"
+                      placeholder="Quick session"
                       className="w-full"
                     />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="category">Category</Label>
                     <Select value={category} onValueChange={setCategory}>
-                      <SelectTrigger>
+                      <SelectTrigger id="category">
                         <SelectValue placeholder="Select category" />
                       </SelectTrigger>
                       <SelectContent>
@@ -252,7 +260,7 @@ export default function TimeTracker() {
                   <div className="space-y-2">
                     <Label htmlFor="currency">Currency</Label>
                     <Select value={currency} onValueChange={setCurrency}>
-                      <SelectTrigger>
+                      <SelectTrigger id="currency">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -273,7 +281,7 @@ export default function TimeTracker() {
                   <Button
                     onClick={startTracking}
                     size="lg"
-                    className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 text-lg"
+                    className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-lg"
                   >
                     <Play className="w-5 h-5 mr-2" />
                     Start Tracking
@@ -318,7 +326,7 @@ export default function TimeTracker() {
               <CardContent className="p-6 text-center">
                 <DollarSign className="w-8 h-8 text-green-600 mx-auto mb-3" />
                 <div className="text-2xl font-bold text-foreground mb-1">
-                  {sessions.length > 0 ? formatCurrency(getTotalEarnings(), sessions[0]?.currency || 'USD') : '$0.00'}
+                  {Object.keys(earnings).length ? Object.entries(earnings).map(([code, amount]) => <div key={code}>{formatCurrency(amount, code)} <span className="text-xs font-normal">{code}</span></div>) : formatCurrency(0, currency)}
                 </div>
                 <div className="text-sm text-muted-foreground">Total Earnings</div>
               </CardContent>
@@ -354,10 +362,10 @@ export default function TimeTracker() {
                   {sessions.map((session) => (
                     <div
                       key={session.id}
-                      className="flex items-center justify-between p-4 bg-muted/50 rounded-lg"
+                      className="flex items-start justify-between gap-3 p-4 bg-muted/50 rounded-lg"
                     >
-                      <div className="flex-1">
-                        <div className="flex items-center space-x-2 mb-1">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
                           <h3 className="font-semibold text-foreground">{session.projectName}</h3>
                           {session.category && (
                             <Badge variant="secondary" className="text-xs">
@@ -365,7 +373,7 @@ export default function TimeTracker() {
                             </Badge>
                           )}
                         </div>
-                        <div className="flex items-center space-x-4 text-sm text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                           <span className="flex items-center">
                             <Clock className="w-4 h-4 mr-1" />
                             {formatTime(session.duration)}
@@ -382,6 +390,7 @@ export default function TimeTracker() {
                         </div>
                       </div>
                       <Button
+                        aria-label={`Delete session ${session.projectName}`}
                         onClick={() => deleteSession(session.id)}
                         variant="ghost"
                         size="sm"

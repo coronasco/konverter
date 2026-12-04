@@ -1,16 +1,13 @@
-import { Metadata } from 'next'
+import { createPageMetadata } from '@/lib/seo-config'
 import { Cookie, Database, Eye, Lock, Shield, Users } from 'lucide-react'
 import SectionIntro from '@/components/SectionIntro'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | Konverter',
-  description:
-    'How Konverter handles browser-side processing, analytics, local storage, and third-party services such as Google Analytics and AdSense.',
-  alternates: {
-    canonical: 'https://www.konverter-online.com/privacy',
-  },
-}
+export const metadata = createPageMetadata({
+  path: '/privacy',
+  title: 'Privacy Policy | Konverter Online',
+  description: 'How Konverter handles local file processing, browser storage, Google Analytics, AdSense, Vercel Analytics and third-party services.',
+})
 
 const sections = [
   {
@@ -23,7 +20,13 @@ const sections = [
     title: 'Analytics and ads',
     icon: Database,
     description:
-      'The site includes Google Analytics and Google AdSense scripts. Those services may collect usage and ad-related information according to their own policies and browser settings.',
+      'The site includes Google Analytics, Google AdSense and Vercel Analytics. Those services may collect usage and ad-related information according to their own policies and browser settings.',
+  },
+  {
+    title: 'Requests to other services',
+    icon: Database,
+    description:
+      'The URL shortener sends the entered URL to TinyURL to create a short link. Loading an image by URL in the color tool requests it from that image host. Links to other websites open those services under their own privacy policies.',
   },
   {
     title: 'Local storage',
@@ -53,18 +56,14 @@ export default function PrivacyPage() {
           <div className="flex items-center gap-3">
             <Shield className="h-10 w-10 text-[var(--brand-accent)]" />
             <SectionIntro
+              as="h1"
               eyebrow="Privacy"
-              title="Konverter keeps the privacy story straightforward."
-              description="This page reflects how the site is built today: browser-based processing where possible, no required accounts, plus third-party scripts for analytics and ads."
+              title="Privacy policy"
+              description="How the tools process your input, what stays in your browser and which services the website uses."
             />
           </div>
           <p className="text-sm text-muted-foreground">
-            Last updated:{' '}
-            {new Date().toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
+            Last updated: December 4, 2026
           </p>
         </div>
       </section>

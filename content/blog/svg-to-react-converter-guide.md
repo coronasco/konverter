@@ -2,6 +2,7 @@
 title: "SVG to React Converter: Transform Your Icons into Reusable Components"
 description: "Learn how to convert SVG files into React components with TypeScript support, dynamic props, and optimization. Plus, discover my free online tool that makes this process effortless."
 date: "2025-05-18"
+updated: "2026-12-04"
 author: "Daniel"
 excerpt: "Master the art of converting SVG files into reusable React components with TypeScript support, dynamic color customization, and best practices. Learn both manual conversion techniques and how to use my free online tool for effortless SVG to React transformation."
 category: "React"
@@ -26,10 +27,10 @@ SVGs are great for web graphics, but when you're building a React application, y
 The [SVG to React converter](https://www.konverter-online.com) does the heavy lifting for you. Here's what happens when you upload an SVG:
 
 1. **Upload your SVG** - Drag and drop or click to upload
-2. **Automatic optimization** - Remove unnecessary attributes and metadata
+2. **Optional optimization** - Enable cleanup of unnecessary markup and review the preview
 3. **Color extraction** - Identify and make colors configurable via props
 4. **Component generation** - Create a clean, TypeScript React component
-5. **Multiple export options** - Get PNG, JPG, WebP, or the complete icon set
+5. **Multiple export options** - Download PNG, JPG or WebP; use the [favicon generator](/favicon-generator) for a favicon and PWA icon pack
 
 ## Step-by-Step Guide to Converting SVGs
 
@@ -118,10 +119,10 @@ interface IconProps {
   height?: number;
 }
 
-export const Icon: React.FC<IconProps> = ({ 
-  color0 = "#2c4a1c", 
-  width = 24, 
-  height = 24 
+export const Icon: React.FC<IconProps> = ({
+  color0 = "#2c4a1c",
+  width = 24,
+  height = 24
 }) => (
   <svg width={width} height={height} viewBox="0 0 24 24">
     <path fill={color0} d="M12 2L2 7l10 5 10-5-10-5z"/>
@@ -169,4 +170,4 @@ Looking for other useful developer tools? Check out the complete toolkit:
 - **[CSS Minifier](https://www.konverter-online.com/css-minifier)** - Optimize your CSS files
 - **[QR Code Generator](https://www.konverter-online.com/qr-generator)** - Create custom QR codes
 
-All tools are free, run entirely in your browser, and require no registration. Happy coding! 
+The tools are free and do not require registration. Most processing happens in your browser; the URL shortener uses TinyURL. See the [privacy policy](/privacy) for analytics and third-party services. Happy coding!

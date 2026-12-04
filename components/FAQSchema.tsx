@@ -1,4 +1,6 @@
-interface FAQItem {
+import { serializeJsonLd } from '@/lib/seo-config'
+
+export interface FAQItem {
   question: string
   answer: string
 }
@@ -8,6 +10,7 @@ interface FAQSchemaProps {
 }
 
 export default function FAQSchema({ faqs }: FAQSchemaProps) {
+  if (faqs.length === 0) return null
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -24,7 +27,7 @@ export default function FAQSchema({ faqs }: FAQSchemaProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
     />
   )
 }
@@ -33,23 +36,23 @@ export default function FAQSchema({ faqs }: FAQSchemaProps) {
 export const svgConverterFAQs: FAQItem[] = [
   {
     question: "How do I convert SVG to React component?",
-    answer: "Upload your SVG file or paste the SVG code into our converter. The tool automatically generates a React/JSX component with proper TypeScript support, customizable props, and optimized code structure."
+    answer: "Paste SVG markup or choose an SVG file, then select the React JSX output tab. Review the generated component before copying it into your project."
   },
   {
     question: "Can I optimize SVG files for better performance?",
-    answer: "Yes! Our SVG optimizer reduces file size by up to 70% by removing unnecessary metadata, comments, and redundant code while preserving visual quality. Choose from Conservative, Balanced, Aggressive, or Maximum optimization levels."
+    answer: "Yes. Enable SVG optimization to remove unnecessary markup before exporting. The amount saved depends on the source file; check the preview and output before using the result."
   },
   {
     question: "What formats can I export SVG to?",
-    answer: "You can convert SVG to: CSS background (URL-encoded), Base64 data URI, React/JSX components, PNG/JPG images, PDF files, and various icon formats. All conversions maintain high quality and are optimized for web use."
+    answer: "Copy SVG markup, a CSS data URI, Base64 or React JSX. The export controls also let you download raster images and a PDF. Use the separate favicon generator for browser and app icons."
   },
   {
     question: "Is the SVG converter free to use?",
-    answer: "Yes, our SVG converter is completely free with no registration required. You can convert unlimited SVG files, use all optimization features, and export in any format without restrictions."
+    answer: "Yes. The SVG converter is free and does not require an account. Very large or complex files are limited by your browser and device."
   },
   {
     question: "Does the tool work offline?",
-    answer: "The SVG conversion and optimization happens entirely in your browser using JavaScript. No files are uploaded to our servers, ensuring privacy and security. However, you need internet access to load the tool initially."
+    answer: "SVG processing takes place in your browser. Internet access is needed to load the page and its code; offline availability after closing or reloading it is not guaranteed. The site also uses analytics and advertising services described in the privacy policy."
   }
 ]
 
@@ -64,11 +67,11 @@ export const jsonFormatterFAQs: FAQItem[] = [
   },
   {
     question: "What JSON errors does the validator detect?",
-    answer: "Our validator detects missing commas, unclosed brackets, invalid escape sequences, duplicate keys, incorrect data types, and other syntax errors. Each error shows the exact line and character position."
+    answer: "The formatter reports syntax errors from the browser JSON parser, such as missing commas or unclosed brackets. It does not validate a JSON Schema or detect duplicate object keys."
   },
   {
     question: "Is my JSON data secure and private?",
-    answer: "Absolutely! All JSON processing happens locally in your browser. No data is sent to our servers, ensuring complete privacy and security for sensitive information."
+    answer: "JSON formatting is performed in your browser. The site uses analytics and advertising services as described in the privacy policy; avoid entering credentials or sensitive personal data into public tools."
   }
 ]
 
@@ -79,7 +82,7 @@ export const passwordGeneratorFAQs: FAQItem[] = [
   },
   {
     question: "What makes a password secure?",
-    answer: "Secure passwords have high entropy (randomness), sufficient length (12+ characters), mixed character types, and avoid predictable patterns. Our generator creates truly random passwords with military-grade security."
+    answer: "Use a long, unique password for each account and store it in a password manager. Character variety can help, but no strength estimate can guarantee that an account is secure."
   },
   {
     question: "How long should my password be?",

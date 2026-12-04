@@ -8,6 +8,8 @@ export interface BlogPost {
   id: string
   title: string
   date: string
+  updated?: string
+  author?: string
   excerpt: string
   content: string
   category: string
@@ -35,6 +37,8 @@ export function getAllPosts(): BlogPost[] {
         id,
         title: matterResult.data.title,
         date: matterResult.data.date,
+        updated: matterResult.data.updated,
+        author: matterResult.data.author,
         excerpt: matterResult.data.excerpt,
         category: matterResult.data.category,
         readTime: matterResult.data.readTime,
@@ -64,6 +68,8 @@ export function getPostById(id: string): BlogPost | null {
       id,
       title: matterResult.data.title,
       date: matterResult.data.date,
+      updated: matterResult.data.updated,
+      author: matterResult.data.author,
       excerpt: matterResult.data.excerpt,
       category: matterResult.data.category,
       readTime: matterResult.data.readTime,
@@ -82,4 +88,4 @@ export function getPostsByCategory(category: string): BlogPost[] {
 
 export function getFeaturedPosts(): BlogPost[] {
   return getAllPosts().filter(post => post.featured)
-} 
+}

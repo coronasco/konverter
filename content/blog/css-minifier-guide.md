@@ -2,6 +2,7 @@
 title: "CSS Minifier: Optimize Your Stylesheets for Production"
 description: "Learn how to minify CSS files, understand the benefits of CSS optimization, and implement best practices for faster loading websites. Plus, discover my free online CSS minifier tool."
 date: "2025-09-01"
+updated: "2026-12-04"
 author: "Daniel"
 excerpt: "Master CSS minification techniques to reduce file sizes, improve loading speeds, and optimize your stylesheets for production environments."
 category: "CSS"
@@ -33,14 +34,14 @@ Minifying CSS provides several important benefits:
 
 ## How the CSS Minifier Works
 
-The [CSS Minifier](https://www.konverter-online.com/css-minifier) provides comprehensive CSS optimization:
+The [CSS Minifier](https://www.konverter-online.com/css-minifier) provides conservative whitespace and comment minification:
 
 1. **Paste your CSS** - Any valid CSS code
-2. **Choose optimization level** - Basic minification or advanced optimization
+2. **Minify the stylesheet** - Remove eligible whitespace and comments
 3. **Get optimized CSS** - Minified and compressed code
 4. **Download or copy** - Use the optimized CSS in your projects
 
-Everything runs in your browser, so your code never leaves your device.
+CSS processing runs in your browser. The site also uses analytics and advertising services described in the [privacy policy](/privacy).
 
 ## Step-by-Step Guide to CSS Minification
 
@@ -53,7 +54,7 @@ You can minify CSS from:
 
 ### Step 2: Paste and Optimize
 - **Paste your CSS** into the input field
-- **Choose optimization level** - Basic or advanced
+- **Keep an original copy** - Minification removes readable formatting
 - **Click "Minify"** to start optimization
 - **Review the results** - Check the before/after comparison
 
@@ -80,15 +81,15 @@ Removes whitespace and comments:
 .button{background-color:#007bff;color:white;padding:10px 20px;border:none;border-radius:5px}
 ```
 
-### Advanced Optimization
-Includes additional optimizations:
+### Beyond This Tool: Build-Time Optimization
+A dedicated CSS build tool may also support the following transformations. Konverter does not perform these:
 - **Property merging** - Combine similar properties
 - **Value optimization** - Use shorter values where possible
 - **Selector optimization** - Simplify complex selectors
 - **Color optimization** - Use shorter color formats
 
-### Auto-prefixer
-Adds vendor prefixes automatically:
+### Beyond This Tool: Autoprefixing
+Autoprefixing is a separate build step and is not included in Konverter. A configured prefixer can add browser-specific rules; for example:
 ```css
 /* Input */
 .box {
@@ -289,9 +290,9 @@ module.exports = function(grunt) {
 ## Security Considerations
 
 ### Safe Minification
-- **No data collection** - Your CSS never leaves your browser
+- **Local processing** - The minifier does not upload your CSS
 - **No external processing** - All optimization happens locally
-- **No tracking** - The tool doesn't monitor your usage
+- **Site services** - The site uses analytics and advertising; see the [privacy policy](/privacy)
 - **Privacy focused** - Your code stays private
 
 ### Best Practices
@@ -318,4 +319,4 @@ Looking for other useful developer tools? Check out the complete toolkit:
 - **[JSON Formatter](https://www.konverter-online.com/json-formatter)** - Format and validate JSON data
 - **[QR Code Generator](https://www.konverter-online.com/qr-generator)** - Create custom QR codes
 
-All tools are free, run entirely in your browser, and require no registration. Happy optimizing! 
+The tools are free and do not require registration. Most processing happens in your browser; the URL shortener uses TinyURL. See the [privacy policy](/privacy) for analytics and third-party services. Happy optimizing!

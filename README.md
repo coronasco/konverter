@@ -1,266 +1,71 @@
-# 🛠️ Konverter Online - Free Developer Tools Collection
+# Konverter Online
 
-[![Live Site](https://img.shields.io/badge/🌐%20Live%20Site-konverter--online.com-blue?style=for-the-badge)](https://www.konverter-online.com)
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Next.js](https://img.shields.io/badge/built%20with-Next.js-000?logo=nextdotjs)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/styling-Tailwind%20CSS-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
+Free browser tools for SVG, images and everyday development tasks.
+Live site: [konverter-online.com](https://www.konverter-online.com).
 
-## 🚀 Live Demo
+## Tools
 
-**🌐 Visit the live site:** [https://www.konverter-online.com](https://www.konverter-online.com)
+- **SVG converter** (`/`): SVG to CSS, Base64 and React JSX, safe previews, conservative optimization, image exports and advanced options.
+- **Image converter** (`/image-converter`): PNG, JPG and WebP conversion, resizing, aspect ratio and quality controls. Images are processed locally.
+- **URL encoder & decoder** (`/url-encoder-decoder`): percent encoding, whole-URL and component modes, Unicode and optional form-style plus decoding.
+- **JSON formatter**: format, validate, minify and convert JSON to YAML.
+- **CSS minifier**: conservative compression preserving strings, selectors, math and licence comments.
+- **Base64 converter**: UTF-8 text and file encoding; text decoding, including URL-safe Base64.
+- **Favicon generator**, **SVG icon pack generator**, **design token generator** and **color palette extraction**.
+- **Password generator**: Web Crypto randomness and configurable character groups.
+- **QR generator**: URL, text, WiFi, email and phone payloads; PNG export.
+- **URL shortener**: sends the supplied URL to TinyURL. Availability depends on that external service; no click analytics or custom domains.
+- **Time tracker**: optional project and hourly rate, active-session recovery and local history. Earnings remain separate by currency; no cloud sync.
 
-A comprehensive collection of free, professional developer tools built with modern web technologies.
+Browse and search all tools at `/tools`. Existing public URLs are preserved.
 
----
+## Development
 
-## 🎯 Available Tools
+Next.js 15 App Router, React 19, TypeScript, Tailwind CSS 4 and Radix UI.
+Use Node.js 22.11+ for the test command.
 
-### 🔧 Core Development Tools
-
-| Tool | Description | Live Link |
-|------|-------------|-----------|
-| **SVG Converter** | Convert SVGs to CSS, React components, and Base64 | [Try it →](https://www.konverter-online.com) |
-| **JSON Formatter** | Format, validate, and beautify JSON data | [Try it →](https://www.konverter-online.com/json-formatter) |
-| **CSS Minifier** | Compress and optimize CSS files | [Try it →](https://www.konverter-online.com/css-minifier) |
-| **Base64 Converter** | Encode/decode text and files to Base64 | [Try it →](https://www.konverter-online.com/base64-converter) |
-
-### 🎨 Design & Utility Tools
-
-| Tool | Description | Live Link |
-|------|-------------|-----------|
-| **Color Generator** | Extract color palettes from images | [Try it →](https://www.konverter-online.com/color-generator) |
-| **Password Generator** | Generate secure passwords with strength analysis | [Try it →](https://www.konverter-online.com/password-generator) |
-| **QR Code Generator** | Create custom QR codes with logos | [Try it →](https://www.konverter-online.com/qr-generator) |
-| **URL Shortener** | Shorten URLs with QR codes and analytics | [Try it →](https://www.konverter-online.com/url-shortener) |
-
----
-
-## ✨ Key Features
-
-### 🎯 **Professional Quality**
-- **No registration required** - Use all tools instantly
-- **100% free** - No hidden costs or limitations
-- **Privacy-focused** - No data collection or tracking
-- **Mobile responsive** - Works perfectly on all devices
-
-### 🚀 **Modern Technology Stack**
-- **Next.js 14** with App Router for optimal performance
-- **TypeScript** for type safety and better development experience
-- **Tailwind CSS** for modern, responsive design
-- **shadcn/ui** components for consistent UI/UX
-- **SEO optimized** with structured data and meta tags
-
-### 🔧 **Developer Experience**
-- **Real-time preview** for all tools
-- **Copy to clipboard** functionality
-- **Drag & drop** file uploads
-- **Dark mode** support
-- **Keyboard shortcuts** for power users
-
----
-
-## 🛠️ Tool Details
-
-### 🔧 SVG Converter
-**URL:** [https://www.konverter-online.com](https://www.konverter-online.com)
-
-Convert SVG files to multiple formats:
-- **CSS Background** (URL-encoded)
-- **CSS Background** (Base64)
-- **React JSX Component**
-- **Optimized SVG** (reduced file size)
-
-**Features:**
-- Drag & drop SVG upload
-- Live preview with transparency support
-- Automatic optimization with size comparison
-- Color editing capabilities
-- PDF export functionality
-
-### 📄 JSON Formatter
-**URL:** [https://www.konverter-online.com/json-formatter](https://www.konverter-online.com/json-formatter)
-
-Professional JSON formatting and validation:
-- **Beautify** JSON with proper indentation
-- **Minify** JSON for production use
-- **Validate** JSON syntax and structure
-- **Syntax highlighting** for better readability
-- **Error detection** with line highlighting
-
-### 🎨 CSS Minifier
-**URL:** [https://www.konverter-online.com/css-minifier](https://www.konverter-online.com/css-minifier)
-
-Optimize CSS for production:
-- **Remove comments** and unnecessary whitespace
-- **Compress selectors** and properties
-- **Maintain functionality** while reducing size
-- **Real-time size comparison**
-- **Download optimized CSS**
-
-### 🔐 Base64 Converter
-**URL:** [https://www.konverter-online.com/base64-converter](https://www.konverter-online.com/base64-converter)
-
-Encode and decode Base64 data:
-- **Text to Base64** encoding
-- **Base64 to text** decoding
-- **File to Base64** conversion
-- **Image encoding** support
-- **URL-safe encoding** options
-
-### 🎨 Color Generator
-**URL:** [https://www.konverter-online.com/color-generator](https://www.konverter-online.com/color-generator)
-
-Extract beautiful color palettes:
-- **Image upload** for color extraction
-- **Multiple color formats** (HEX, RGB, HSL)
-- **Color palette generation**
-- **Color scheme suggestions**
-- **Contrast analysis**
-
-### 🔐 Password Generator
-**URL:** [https://www.konverter-online.com/password-generator](https://www.konverter-online.com/password-generator)
-
-Generate secure passwords with advanced analysis:
-- **Customizable length** (4-64 characters)
-- **Character type selection** (uppercase, lowercase, numbers, symbols)
-- **Real-time strength analysis**
-- **Entropy calculation**
-- **Crack time estimation**
-- **Exclude similar/ambiguous characters**
-
-### 📱 QR Code Generator
-**URL:** [https://www.konverter-online.com/qr-generator](https://www.konverter-online.com/qr-generator)
-
-Create custom QR codes:
-- **Multiple QR types** (URL, text, email, phone, WiFi)
-- **Custom colors** and styling
-- **Logo integration** in center
-- **Adjustable size** and margins
-- **High-resolution PNG download**
-- **Error correction support**
-
-### 🔗 URL Shortener
-**URL:** [https://www.konverter-online.com/url-shortener](https://www.konverter-online.com/url-shortener)
-
-Shorten URLs with advanced features:
-- **Custom short URLs**
-- **QR code generation**
-- **Click tracking** and analytics
-- **Social media sharing**
-- **Copy to clipboard**
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/coronasco/konverter.git
-
-# Navigate to the project directory
-cd konverter
-
-# Install dependencies
-npm install
-
-# Run the development server
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+Open [localhost:3000](http://localhost:3000).
 
-### Build for Production
+## Checks
 
-```bash
-# Build the application
-npm run build
+Run these commands **one at a time**. Stop the development server before a production build; both use `.next`.
 
-# Start the production server
+```sh
+npm run lint
+npm test
+NODE_OPTIONS=--max-old-space-size=1024 npm run build
 npm start
 ```
 
----
+Builds use one static-generation worker with one page at a time and Webpack memory optimizations. This reduces local memory demand; avoid running browser suites and builds simultaneously.
 
-## 🛠️ Tech Stack
+Tests cover Unicode Base64, JSON/YAML round trips, CSS parsing edge cases, password randomness, QR escaping, URL validation, image format/dimension guards and time-tracker data validation.
 
-- **[Next.js 14](https://nextjs.org/)** - React framework with App Router
-- **[TypeScript](https://www.typescriptlang.org/)** - Type-safe JavaScript
-- **[Tailwind CSS](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[shadcn/ui](https://ui.shadcn.com/)** - Re-usable UI components
-- **[Lucide React](https://lucide.dev/)** - Beautiful icons
-- **[React Dropzone](https://react-dropzone.js.org/)** - File upload handling
-- **[QRCode.react](https://github.com/zpao/qrcode.react)** - QR code generation
-- **[SVGO](https://github.com/svg/svgo)** - SVG optimization
+## SEO and content
 
----
+Every tool has a server-rendered page with its own title, description, canonical URL, social metadata, visible help and matching structured data. The homepage retains its SVG converter intent.
 
-## 📊 Performance & SEO
+- Tool registry: `lib/tool-catalog.ts`
+- Metadata and JSON-LD: `lib/seo-config.ts`
+- Sitemap: `app/sitemap.ts` (do not also create `public/sitemap.xml`)
+- Crawl rules: `app/robots.ts`
+- Social image: `app/opengraph-image.tsx`
+- Guides: `content/blog/`, with original publication dates and explicit update dates
+- `public/llms.txt` is an auxiliary discovery index, not a ranking guarantee
 
-- **100% SEO optimized** with structured data
-- **Server-side rendering** for better performance
-- **Automatic sitemap generation**
-- **Robots.txt** configuration
-- **Meta tags** for social media sharing
-- **Google Analytics** integration
-- **Fast loading times** with optimized assets
+Do not add fabricated ratings, unsupported features, duplicate keyword pages or automatic freshness dates. Search rankings and AI citations cannot be guaranteed.
 
----
+## Data handling
 
-## 🤝 Contributing
+File conversion and code processing run in the browser. The URL shortener is an explicit exception and sends the URL to TinyURL. The site also contains Google Analytics, Google AdSense and Vercel Analytics; local processing does not mean that the entire site has no tracking. Time-tracker data is kept in local browser storage.
 
-We welcome contributions! Here's how you can help:
+## Publishing
 
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
+Local changes and checks do not publish the site. Deployment is a separate action. After publication, verify the live sitemap, metadata, indexing reports and Search Console/Analytics trends over comparable periods.
 
-### Development Guidelines
-- Follow TypeScript best practices
-- Use Tailwind CSS for styling
-- Add proper error handling
-- Include responsive design
-- Test on multiple browsers
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- **Next.js team** for the amazing framework
-- **Tailwind CSS** for the utility-first approach
-- **shadcn/ui** for the beautiful components
-- **Vercel** for hosting and deployment
-- **The open-source community** for inspiration and tools
-
----
-
-## 📞 Contact & Support
-
-- **Website:** [https://www.konverter-online.com](https://www.konverter-online.com)
-- **GitHub:** [https://github.com/coronasco/konverter](https://github.com/coronasco/konverter)
-- **Issues:** [GitHub Issues](https://github.com/coronasco/konverter/issues)
-
----
-
-<div align="center">
-
-**Made with ❤️ for the developer community**
-
-[![Star on GitHub](https://img.shields.io/github/stars/coronasco/konverter?style=social)](https://github.com/coronasco/konverter)
-[![Follow on GitHub](https://img.shields.io/github/followers/coronasco?style=social)](https://github.com/coronasco)
-
-</div>
+Built by Daniel Zaharia.
