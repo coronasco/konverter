@@ -1,0 +1,60 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> konverter@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 7.0s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/43) ...
+   Generating static pages (10/43) 
+   Generating static pages (21/43) 
+   Generating static pages (32/43) 
+ ✓ Generating static pages (43/43)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                  Size  First Load JS
+┌ ○ /                                     7.46 kB         194 kB
+├ ○ /_not-found                             153 B         103 kB
+├ ƒ /api/health                             153 B         103 kB
+├ ƒ /api/shorten                            153 B         103 kB
+├ ○ /base64-converter                     3.38 kB         114 kB
+├ ○ /blog                                   173 B         106 kB
+├ ● /blog/[slug]                            173 B         106 kB
+├   ├ /blog/time-tracking-guide
+├   ├ /blog/css-minifier-guide
+├   ├ /blog/design-token-generator-guide
+├   └ [+12 more paths]
+├ ○ /color-generator                      6.81 kB         113 kB
+├ ○ /css-minifier                         2.65 kB         113 kB
+├ ○ /design-token-generator               9.78 kB         171 kB
+├ ○ /favicon-generator                      10 kB         192 kB
+├ ○ /frontend-tools                       2.33 kB         114 kB
+├ ○ /json-formatter                       3.23 kB         114 kB
+├ ○ /llms.txt                               153 B         103 kB
+├ ○ /manifest.webmanifest                   153 B         103 kB
+├ ○ /opengraph-image                        153 B         103 kB
+├ ○ /password-generator                      7 kB         113 kB
+├ ○ /privacy                                153 B         103 kB
+├ ○ /qr-generator                         8.56 kB         115 kB
+├ ○ /robots.txt                             153 B         103 kB
+├ ○ /sitemap.xml                            153 B         103 kB
+├ ○ /support                              3.75 kB         110 kB
+├ ○ /svg-icon-pack-generator               7.7 kB         189 kB
+├ ○ /svg-tools                            2.33 kB         114 kB
+├ ○ /time-tracker                         11.6 kB         118 kB
+└ ○ /url-shortener                        5.37 kB         112 kB
++ First Load JS shared by all              103 kB
+  ├ chunks/1255-d8a1861c775d9bcc.js       46.3 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js   54.2 kB
+  └ other shared chunks (total)           2.37 kB
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

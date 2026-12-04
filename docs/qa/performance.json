@@ -1,0 +1,1205 @@
+{
+  "generatedAt": "2026-12-04T12:35:22.144Z",
+  "startedAt": "2026-12-04T12:33:47.384Z",
+  "buildId": "H3HpCfdpxc4WPIoBYNt-9",
+  "measurement": "Local production-build laboratory observations; not field Core Web Vitals",
+  "browser": {
+    "name": "Chromium",
+    "version": "158.0.8127.0",
+    "headless": true,
+    "source": "@sparticuz/chromium"
+  },
+  "method": {
+    "server": "next start on loopback; production .next build",
+    "protocol": "HTTP localhost",
+    "samplesPerRouteAndViewport": 3,
+    "routes": [
+      "/",
+      "/json-formatter",
+      "/qr-generator"
+    ],
+    "widths": [
+      375,
+      1440
+    ],
+    "observationAfterLoadMs": 5000,
+    "theme": "light",
+    "deviceScaleFactor": 1,
+    "narrowViewportIsPhysicalMobileDevice": false,
+    "browserCache": "Fresh isolated context per sample; no HTTP cache carried between contexts",
+    "browserProcess": "One browser process is reused; runtime and operating-system caches can be warm",
+    "serverCache": "Production server started once; readiness fetch warms the home route before collection",
+    "throttling": "No network or CPU throttling",
+    "interactions": "None; initial navigation only",
+    "lcp": "Last buffered largest-contentful-paint entry observed through five seconds after load",
+    "cls": "Maximum layout-shift session-window score, excluding recent user input, with less than 1s between shifts and less than 5s window duration",
+    "inp": "Not measured. No field INP or Lighthouse score is claimed.",
+    "firstLoadJs": "Current values use the installed Next.js getJsPageSizeInKb diagnostic with gzip=true and generated route manifests; baseline uses rounded next build output. Lazy chunks/workers, CSS, fonts, HTML and subsequent interactions are not represented by this build diagnostic."
+  },
+  "environment": {
+    "platform": "linux",
+    "architecture": "x64",
+    "node": "v24.22.3",
+    "reportedCpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "reportedLogicalCpuCount": 9,
+    "availableParallelism": 9,
+    "reportedTotalMemoryBytes": 10451402752,
+    "cpuQuota": null,
+    "memoryLimit": null,
+    "limitations": [
+      "Shared container hardware and concurrent work can affect scheduling.",
+      "Reported host CPUs and memory are not a guarantee of CPU entitlement.",
+      "Loopback transport omits real network latency, bandwidth constraints, TLS, CDN behavior and third-party integrations.",
+      "375px is a narrow desktop-browser viewport, not a physical phone or CPU/network emulation.",
+      "Three runs show local variation; they do not estimate population percentiles.",
+      "Only the initial five seconds after load and light theme are measured; later interaction shifts are outside this run.",
+      "No prior-version LCP or CLS baseline is available. Before/after comparison is limited to the recorded bundle sizes."
+    ]
+  },
+  "summaries": [
+    {
+      "route": "/",
+      "viewportWidth": 375,
+      "sampleCount": 3,
+      "lcpMs": {
+        "median": 60,
+        "min": 56,
+        "max": 260
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "fcpMs": {
+        "median": 60,
+        "min": 56,
+        "max": 260
+      },
+      "longestMainThreadTaskMs": {
+        "median": 0,
+        "min": 0,
+        "max": 59
+      }
+    },
+    {
+      "route": "/json-formatter",
+      "viewportWidth": 375,
+      "sampleCount": 3,
+      "lcpMs": {
+        "median": 64,
+        "min": 52,
+        "max": 100
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "fcpMs": {
+        "median": 64,
+        "min": 52,
+        "max": 100
+      },
+      "longestMainThreadTaskMs": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "route": "/qr-generator",
+      "viewportWidth": 375,
+      "sampleCount": 3,
+      "lcpMs": {
+        "median": 68,
+        "min": 56,
+        "max": 84
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "fcpMs": {
+        "median": 68,
+        "min": 56,
+        "max": 84
+      },
+      "longestMainThreadTaskMs": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    {
+      "route": "/",
+      "viewportWidth": 1440,
+      "sampleCount": 3,
+      "lcpMs": {
+        "median": 84,
+        "min": 68,
+        "max": 96
+      },
+      "cls": {
+        "median": 0.0023202140299479167,
+        "min": 0.0023202140299479167,
+        "max": 0.0023202140299479167
+      },
+      "fcpMs": {
+        "median": 84,
+        "min": 68,
+        "max": 96
+      },
+      "longestMainThreadTaskMs": {
+        "median": 50,
+        "min": 0,
+        "max": 52
+      }
+    },
+    {
+      "route": "/json-formatter",
+      "viewportWidth": 1440,
+      "sampleCount": 3,
+      "lcpMs": {
+        "median": 64,
+        "min": 52,
+        "max": 100
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "fcpMs": {
+        "median": 64,
+        "min": 52,
+        "max": 100
+      },
+      "longestMainThreadTaskMs": {
+        "median": 0,
+        "min": 0,
+        "max": 116
+      }
+    },
+    {
+      "route": "/qr-generator",
+      "viewportWidth": 1440,
+      "sampleCount": 3,
+      "lcpMs": {
+        "median": 60,
+        "min": 52,
+        "max": 72
+      },
+      "cls": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      },
+      "fcpMs": {
+        "median": 60,
+        "min": 52,
+        "max": 72
+      },
+      "longestMainThreadTaskMs": {
+        "median": 0,
+        "min": 0,
+        "max": 0
+      }
+    }
+  ],
+  "samples": [
+    {
+      "route": "/",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 1,
+      "lcpMs": 260,
+      "cls": 0,
+      "fcpMs": 260,
+      "ttfbMs": 11.899999999441206,
+      "loadEventEndMs": 133.09999999962747,
+      "observedThroughMs": 5145.299999999814,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 27216
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 59,
+      "mainThreadLongTaskCount": 1,
+      "mainThreadLongTaskTotalMs": 59,
+      "observedJavaScript": {
+        "requests": 15,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 2,
+      "lcpMs": 60,
+      "cls": 0,
+      "fcpMs": 60,
+      "ttfbMs": 6,
+      "loadEventEndMs": 92.1000000005588,
+      "observedThroughMs": 5103.4000000003725,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 27216
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 15,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 3,
+      "lcpMs": 56,
+      "cls": 0,
+      "fcpMs": 56,
+      "ttfbMs": 7.2999999998137355,
+      "loadEventEndMs": 84.8999999994412,
+      "observedThroughMs": 5090.799999999814,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 27216
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 15,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/json-formatter",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 1,
+      "lcpMs": 100,
+      "cls": 0,
+      "fcpMs": 100,
+      "ttfbMs": 10.299999999813735,
+      "loadEventEndMs": 103.6000000005588,
+      "observedThroughMs": 5125.600000000559,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 19532
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 14,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/json-formatter",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 2,
+      "lcpMs": 52,
+      "cls": 0,
+      "fcpMs": 52,
+      "ttfbMs": 6.400000000372529,
+      "loadEventEndMs": 85,
+      "observedThroughMs": 5091.5,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 19532
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 14,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/json-formatter",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 3,
+      "lcpMs": 64,
+      "cls": 0,
+      "fcpMs": 64,
+      "ttfbMs": 6,
+      "loadEventEndMs": 99.6000000005588,
+      "observedThroughMs": 5109.300000000745,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 19532
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 14,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/qr-generator",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 1,
+      "lcpMs": 56,
+      "cls": 0,
+      "fcpMs": 56,
+      "ttfbMs": 9,
+      "loadEventEndMs": 89.09999999962747,
+      "observedThroughMs": 5095.700000000186,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 21018
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 13,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/qr-generator",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 2,
+      "lcpMs": 84,
+      "cls": 0,
+      "fcpMs": 84,
+      "ttfbMs": 4.6000000005587935,
+      "loadEventEndMs": 79.30000000074506,
+      "observedThroughMs": 5088.100000000559,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 21018
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 13,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/qr-generator",
+      "viewport": {
+        "width": 375,
+        "height": 812,
+        "deviceScaleFactor": 1
+      },
+      "run": 3,
+      "lcpMs": 68,
+      "cls": 0,
+      "fcpMs": 68,
+      "ttfbMs": 9.399999999441206,
+      "loadEventEndMs": 115,
+      "observedThroughMs": 5121.799999999814,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 21018
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 13,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 1,
+      "lcpMs": 96,
+      "cls": 0.0023202140299479167,
+      "fcpMs": 96,
+      "ttfbMs": 5.2999999998137355,
+      "loadEventEndMs": 109.90000000037253,
+      "observedThroughMs": 5121.4000000003725,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 37572
+      },
+      "layoutShiftCount": 1,
+      "longestMainThreadTaskMs": 50,
+      "mainThreadLongTaskCount": 1,
+      "mainThreadLongTaskTotalMs": 50,
+      "observedJavaScript": {
+        "requests": 29,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 2,
+      "lcpMs": 68,
+      "cls": 0.0023202140299479167,
+      "fcpMs": 68,
+      "ttfbMs": 6.599999999627471,
+      "loadEventEndMs": 93.3999999994412,
+      "observedThroughMs": 5103,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 37572
+      },
+      "layoutShiftCount": 1,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 29,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 3,
+      "lcpMs": 84,
+      "cls": 0.0023202140299479167,
+      "fcpMs": 84,
+      "ttfbMs": 6.099999999627471,
+      "loadEventEndMs": 125,
+      "observedThroughMs": 5189.9000000003725,
+      "lcpElement": {
+        "tagName": "H1",
+        "id": null,
+        "className": "",
+        "size": 37572
+      },
+      "layoutShiftCount": 1,
+      "longestMainThreadTaskMs": 52,
+      "mainThreadLongTaskCount": 1,
+      "mainThreadLongTaskTotalMs": 52,
+      "observedJavaScript": {
+        "requests": 29,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/json-formatter",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 1,
+      "lcpMs": 100,
+      "cls": 0,
+      "fcpMs": 100,
+      "ttfbMs": 4.7999999998137355,
+      "loadEventEndMs": 85.69999999925494,
+      "observedThroughMs": 5128.799999999814,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 32246
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 26,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/json-formatter",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 2,
+      "lcpMs": 52,
+      "cls": 0,
+      "fcpMs": 52,
+      "ttfbMs": 4.2999999998137355,
+      "loadEventEndMs": 84.59999999962747,
+      "observedThroughMs": 5095.0999999996275,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 32246
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 26,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/json-formatter",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 3,
+      "lcpMs": 64,
+      "cls": 0,
+      "fcpMs": 64,
+      "ttfbMs": 4.400000000372529,
+      "loadEventEndMs": 95.70000000018626,
+      "observedThroughMs": 5147.200000000186,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 32246
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 116,
+      "mainThreadLongTaskCount": 1,
+      "mainThreadLongTaskTotalMs": 116,
+      "observedJavaScript": {
+        "requests": 26,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/qr-generator",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 1,
+      "lcpMs": 60,
+      "cls": 0,
+      "fcpMs": 60,
+      "ttfbMs": 4.400000000372529,
+      "loadEventEndMs": 93.09999999962747,
+      "observedThroughMs": 5126,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 32430
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 26,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/qr-generator",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 2,
+      "lcpMs": 72,
+      "cls": 0,
+      "fcpMs": 72,
+      "ttfbMs": 5.5,
+      "loadEventEndMs": 112.5,
+      "observedThroughMs": 5143,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 32430
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 26,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    },
+    {
+      "route": "/qr-generator",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "run": 3,
+      "lcpMs": 52,
+      "cls": 0,
+      "fcpMs": 52,
+      "ttfbMs": 4.599999999627471,
+      "loadEventEndMs": 86.8999999994412,
+      "observedThroughMs": 5108.399999999441,
+      "lcpElement": {
+        "tagName": "P",
+        "id": null,
+        "className": "",
+        "size": 32430
+      },
+      "layoutShiftCount": 0,
+      "longestMainThreadTaskMs": 0,
+      "mainThreadLongTaskCount": 0,
+      "mainThreadLongTaskTotalMs": 0,
+      "observedJavaScript": {
+        "requests": 26,
+        "transferBytes": 0,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      "supportedEntryTypes": [
+        "element",
+        "event",
+        "first-input",
+        "interaction-contentful-paint",
+        "largest-contentful-paint",
+        "layout-shift",
+        "long-animation-frame",
+        "longtask",
+        "mark",
+        "measure",
+        "navigation",
+        "paint",
+        "resource",
+        "soft-navigation",
+        "visibility-state"
+      ],
+      "hardwareConcurrency": 9,
+      "pageErrors": []
+    }
+  ],
+  "bundles": [
+    {
+      "route": "/",
+      "baselineFirstLoadGzipBytesRounded": 166000,
+      "currentFirstLoadGzipBytes": 194219,
+      "deltaBytes": 28219,
+      "deltaPercent": 17
+    },
+    {
+      "route": "/json-formatter",
+      "baselineFirstLoadGzipBytesRounded": 347000,
+      "currentFirstLoadGzipBytes": 113950,
+      "deltaBytes": -233050,
+      "deltaPercent": -67.2
+    },
+    {
+      "route": "/css-minifier",
+      "baselineFirstLoadGzipBytesRounded": 350000,
+      "currentFirstLoadGzipBytes": 113363,
+      "deltaBytes": -236637,
+      "deltaPercent": -67.6
+    },
+    {
+      "route": "/base64-converter",
+      "baselineFirstLoadGzipBytesRounded": 127000,
+      "currentFirstLoadGzipBytes": 114093,
+      "deltaBytes": -12907,
+      "deltaPercent": -10.2
+    },
+    {
+      "route": "/password-generator",
+      "baselineFirstLoadGzipBytesRounded": 125000,
+      "currentFirstLoadGzipBytes": 113282,
+      "deltaBytes": -11718,
+      "deltaPercent": -9.4
+    },
+    {
+      "route": "/design-token-generator",
+      "baselineFirstLoadGzipBytesRounded": 131000,
+      "currentFirstLoadGzipBytes": 171224,
+      "deltaBytes": 40224,
+      "deltaPercent": 30.7
+    },
+    {
+      "route": "/qr-generator",
+      "baselineFirstLoadGzipBytesRounded": 163000,
+      "currentFirstLoadGzipBytes": 114842,
+      "deltaBytes": -48158,
+      "deltaPercent": -29.5
+    },
+    {
+      "route": "/color-generator",
+      "baselineFirstLoadGzipBytesRounded": 143000,
+      "currentFirstLoadGzipBytes": 113094,
+      "deltaBytes": -29906,
+      "deltaPercent": -20.9
+    },
+    {
+      "route": "/time-tracker",
+      "baselineFirstLoadGzipBytesRounded": 150000,
+      "currentFirstLoadGzipBytes": 117917,
+      "deltaBytes": -32083,
+      "deltaPercent": -21.4
+    },
+    {
+      "route": "/url-shortener",
+      "baselineFirstLoadGzipBytesRounded": 120000,
+      "currentFirstLoadGzipBytes": 111652,
+      "deltaBytes": -8348,
+      "deltaPercent": -7
+    },
+    {
+      "route": "/favicon-generator",
+      "baselineFirstLoadGzipBytesRounded": 189000,
+      "currentFirstLoadGzipBytes": 191569,
+      "deltaBytes": 2569,
+      "deltaPercent": 1.4
+    },
+    {
+      "route": "/svg-icon-pack-generator",
+      "baselineFirstLoadGzipBytesRounded": 182000,
+      "currentFirstLoadGzipBytes": 189223,
+      "deltaBytes": 7223,
+      "deltaPercent": 4
+    }
+  ],
+  "baselineBuildLogAvailable": true,
+  "framework": {
+    "baselineNext": "15.3.8",
+    "currentNext": "15.5.29",
+    "comparisonNote": "Bundle deltas include the framework/security dependency upgrade as well as application changes."
+  }
+}

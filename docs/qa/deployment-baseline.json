@@ -1,0 +1,56 @@
+{
+  "retrievedAt": "2026-12-04T12:17:52.915Z",
+  "repository": "coronasco/konverter",
+  "availableDeploymentCount": 55,
+  "september2026": [],
+  "latest": [
+    {
+      "id": 4307741535,
+      "environment": "Production",
+      "ref": "47a20cd759c2b6c3d47ff136669f9b115a095fdd",
+      "sha": "47a20cd759c2b6c3d47ff136669f9b115a095fdd",
+      "createdAt": "2026-04-08T17:04:14Z",
+      "statuses": [
+        {
+          "state": "success",
+          "description": "Deployment has completed",
+          "environmentUrl": "https://konverter-doyl73uzg-coronascos-projects.vercel.app",
+          "logUrl": "https://konverter-doyl73uzg-coronascos-projects.vercel.app",
+          "createdAt": "2026-04-08T17:04:14Z"
+        }
+      ]
+    },
+    {
+      "id": 4306946271,
+      "environment": "Production",
+      "ref": "3a1233fb0d2f32197895fbd2c576a5adb175340c",
+      "sha": "3a1233fb0d2f32197895fbd2c576a5adb175340c",
+      "createdAt": "2026-04-08T15:47:04Z",
+      "statuses": [
+        {
+          "state": "success",
+          "description": "Deployment has completed",
+          "environmentUrl": "https://konverter-q4q0z2nkq-coronascos-projects.vercel.app",
+          "logUrl": "https://konverter-q4q0z2nkq-coronascos-projects.vercel.app",
+          "createdAt": "2026-04-08T15:47:05Z"
+        }
+      ]
+    },
+    {
+      "id": 4306891797,
+      "environment": "Preview",
+      "ref": "93483b5bdcbd93d1b18c80fcc5f4254d72d1bf0a",
+      "sha": "93483b5bdcbd93d1b18c80fcc5f4254d72d1bf0a",
+      "createdAt": "2026-04-08T15:41:55Z",
+      "statuses": [
+        {
+          "state": "success",
+          "description": "Deployment has completed",
+          "environmentUrl": "https://konverter-b02vdzotl-coronascos-projects.vercel.app",
+          "logUrl": "https://konverter-b02vdzotl-coronascos-projects.vercel.app",
+          "createdAt": "2026-04-08T15:41:55Z"
+        }
+      ]
+    }
+  ]
+}

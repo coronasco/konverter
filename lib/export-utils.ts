@@ -1,269 +1,83 @@
-import { logger } from './logger'
+import { downloadBlob } from './studio'
+import { parseSvg, sanitizeSvgDocument, serializeSvg, svgDimensions } from './svg-engine'
 
-interface ExportOptions {
-  format: string
-  width: number
-  height: number
-  backgroundColor: string
-  quality?: number
+export interface ExportOptions { format: string; width: number; height: number; backgroundColor: string; quality?: number }
+export function fitRectangle(sourceWidth: number, sourceHeight: number, width: number, height: number, padding = 0, maskable = false) {
+  if (![sourceWidth, sourceHeight, width, height].every(value => Number.isFinite(value) && value > 0) || !Number.isFinite(padding) || padding < 0 || padding >= 0.5) throw new Error('Invalid image dimensions or padding.')
+  const availableWidth = width * (1 - 2 * padding); const availableHeight = height * (1 - 2 * padding)
+  let scale = Math.min(availableWidth / sourceWidth, availableHeight / sourceHeight)
+  // Every corner of the source fits in the central 80% diameter safe circle.
+  if (maskable) scale = Math.min(scale, Math.min(width, height) * 0.8 / Math.hypot(sourceWidth, sourceHeight))
+  const drawWidth = sourceWidth * scale; const drawHeight = sourceHeight * scale
+  return { x: (width - drawWidth) / 2, y: (height - drawHeight) / 2, width: drawWidth, height: drawHeight }
 }
-
-export const exportToImage = async (svgString: string, options: ExportOptions): Promise<void> => {
-  const { format, width, height, backgroundColor, quality = 90 } = options
-
-  // Create a canvas element
-  const canvas = document.createElement('canvas')
-  const ctx = canvas.getContext('2d')
-  
-  if (!ctx) {
-    throw new Error('Canvas context not available')
-  }
-
-  // Set canvas size
-  canvas.width = width
-  canvas.height = height
-
-  // Set background
-  if (backgroundColor !== 'transparent') {
-    ctx.fillStyle = backgroundColor
-    ctx.fillRect(0, 0, width, height)
-  }
-
-  // Create image from SVG
-  const img = new Image()
-  const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' })
-  const url = URL.createObjectURL(svgBlob)
-
+export function validateExportSize(width: number, height: number) {
+  if (![width, height].every(value => Number.isInteger(value) && value >= 1 && value <= 4096) || width * height > 16_777_216) throw new Error('Export dimensions must be whole numbers from 1 to 4096 pixels, up to 16 megapixels.')
+}
+export function loadLocalImage(source: Blob | string, signal?: AbortSignal): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
-    img.onload = () => {
-      // Calculate scaling to fit SVG in canvas
-      const svgAspectRatio = img.width / img.height
-      const canvasAspectRatio = width / height
-      
-      let drawWidth = width
-      let drawHeight = height
-      let offsetX = 0
-      let offsetY = 0
-
-      if (svgAspectRatio > canvasAspectRatio) {
-        // SVG is wider than canvas
-        drawHeight = width / svgAspectRatio
-        offsetY = (height - drawHeight) / 2
-      } else {
-        // SVG is taller than canvas
-        drawWidth = height * svgAspectRatio
-        offsetX = (width - drawWidth) / 2
-      }
-
-      // Draw SVG on canvas
-      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight)
-
-      // Convert to desired format
-      let mimeType: string
-      let filename: string
-
-      switch (format) {
-        case 'png':
-          mimeType = 'image/png'
-          filename = `svg-export-${width}x${height}.png`
-          break
-        case 'jpg':
-          mimeType = 'image/jpeg'
-          filename = `svg-export-${width}x${height}.jpg`
-          break
-        case 'webp':
-          mimeType = 'image/webp'
-          filename = `svg-export-${width}x${height}.webp`
-          break
-        default:
-          mimeType = 'image/png'
-          filename = `svg-export-${width}x${height}.png`
-      }
-
-      // Export canvas
-      canvas.toBlob(
-        (blob) => {
-          if (blob) {
-            const url = URL.createObjectURL(blob)
-            const a = document.createElement('a')
-            a.href = url
-            a.download = filename
-            document.body.appendChild(a)
-            a.click()
-            document.body.removeChild(a)
-            URL.revokeObjectURL(url)
-            resolve()
-          } else {
-            reject(new Error('Failed to create blob'))
-          }
-        },
-        mimeType,
-        quality / 100
-      )
-
-      URL.revokeObjectURL(url)
+    const image = new Image(); const url = typeof source === 'string' ? source : URL.createObjectURL(source)
+    let completed = false
+    const finish = (error?: Error) => {
+      if (completed) return
+      completed = true; image.onload = null; image.onerror = null
+      signal?.removeEventListener('abort', abort)
+      if (typeof source !== 'string') URL.revokeObjectURL(url)
+      if (error) reject(error); else resolve(image)
     }
-
-    img.onerror = () => {
-      URL.revokeObjectURL(url)
-      reject(new Error('Failed to load SVG'))
-    }
-
-    img.src = url
+    const abort = () => { image.src = ''; finish(new Error('Image processing was cancelled.')) }
+    image.onload = () => image.naturalWidth * image.naturalHeight > 40_000_000 ? finish(new Error('Source images are limited to 40 megapixels.')) : finish()
+    image.onerror = () => finish(new Error('The image could not be decoded. Use a valid SVG, PNG, JPEG, WebP or GIF.'))
+    if (signal?.aborted) { abort(); return }
+    signal?.addEventListener('abort', abort, { once: true }); image.src = url
   })
 }
-
-export const exportToPdf = async (svgString: string, options?: { width?: number; height?: number; backgroundColor?: string }): Promise<void> => {
-  try {
-    // Dynamic import of jsPDF to avoid SSR issues
-    const { jsPDF } = await import('jspdf')
-    
-    logger.debug('Starting PDF export', undefined, 'EXPORT_UTILS')
-    
-    // Create a temporary canvas to get SVG dimensions
-    const canvas = document.createElement('canvas')
-    const ctx = canvas.getContext('2d')
-    
-    if (!ctx) {
-      throw new Error('Canvas context not available')
-    }
-
-    // Create image from SVG to get dimensions
-    const img = new Image()
-    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' })
-    const url = URL.createObjectURL(svgBlob)
-
-    return new Promise((resolve, reject) => {
-      img.onload = () => {
-        try {
-          // Get SVG dimensions
-          const svgWidth = img.width
-          const svgHeight = img.height
-          
-          logger.debug('SVG dimensions detected', { width: svgWidth, height: svgHeight }, 'EXPORT_UTILS')
-          
-          // Create PDF with A4 size
-          const pdf = new jsPDF({
-            orientation: 'portrait',
-            unit: 'mm',
-            format: 'a4'
-          })
-          
-          // Get PDF page dimensions
-          const pageWidth = pdf.internal.pageSize.getWidth()
-          const pageHeight = pdf.internal.pageSize.getHeight()
-          
-          logger.debug('PDF page dimensions', { width: pageWidth, height: pageHeight, unit: 'mm' }, 'EXPORT_UTILS')
-          
-          // Set margins (10mm on all sides)
-          const margin = 10
-          const maxWidth = pageWidth - (2 * margin)
-          const maxHeight = pageHeight - (2 * margin)
-          
-          // Calculate scaling to fit SVG within margins
-          const svgAspectRatio = svgWidth / svgHeight
-          const maxAspectRatio = maxWidth / maxHeight
-          
-          let finalWidth: number
-          let finalHeight: number
-          
-          if (svgAspectRatio > maxAspectRatio) {
-            // SVG is wider - fit to width
-            finalWidth = maxWidth
-            finalHeight = maxWidth / svgAspectRatio
-          } else {
-            // SVG is taller - fit to height
-            finalHeight = maxHeight
-            finalWidth = maxHeight * svgAspectRatio
-          }
-          
-          // Center the image
-          const x = margin + (maxWidth - finalWidth) / 2
-          const y = margin + (maxHeight - finalHeight) / 2
-          
-          logger.debug('PDF final layout', { 
-            width: finalWidth, 
-            height: finalHeight, 
-            x, 
-            y, 
-            unit: 'mm' 
-          }, 'EXPORT_UTILS')
-
-          // Set background if specified
-          if (options?.backgroundColor && options.backgroundColor !== 'transparent') {
-            pdf.setFillColor(options.backgroundColor)
-            pdf.rect(0, 0, pageWidth, pageHeight, 'F')
-          }
-
-          // Convert SVG to high-quality image
-          const scale = 3 // Higher resolution for better quality
-          canvas.width = svgWidth * scale
-          canvas.height = svgHeight * scale
-          
-          // Clear canvas and set background
-          ctx.clearRect(0, 0, canvas.width, canvas.height)
-          
-          if (options?.backgroundColor && options.backgroundColor !== 'transparent') {
-            ctx.fillStyle = options.backgroundColor
-            ctx.fillRect(0, 0, canvas.width, canvas.height)
-          }
-          
-          // Scale context and draw SVG
-          ctx.scale(scale, scale)
-          ctx.drawImage(img, 0, 0, svgWidth, svgHeight)
-          
-          // Get high-quality data URL
-          const dataUrl = canvas.toDataURL('image/png', 1.0)
-          
-          // Add image to PDF with exact positioning
-          pdf.addImage(dataUrl, 'PNG', x, y, finalWidth, finalHeight, undefined, 'FAST')
-          
-          // Generate filename
-          const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-')
-          const filename = `svg-export-${timestamp}.pdf`
-          
-          // Save PDF
-          pdf.save(filename)
-          
-          logger.debug('PDF exported successfully', { filename }, 'EXPORT_UTILS')
-          resolve()
-          
-        } catch (error) {
-          console.error('❌ PDF export failed:', error)
-          reject(error)
-        } finally {
-          URL.revokeObjectURL(url)
-        }
-      }
-
-      img.onerror = () => {
-        URL.revokeObjectURL(url)
-        reject(new Error('Failed to load SVG for PDF export'))
-      }
-
-      img.src = url
-    })
-    
-  } catch (error) {
-    console.error('❌ PDF export failed:', error)
-    throw new Error(`PDF export failed: ${error}`)
+export function canvasBlob(canvas: HTMLCanvasElement, type = 'image/png', quality = 1): Promise<Blob> {
+  return new Promise((resolve, reject) => canvas.toBlob(blob => {
+    if (!blob) reject(new Error('This browser could not generate the image.'))
+    else if (blob.type !== type) reject(new Error(`This browser does not support ${type} export. Choose PNG instead.`))
+    else resolve(blob)
+  }, type, quality))
+}
+export async function svgImageBlob(source: string, options: ExportOptions) {
+  validateExportSize(options.width, options.height)
+  const safe = sanitizeSvgDocument(source).svg
+  const dimensions = svgDimensions(safe); const doc = parseSvg(safe)
+  doc.documentElement.setAttribute('width', String(dimensions.width)); doc.documentElement.setAttribute('height', String(dimensions.height))
+  const image = await loadLocalImage(new Blob([serializeSvg(doc)], { type: 'image/svg+xml' }))
+  const canvas = document.createElement('canvas'); canvas.width = options.width; canvas.height = options.height
+  const context = canvas.getContext('2d'); if (!context) throw new Error('Canvas is not available in this browser.')
+  const format = options.format === 'jpg' ? 'jpeg' : options.format
+  if (!['png', 'jpeg', 'webp'].includes(format)) throw new Error('Choose PNG, JPEG or WebP.')
+  if (options.backgroundColor !== 'transparent' || format === 'jpeg') {
+    if (options.backgroundColor !== 'transparent' && !/^#[a-fA-F0-9]{6}$/.test(options.backgroundColor)) throw new Error('Background must be a six-digit HEX color.')
+    context.fillStyle = options.backgroundColor === 'transparent' ? '#ffffff' : options.backgroundColor
+    context.fillRect(0, 0, canvas.width, canvas.height)
   }
+  const fit = fitRectangle(image.naturalWidth, image.naturalHeight, canvas.width, canvas.height)
+  context.drawImage(image, fit.x, fit.y, fit.width, fit.height)
+  const quality = options.quality ?? 90
+  if (!Number.isFinite(quality) || quality < 1 || quality > 100) throw new Error('Quality must be between 1 and 100.')
+  return canvasBlob(canvas, `image/${format}`, quality / 100)
 }
-
-export const exportIconSet = async (svgString: string, sizes: number[], options: ExportOptions): Promise<void> => {
-  const exportPromises = sizes.map(size => 
-    exportToImage(svgString, {
-      ...options,
-      width: size,
-      height: size,
-      quality: 100
-    })
-  )
-
-  await Promise.all(exportPromises)
+export async function svgPdfBlob(source: string, options?: { width?: number; height?: number; backgroundColor?: string }) {
+  const width = options?.width ?? 1024; const height = options?.height ?? 1024
+  const blob = await svgImageBlob(source, { format: 'png', width, height, backgroundColor: options?.backgroundColor || 'transparent', quality: 100 })
+  const { jsPDF } = await import('jspdf')
+  const pdf = new jsPDF({ orientation: width > height ? 'landscape' : 'portrait', unit: 'pt', format: [width * .75, height * .75] })
+  pdf.addImage(new Uint8Array(await blob.arrayBuffer()), 'PNG', 0, 0, width * .75, height * .75)
+  return pdf.output('blob')
 }
+export async function exportToImage(source: string, options: ExportOptions) {
+  const format = options.format === 'jpg' ? 'jpeg' : options.format
+  downloadBlob(await svgImageBlob(source, options), `svg-export-${options.width}x${options.height}.${format === 'jpeg' ? 'jpg' : format}`, 'svg-converter', format)
+}
+export async function exportToPdf(source: string, options?: { width?: number; height?: number; backgroundColor?: string }) { downloadBlob(await svgPdfBlob(source, options), 'svg-export.pdf', 'svg-converter', 'pdf') }
+export async function iconSizeZipBlob(source: string, sizes: number[], options: ExportOptions) {
+  const { default: JSZip } = await import('jszip'); const zip = new JSZip()
+  for (const size of sizes) zip.file(`icon-${size}.png`, await svgImageBlob(source, { ...options, format: 'png', width: size, height: size }))
+  return zip.generateAsync({ type: 'blob' })
+}
+export async function exportIconSet(source: string, sizes: number[], options: ExportOptions) { downloadBlob(await iconSizeZipBlob(source, sizes, options), 'svg-icon-sizes.zip', 'svg-converter', 'zip') }
 
-export const getExportFilename = (format: string, width: number, height: number): string => {
-  const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-')
-  return `svg-export-${width}x${height}-${timestamp}.${format}`
-} 
+export const getExportFilename = (format: string, width: number, height: number) => `svg-export-${width}x${height}.${format}`

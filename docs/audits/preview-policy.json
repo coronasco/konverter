@@ -1,0 +1,184 @@
+{
+  "checkedAt": "2026-12-04T12:39:08.830Z",
+  "mode": "isolated-preview",
+  "origin": "http://127.0.0.1:3101",
+  "previewBuildId": "0JZY_g0KKKco7LoRLCr5v",
+  "productionBuildIdBefore": "H3HpCfdpxc4WPIoBYNt-9",
+  "productionBuildIdAfter": "H3HpCfdpxc4WPIoBYNt-9",
+  "flags": {
+    "DEPLOY_ENV": "preview",
+    "NEXT_PUBLIC_DEPLOY_ENV": "preview"
+  },
+  "auditedRoutes": 32,
+  "metadataNoindexCount": 32,
+  "metadataNofollowCount": 32,
+  "robots": {
+    "status": 200,
+    "body": "User-Agent: *\nDisallow: /\n\n",
+    "disallowAll": true,
+    "xRobotsTag": "noindex, nofollow"
+  },
+  "headers": [
+    {
+      "path": "/",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/favicon-generator",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/svg-icon-pack-generator",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/json-formatter",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/css-minifier",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/design-token-generator",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/color-generator",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/base64-converter",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/password-generator",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/qr-generator",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/url-shortener",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/time-tracker",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/svg-tools",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/frontend-tools",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/support",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/time-tracking-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/css-minifier-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/design-token-generator-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/svg-icon-pack-generator-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/favicon-pwa-asset-pack-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/css-background-techniques",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/json-formatter-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/secure-password-generation-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/svg-optimization-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/svg-to-jsx-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/color-generator-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/url-shortener-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/base64-converter-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/qr-code-generator-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    },
+    {
+      "path": "/blog/svg-to-react-converter-guide",
+      "status": 200,
+      "xRobotsTag": "noindex, nofollow"
+    }
+  ],
+  "issues": []
+}

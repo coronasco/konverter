@@ -1,0 +1,1317 @@
+{
+  "config": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/workspace/scratch/7aec9aacf985/konverter-reference/node_modules/@playwright/test/cli.js",
+      "test",
+      "--project=chromium",
+      "--reporter=list,json"
+    ],
+    "configFile": "/workspace/scratch/7aec9aacf985/konverter-reference/playwright.config.ts",
+    "rootDir": "/workspace/scratch/7aec9aacf985/konverter-reference/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/scratch/7aec9aacf985/konverter-reference/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/workspace/scratch/7aec9aacf985/konverter-reference/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/scratch/7aec9aacf985/konverter-reference/tests/e2e",
+        "snapshotDir": "/workspace/scratch/7aec9aacf985/konverter-reference/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3000",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "launchOptions": {
+            "executablePath": "/tmp/chromium",
+            "args": [
+              "--ash-no-nudges",
+              "--disable-domain-reliability",
+              "--disable-print-preview",
+              "--disk-cache-size=33554432",
+              "--no-default-browser-check",
+              "--no-pings",
+              "--font-render-hinting=none",
+              "--disable-features=AudioServiceOutOfProcess,IsolateOrigins,site-per-process",
+              "--enable-features=SharedArrayBuffer",
+              "--ignore-gpu-blocklist",
+              "--in-process-gpu",
+              "--use-gl=angle",
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader",
+              "--allow-running-insecure-content",
+              "--disable-setuid-sandbox",
+              "--disable-site-isolation-trials",
+              "--disable-web-security",
+              "--headless='shell'",
+              "--no-sandbox",
+              "--no-zygote"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "analytics.spec.ts",
+      "file": "analytics.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "local/preview stays free of GA, AdSense and Vercel requests even with saved opt-in; settings work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1537,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:29.333Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "634c82c6846b68aa8d60-bd5f13e7b7767010c7a9",
+          "file": "analytics.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "tool_view deduplicates rerenders/navigation; conversions count actual operations only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1823,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:30.981Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "634c82c6846b68aa8d60-368fff76d30f6f895637",
+          "file": "analytics.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "isolated production branch honors consent, redacts URLs and stops scripts after withdrawal",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1211,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:32.817Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "634c82c6846b68aa8d60-0bbe60836ee1bb391887",
+          "file": "analytics.spec.ts",
+          "line": 97,
+          "column": 1
+        },
+        {
+          "title": "isolated production branch keeps optional tracking off when storage cannot save consent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 412,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:34.037Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "634c82c6846b68aa8d60-d51487678f5dbcdbd784",
+          "file": "analytics.spec.ts",
+          "line": 139,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "code-data.spec.ts",
+      "file": "code-data.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "JSON worker preserves exact values and exports real JSON/YAML; errors recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1946,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:34.547Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e102ace3b6edd0d1c667-6599fd0f395608f7bf15",
+          "file": "code-data.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "CSS worker exports a stylesheet with identical computed styles and real vendor prefixes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1603,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:36.501Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e102ace3b6edd0d1c667-6bdaa130cc8face00eb8",
+          "file": "code-data.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "Base64 worker round-trips UTF-8 and an exported binary file byte for byte",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1813,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:38.114Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e102ace3b6edd0d1c667-18d705910480211f032e",
+          "file": "code-data.spec.ts",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "title": "Password generation obeys selected rules and reports clipboard denial truthfully",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 790,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:39.934Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e102ace3b6edd0d1c667-6be6d4354a24c7a75a20",
+          "file": "code-data.spec.ts",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "Design token CSS renders real light/dark components and exports all formats",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1833,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:40.732Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e102ace3b6edd0d1c667-1d8e4c2b310438a476e1",
+          "file": "code-data.spec.ts",
+          "line": 181,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "studio.spec.ts",
+      "file": "studio.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "all 12 workspaces at 375px in light theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3006,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:42.579Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-a97ea6c8204ea52e84e8",
+          "file": "studio.spec.ts",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "all 12 workspaces at 375px in dark theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:45.592Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-3baa0db378f8f35144b3",
+          "file": "studio.spec.ts",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "all 12 workspaces at 768px in light theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2872,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:48.607Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-5a66300ce72242c8f46a",
+          "file": "studio.spec.ts",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "all 12 workspaces at 768px in dark theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2779,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:51.487Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-a51a98100f4376e75e65",
+          "file": "studio.spec.ts",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "all 12 workspaces at 1440px in light theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3729,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:54.276Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-02c0a0196194195f017c",
+          "file": "studio.spec.ts",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "all 12 workspaces at 1440px in dark theme",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3646,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:29:58.016Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-316fb0b8c60d4295b2f9",
+          "file": "studio.spec.ts",
+          "line": 27,
+          "column": 3
+        },
+        {
+          "title": "keyboard search, dialog focus, responsive drawer and theme preserve editor input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1147,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:01.670Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-f329b38c246b0a3efda5",
+          "file": "studio.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "system theme and reduced motion are respected before interaction",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 475,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:02.824Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "64bdea7002f9c9cea9f4-417a15b2ed6ef9f6989b",
+          "file": "studio.spec.ts",
+          "line": 102,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "svg-assets.spec.ts",
+      "file": "svg-assets.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SVG converter exports matching SVG, CSS and compilable TSX; unsafe and invalid inputs recover",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:04.323Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cf083a3e163b8720d282-d067406399ea286b593f",
+          "file": "svg-assets.spec.ts",
+          "line": 73,
+          "column": 1
+        },
+        {
+          "title": "SVG raster and PDF downloads have true signatures, dimensions and transparency; stale exports are cancelled",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:07.536Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cf083a3e163b8720d282-5c234b46240427a16478",
+          "file": "svg-assets.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "Icon pack ZIP contains valid React/Vue components and a collision-free sprite; bad files cannot produce a partial-success ZIP",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1393,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:09.875Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cf083a3e163b8720d282-5698045862167d6907d5",
+          "file": "svg-assets.spec.ts",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "Favicon packs preserve portrait/landscape/transparency and contain exact PNG, real ICO, coherent manifest and HTML",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2303,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:11.275Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cf083a3e163b8720d282-b508fbbaa2deceb89aa6",
+          "file": "svg-assets.spec.ts",
+          "line": 186,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "svg-performance.spec.ts",
+      "file": "svg-performance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "measures large SVG conversion main-thread tasks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2327,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "{\"svgPerformance\":[{\"paths\":2500,\"bytes\":296194,\"elapsedMs\":540,\"longestMainThreadTaskMs\":0,\"longTaskCount\":0,\"longTasksMs\":[]},{\"paths\":7500,\"bytes\":890644,\"elapsedMs\":1261,\"longestMainThreadTaskMs\":108,\"longTaskCount\":4,\"longTasksMs\":[98,108,60,86]}]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:13.590Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "svg-performance.json",
+                      "contentType": "application/json",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/svg-performance-measures-l-30849-onversion-main-thread-tasks-chromium/attachments/svg-performance-json-26e146fe6e51ade41844344410ffb3b014b4a15b.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "575433c723864e32d7c9-a600176594b05b6d2ec5",
+          "file": "svg-performance.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "cancels a large SVG job and converts the next input without a stale result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1311,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:15.923Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "575433c723864e32d7c9-479a5df79837278c85ab",
+          "file": "svg-performance.spec.ts",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "utilities.spec.ts",
+      "file": "utilities.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "QR downloads contain the exact URL, Unicode, email, phone and escaped Wi-Fi payloads",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:17.264Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "qr-url-export.png",
+                      "contentType": "image/png",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-QR-downloads-con-dfb16--and-escaped-Wi-Fi-payloads-chromium/attachments/qr-url-export-png-fed67050002824ff1f78ce7eac8e6eabc00beb35.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb2912e4cd378bdc6f55-cffa5d6fcef6709a4e5b",
+          "file": "utilities.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "QR logo PNG remains decodable; changing options invalidates exports and invalid sizes report a real error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2349,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:18.939Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "qr-logo-export.png",
+                      "contentType": "image/png",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-QR-logo-PNG-rema-da281-d-sizes-report-a-real-error-chromium/attachments/qr-logo-export-png-7d5b48e3da4b8b9a9f2b89100ccf0d9297e4a04f.png"
+                    },
+                    {
+                      "name": "qr-generated-desktop.png",
+                      "contentType": "image/png",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-QR-logo-PNG-rema-da281-d-sizes-report-a-real-error-chromium/attachments/qr-generated-desktop-png-71ef0dd02e1cdeba4d16d9ac6db125628bf58500.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb2912e4cd378bdc6f55-e91009fee0e06e4d980f",
+          "file": "utilities.spec.ts",
+          "line": 123,
+          "column": 1
+        },
+        {
+          "title": "Palette worker extracts real uploaded pixels, excludes transparency, exports actual values and recovers from transparent input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1426,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:21.296Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "palette-export.json",
+                      "contentType": "application/json",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-Palette-worker-e-08f73-vers-from-transparent-input-chromium/attachments/palette-export-json-61e5b72d6c0be233637e9cc561a17bac5e054b69.json"
+                    },
+                    {
+                      "name": "palette-generated-mobile.png",
+                      "contentType": "image/png",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-Palette-worker-e-08f73-vers-from-transparent-input-chromium/attachments/palette-generated-mobile-png-1977a5b240aa0fee056dbc0609a28459a863d41e.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb2912e4cd378bdc6f55-504efef6c1bf0431d635",
+          "file": "utilities.spec.ts",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "Time Tracker preserves legacy history, survives reload and pause/resume, then exports accurate escaped CSV and backup",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:22.732Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "time-history.csv",
+                      "contentType": "text/csv",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-Time-Tracker-pre-eef4d-rate-escaped-CSV-and-backup-chromium/attachments/time-history-csv-809ae266c32f9648cb38356abda8cba8b42c8083.csv"
+                    },
+                    {
+                      "name": "time-backup.json",
+                      "contentType": "application/json",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-Time-Tracker-pre-eef4d-rate-escaped-CSV-and-backup-chromium/attachments/time-backup-json-2885f21f097a6b635ad6ccaf4cfdf63a74666123.json"
+                    },
+                    {
+                      "name": "time-history-desktop.png",
+                      "contentType": "image/png",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-Time-Tracker-pre-eef4d-rate-escaped-CSV-and-backup-chromium/attachments/time-history-desktop-png-1943864f70c0b29374135592b3ba72186b0f4c34.png"
+                    },
+                    {
+                      "name": "time-history-mobile-dark.png",
+                      "contentType": "image/png",
+                      "path": "/workspace/scratch/7aec9aacf985/konverter-reference/test-results/utilities-Time-Tracker-pre-eef4d-rate-escaped-CSV-and-backup-chromium/attachments/time-history-mobile-dark-png-a7ad8c64c05b9ca9d1bd0d8398a7ca11d0c55ff9.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb2912e4cd378bdc6f55-ec23c1871e286859e813",
+          "file": "utilities.spec.ts",
+          "line": 199,
+          "column": 1
+        },
+        {
+          "title": "Time Tracker coordinates competing tabs with one active timer and synchronizes pause, resume and stop",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1049,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:25.028Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb2912e4cd378bdc6f55-34c16360061985bd63e9",
+          "file": "utilities.spec.ts",
+          "line": 264,
+          "column": 1
+        },
+        {
+          "title": "Time Tracker keeps another tab’s saved notes when an older editor tries to save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1477,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:26.084Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb2912e4cd378bdc6f55-70a59bbd7c8723d40dd7",
+          "file": "utilities.spec.ts",
+          "line": 292,
+          "column": 1
+        },
+        {
+          "title": "Time Tracker protects corrupt storage, exports its raw bytes, restores a valid backup and rejects conflicting records",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 567,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:27.570Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb2912e4cd378bdc6f55-d5a9c1df5ab67c88281e",
+          "file": "utilities.spec.ts",
+          "line": 321,
+          "column": 1
+        },
+        {
+          "title": "URL Shortener keeps the full destination through provider errors and cancellation, then hands the returned link to QR",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1162,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T12:30:28.144Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb2912e4cd378bdc6f55-ecd6f4608d447bd6beff",
+          "file": "utilities.spec.ts",
+          "line": 357,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T12:29:27.032Z",
+    "duration": 62397.579,
+    "expected": 31,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

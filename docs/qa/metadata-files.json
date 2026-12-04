@@ -1,0 +1,38 @@
+{
+  "og": {
+    "status": 200,
+    "contentType": "image/png",
+    "format": "png",
+    "width": 1200,
+    "height": 630
+  },
+  "alias": {
+    "status": 308,
+    "location": "/blog/time-tracking-guide?source=qa"
+  },
+  "bare": {
+    "status": 308,
+    "location": "https://www.konverter-online.com/json-formatter?source=qa",
+    "method": "Node HTTP request with explicit Host header"
+  },
+  "invalidShortener": {
+    "status": 400,
+    "body": {
+      "error": "Use an HTTP or HTTPS URL without spaces or embedded credentials.",
+      "code": "invalid_url"
+    }
+  },
+  "llms": {
+    "status": 200,
+    "links": 29
+  },
+  "bareLegacyAlias": {
+    "status": 308,
+    "location": "https://www.konverter-online.com/blog/time-tracking-guide?source=qa"
+  },
+  "health": {
+    "status": "ok",
+    "service": "Konverter",
+    "version": "1.0.0"
+  }
+}

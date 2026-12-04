@@ -1,367 +1,67 @@
 'use client'
-
-import { useMemo, useState } from 'react'
-import JSZip from 'jszip'
-import { useDropzone } from 'react-dropzone'
-import {
-  Check,
-  Code2,
-  Copy,
-  Download,
-  FileArchive,
-  FolderUp,
-  Layers3,
-  Package2,
-  RefreshCw,
-} from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Label } from '@/components/ui/label'
-import { Switch } from '@/components/ui/switch'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Textarea } from '@/components/ui/textarea'
-import { showToast } from '@/components/Toast'
-import {
-  generateReactComponent,
-  generateReactIndex,
-  generateSprite,
-  generateVueComponent,
-  generateVueIndex,
-  parseIconFiles,
-} from '@/lib/svg-icon-pack'
-
-interface UploadedIcon {
-  name: string
-  content: string
-}
-
-function downloadBlob(blob: Blob, fileName: string) {
-  const url = URL.createObjectURL(blob)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = fileName
-  document.body.appendChild(link)
-  link.click()
-  document.body.removeChild(link)
-  URL.revokeObjectURL(url)
-}
-
+/* eslint-disable @next/next/no-img-element */
+import { useMemo, useRef, useState } from 'react'
+import { Download, Trash2, Upload } from 'lucide-react'
+import { buildIconZip, generateReactComponent, generateSprite, generateVueComponent, parseIconBatch, type IconPackOptions } from '@/lib/svg-icon-pack'
+import { SVG_EXAMPLE, SVG_LIMIT, svgDataUri } from '@/lib/svg-engine'
+import { copyText, downloadBlob } from '@/lib/studio'
+import { trackEvent } from '@/lib/analytics'
+const TOOL = 'svg-icon-pack-generator'
+type Source = { name: string; content: string; key: number }
 export default function SvgIconPackGenerator() {
-  const [uploadedIcons, setUploadedIcons] = useState<UploadedIcon[]>([])
-  const [selectedIconId, setSelectedIconId] = useState('')
-  const [useCurrentColor, setUseCurrentColor] = useState(true)
-  const [includeReact, setIncludeReact] = useState(true)
-  const [includeVue, setIncludeVue] = useState(true)
-  const [includeSprite, setIncludeSprite] = useState(true)
-  const [includeIndexFiles, setIncludeIndexFiles] = useState(true)
-  const [isExporting, setIsExporting] = useState(false)
-  const [copied, setCopied] = useState(false)
-
-  const parsedIcons = useMemo(
-    () => parseIconFiles(uploadedIcons, useCurrentColor),
-    [uploadedIcons, useCurrentColor]
-  )
-
-  const selectedIcon = useMemo(
-    () => parsedIcons.find((icon) => icon.id === selectedIconId) ?? parsedIcons[0],
-    [parsedIcons, selectedIconId]
-  )
-
-  const reactPreview = selectedIcon ? generateReactComponent(selectedIcon) : ''
-  const vuePreview = selectedIcon ? generateVueComponent(selectedIcon) : ''
-  const spritePreview = parsedIcons.length > 0 ? generateSprite(parsedIcons) : ''
-
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    multiple: true,
-    accept: {
-      'image/svg+xml': ['.svg'],
-    },
-    onDrop: async (files) => {
-      const nextFiles = await Promise.all(
-        files.map(async (file) => ({
-          name: file.name,
-          content: await file.text(),
-        }))
-      )
-
-      setUploadedIcons(nextFiles)
-      setSelectedIconId('')
-    },
-  })
-
-  const handleCopy = async (value: string, label: string) => {
-    if (!value) return
-    await navigator.clipboard.writeText(value)
-    setCopied(true)
-    showToast.success(`${label} copied to clipboard.`)
-    window.setTimeout(() => setCopied(false), 1500)
-  }
-
-  const handleZipExport = async () => {
-    if (parsedIcons.length === 0) {
-      showToast.error('Upload one or more SVG files first.')
-      return
-    }
-
-    if (!includeReact && !includeVue && !includeSprite) {
-      showToast.error('Choose at least one output format.')
-      return
-    }
-
-    setIsExporting(true)
-
+  const [sources, setSources] = useState<Source[]>([]); const [useCurrentColor, setUseCurrentColor] = useState(false)
+  const [options, setOptions] = useState<IconPackOptions>({ react: true, vue: true, sprite: true, index: true })
+  const [selected, setSelected] = useState(0); const [tab, setTab] = useState<'react' | 'vue' | 'sprite'>('react')
+  const [status, setStatus] = useState(''); const [error, setError] = useState(''); const [reading, setReading] = useState(false); const [exporting, setExporting] = useState(false)
+  const revision = useRef(0); const fileRef = useRef<HTMLInputElement>(null); const sequence = useRef(0)
+  const batch = useMemo(() => parseIconBatch(sources, useCurrentColor), [sources, useCurrentColor])
+  const active = batch.icons[Math.min(selected, Math.max(0, batch.icons.length - 1))]
+  const output = useMemo(() => !active ? '' : tab === 'react' ? generateReactComponent(active) : tab === 'vue' ? generateVueComponent(active) : generateSprite(batch.icons), [active, tab, batch.icons])
+  async function upload(list: FileList | File[]) {
+    const id = ++revision.current; const files = Array.from(list); setError(''); setStatus('')
+    if (sources.length + files.length > 100) { setError('A pack can contain up to 100 SVG files.'); return }
+    if (files.some(file => file.size > SVG_LIMIT) || files.reduce((total, file) => total + file.size, sources.reduce((total, source) => total + new TextEncoder().encode(source.content).length, 0)) > 20 * 1024 * 1024) { setError('Use SVGs up to 5 MB each, with a combined limit of 20 MB.'); return }
+    setReading(true)
     try {
-      const zip = new JSZip()
-
-      if (includeReact) {
-        const reactFolder = zip.folder('react')
-        parsedIcons.forEach((icon) => {
-          reactFolder?.file(`${icon.componentName}.tsx`, generateReactComponent(icon))
-        })
-        if (includeIndexFiles) {
-          reactFolder?.file('index.ts', generateReactIndex(parsedIcons))
-        }
-      }
-
-      if (includeVue) {
-        const vueFolder = zip.folder('vue')
-        parsedIcons.forEach((icon) => {
-          vueFolder?.file(`${icon.componentName}.vue`, generateVueComponent(icon))
-        })
-        if (includeIndexFiles) {
-          vueFolder?.file('index.ts', generateVueIndex(parsedIcons))
-        }
-      }
-
-      if (includeSprite) {
-        zip.file('sprite.svg', generateSprite(parsedIcons))
-      }
-
-      zip.file(
-        'manifest.json',
-        JSON.stringify(
-          parsedIcons.map((icon) => ({
-            fileName: icon.fileName,
-            componentName: icon.componentName,
-            viewBox: icon.viewBox,
-          })),
-          null,
-          2
-        )
-      )
-
-      const blob = await zip.generateAsync({ type: 'blob' })
-      downloadBlob(blob, 'svg-icon-pack.zip')
-      showToast.success('Icon pack exported.')
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Failed to export the icon pack.'
-      showToast.error(message)
-    } finally {
-      setIsExporting(false)
-    }
+      const additions = await Promise.all(files.map(async file => ({ name: file.name, content: await file.text(), key: sequence.current++ })))
+      if (id !== revision.current) return; setSources(current => [...current, ...additions]); trackEvent('tool_start', { tool_id: TOOL, action: 'upload', input_kind: 'file' })
+    } catch { setError('One of the selected files could not be read. Try a smaller batch.'); trackEvent('tool_error', { tool_id: TOOL, error_code: 'invalid_file' }) }
+    finally { setReading(false) }
   }
-
-  return (
-    <div className="space-y-6 p-6">
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_minmax(0,1.1fr)]">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <FolderUp className="h-5 w-5" />
-              Upload SVG icons
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-5">
-            <div
-              {...getRootProps()}
-              className={`rounded-[24px] border-2 border-dashed p-8 text-center transition ${
-                isDragActive
-                  ? 'border-[var(--brand-accent)] bg-[var(--surface-secondary)]'
-                  : 'border-border/80 bg-white/70'
-              }`}
-            >
-              <input {...getInputProps()} />
-              <Package2 className="mx-auto h-10 w-10 text-muted-foreground" />
-              <p className="mt-4 text-lg font-medium text-foreground">Drop multiple SVG files here</p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Upload an icon set and export React components, Vue components, a sprite, or a combined ZIP package.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3">
-                <div>
-                  <p className="font-medium text-foreground">Convert fills and strokes to currentColor</p>
-                  <p className="text-sm text-muted-foreground">Helpful for icon systems that inherit text color by default.</p>
-                </div>
-                <Switch checked={useCurrentColor} onCheckedChange={setUseCurrentColor} />
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3 text-sm text-foreground">
-                  React components
-                  <Switch checked={includeReact} onCheckedChange={setIncludeReact} />
-                </label>
-                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3 text-sm text-foreground">
-                  Vue components
-                  <Switch checked={includeVue} onCheckedChange={setIncludeVue} />
-                </label>
-                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3 text-sm text-foreground">
-                  SVG sprite
-                  <Switch checked={includeSprite} onCheckedChange={setIncludeSprite} />
-                </label>
-                <label className="flex items-center justify-between rounded-[22px] border border-border/70 bg-white/70 px-4 py-3 text-sm text-foreground">
-                  Index exports
-                  <Switch checked={includeIndexFiles} onCheckedChange={setIncludeIndexFiles} />
-                </label>
-              </div>
-            </div>
-
-            <Button onClick={handleZipExport} className="w-full" disabled={isExporting || parsedIcons.length === 0}>
-              {isExporting ? <RefreshCw className="h-4 w-4 animate-spin" /> : <FileArchive className="h-4 w-4" />}
-              Download icon pack ZIP
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Batch overview</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="rounded-[24px] border border-border/70 bg-white/70">
-              <div className="grid grid-cols-[1.1fr_1fr_auto] gap-3 border-b border-border/70 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-                <span>Original file</span>
-                <span>Component name</span>
-                <span>ViewBox</span>
-              </div>
-              <div className="divide-y divide-border/70">
-                {parsedIcons.map((icon) => (
-                  <button
-                    key={icon.id}
-                    type="button"
-                    onClick={() => setSelectedIconId(icon.id)}
-                    className={`grid w-full grid-cols-[1.1fr_1fr_auto] gap-3 px-4 py-3 text-left text-sm ${
-                      selectedIcon?.id === icon.id ? 'bg-[var(--surface-secondary)]' : 'bg-transparent'
-                    }`}
-                  >
-                    <span className="text-foreground">{icon.fileName}.svg</span>
-                    <span className="text-muted-foreground">{icon.componentName}</span>
-                    <span className="text-muted-foreground">{icon.viewBox}</span>
-                  </button>
-                ))}
-                {parsedIcons.length === 0 ? (
-                  <div className="px-4 py-6 text-sm text-muted-foreground">No icons uploaded yet.</div>
-                ) : null}
-              </div>
-            </div>
-
-            {selectedIcon ? (
-              <div className="grid gap-4 md:grid-cols-[160px_minmax(0,1fr)]">
-                <div className="rounded-[24px] border border-border/70 bg-white/75 p-5">
-                  <p className="mb-3 text-sm font-medium text-foreground">Preview</p>
-                  <div
-                    className="flex min-h-[110px] items-center justify-center rounded-[18px] border border-dashed border-border/80 bg-[var(--surface-secondary)] p-4"
-                    dangerouslySetInnerHTML={{ __html: selectedIcon.svg }}
-                  />
-                </div>
-                <div className="rounded-[24px] border border-border/70 bg-white/75 p-5">
-                  <p className="text-sm font-medium text-foreground">Normalization</p>
-                  <div className="mt-3 grid gap-2 text-sm text-muted-foreground">
-                    <p>File name: <span className="font-medium text-foreground">{selectedIcon.fileName}.svg</span></p>
-                    <p>Component: <span className="font-medium text-foreground">{selectedIcon.componentName}</span></p>
-                    <p>ViewBox: <span className="font-medium text-foreground">{selectedIcon.viewBox}</span></p>
-                  </div>
-                </div>
-              </div>
-            ) : null}
-          </CardContent>
-        </Card>
+  function example() { revision.current++; setSources([{ name: 'leaf.svg', content: SVG_EXAMPLE, key: sequence.current++ }, { name: 'leaf.svg', content: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="paint"><stop stop-color="#087f5b"/><stop offset="1" stop-color="#6fe7b1"/></linearGradient></defs><rect x="4" y="4" width="24" height="24" rx="8" fill="url(#paint)"/></svg>', key: sequence.current++ }]); setStatus('Example loaded: duplicate filenames are resolved automatically.'); setError(''); setSelected(0) }
+  async function zip() {
+    if (batch.errors.length) { setError('Remove or fix the files with errors before exporting the complete pack.'); return }
+    const id = revision.current; setExporting(true); setError(''); setStatus('')
+    try {
+      const blob = await buildIconZip(batch.icons, options)
+      if (id !== revision.current) { setStatus('The pack changed during export. Download it again to use the current files and options.'); return }
+      trackEvent('conversion_success', { tool_id: TOOL, action: 'generate', output_format: 'zip' }); downloadBlob(blob, 'svg-icon-pack.zip', TOOL, 'zip'); setStatus(`${batch.icons.length} icons exported with the selected formats and usage instructions.`)
+    } catch (failure) { setError(failure instanceof Error ? failure.message : 'The icon pack could not be created.'); trackEvent('tool_error', { tool_id: TOOL, error_code: 'export_failed' }) }
+    finally { setExporting(false) }
+  }
+  const format = tab === 'react' ? 'tsx' : tab === 'vue' ? 'vue' : 'svg'
+  return <section className="workspace" aria-label="SVG icon pack workspace"><div className="workbench">
+    <div className="panel"><div className="panel-header"><h2>SVG files</h2></div><div className="panel-body">
+      <div className="upload-zone" onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); void upload(event.dataTransfer.files) }}><p>Drop your icons here, or choose SVG files.</p><div className="toolbar"><button className="button button-primary" disabled={reading} onClick={() => fileRef.current?.click()}><Upload size={16}/>{reading ? 'Reading files…' : 'Upload SVGs'}</button><button className="button" onClick={example}>Load example</button></div><p className="help-text">Up to 100 SVGs, 5 MB each and 20 MB total.</p><input ref={fileRef} className="visually-hidden" type="file" multiple accept=".svg,image/svg+xml" aria-label="Upload multiple SVG icons" onChange={event => { if (event.target.files) void upload(event.target.files); event.target.value = '' }}/></div>
+      <label><input type="checkbox" checked={useCurrentColor} onChange={event => { revision.current++; setUseCurrentColor(event.target.checked); setStatus('') }}/> Use currentColor for solid fills and strokes</label><p className="help-text">Gradients, patterns, none and opacity are preserved. Original colors are kept by default.</p>
+      {sources.length > 0 && <div className="toolbar"><span className="help-text">{batch.icons.length} valid / {sources.length} selected</span><button className="button button-quiet" onClick={() => { revision.current++; setSources([]); setStatus(''); setError('') }}>Clear all</button></div>}
+      <div className="file-list">{sources.map((source, index) => {
+        const failed = batch.errors.find(item => item.index === index); const iconIndex = index - batch.errors.filter(item => item.index < index).length; const icon = batch.icons[iconIndex]
+        return <div key={source.key} className="panel-body" style={{ borderBottom: '1px solid var(--border)' }}><div className="toolbar"><button className="button button-quiet" disabled={Boolean(failed)} aria-pressed={!failed && selected === iconIndex} onClick={() => setSelected(iconIndex)} style={{ flex: 1, justifyContent: 'start', minWidth: 0, overflowWrap: 'anywhere' }}>{!failed && icon && <img src={svgDataUri(icon.svg)} width={36} height={36} alt=""/>}{source.name}</button><button className="button button-quiet" aria-label={`Remove ${source.name}`} onClick={() => { revision.current++; setSources(current => current.filter(item => item.key !== source.key)) }}><Trash2 size={16}/></button></div>{failed ? <p className="status status-error" role="alert">{failed.error}</p> : <p className="help-text">{icon?.componentName} · {icon?.fileName}.svg</p>}</div>
+      })}</div>
+      <h3>ZIP contents</h3><div className="toolbar">{(['react', 'vue', 'sprite', 'index'] as const).map(key => <label key={key}><input type="checkbox" checked={options[key]} onChange={event => { revision.current++; setOptions(current => ({ ...current, [key]: event.target.checked })); setStatus('') }}/>{({ react: 'React', vue: 'Vue', sprite: 'SVG sprite', index: 'Barrel exports' })[key]}</label>)}</div>
+      <button className="button button-primary" disabled={!batch.icons.length || batch.errors.length > 0 || exporting || reading} onClick={() => void zip()}><Download size={16}/>{exporting ? 'Building ZIP…' : 'Download ZIP'}</button>
+      {batch.errors.length > 0 && <p className="status status-error" role="alert">{batch.errors.length} file(s) need attention. The complete pack cannot be exported until these files are fixed or removed.</p>}{error && <p className="status status-error" role="alert">{error}</p>}{status && <p className="status" role="status">{status}</p>}
+    </div></div>
+    <div className="panel"><div className="panel-header"><h2>{active ? active.componentName : 'Component preview'}</h2></div><div className="panel-body">
+      <div className="preview-canvas" style={{ minHeight: 160, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 20 }}>
+        {active ? <><img src={svgDataUri(active.svg)} width={80} height={80} alt={`${active.componentName} at 80 pixels`}/><img src={svgDataUri(active.svg)} width={32} height={32} alt={`${active.componentName} at 32 pixels`}/></> : <p className="help-text">Add SVG files to preview your icon pack.</p>}
       </div>
-
-      <Card>
-        <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="flex items-center gap-2">
-              <Layers3 className="h-5 w-5" />
-              Output preview
-            </CardTitle>
-            <Button
-              variant="outline"
-              onClick={() =>
-                void handleCopy(
-                  reactPreview || vuePreview || spritePreview,
-                  selectedIcon ? `${selectedIcon.componentName} output` : 'Output'
-                )
-              }
-              disabled={!parsedIcons.length}
-            >
-              {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-              {copied ? 'Copied' : 'Copy output'}
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <Tabs defaultValue="react" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="react" disabled={!includeReact}>
-                React
-              </TabsTrigger>
-              <TabsTrigger value="vue" disabled={!includeVue}>
-                Vue
-              </TabsTrigger>
-              <TabsTrigger value="sprite" disabled={!includeSprite}>
-                Sprite
-              </TabsTrigger>
-            </TabsList>
-            <TabsContent value="react">
-              <div className="space-y-3">
-                <Label>React component preview</Label>
-                <Textarea readOnly value={reactPreview} className="min-h-[360px] font-mono text-sm" />
-              </div>
-            </TabsContent>
-            <TabsContent value="vue">
-              <div className="space-y-3">
-                <Label>Vue component preview</Label>
-                <Textarea readOnly value={vuePreview} className="min-h-[360px] font-mono text-sm" />
-              </div>
-            </TabsContent>
-            <TabsContent value="sprite">
-              <div className="space-y-3">
-                <Label>Sprite preview</Label>
-                <Textarea readOnly value={spritePreview} className="min-h-[360px] font-mono text-sm" />
-              </div>
-            </TabsContent>
-          </Tabs>
-
-          <div className="grid gap-3 md:grid-cols-3">
-            <Button
-              variant="outline"
-              disabled={!reactPreview}
-              onClick={() => downloadBlob(new Blob([reactPreview], { type: 'text/plain' }), `${selectedIcon?.componentName ?? 'Icon'}.tsx`)}
-            >
-              <Code2 className="h-4 w-4" />
-              Download React file
-            </Button>
-            <Button
-              variant="outline"
-              disabled={!vuePreview}
-              onClick={() => downloadBlob(new Blob([vuePreview], { type: 'text/plain' }), `${selectedIcon?.componentName ?? 'Icon'}.vue`)}
-            >
-              <Download className="h-4 w-4" />
-              Download Vue file
-            </Button>
-            <Button
-              variant="outline"
-              disabled={!spritePreview}
-              onClick={() => downloadBlob(new Blob([spritePreview], { type: 'image/svg+xml' }), 'sprite.svg')}
-            >
-              <Layers3 className="h-4 w-4" />
-              Download sprite
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
-  )
+      {active?.warnings.map(warning => <p className="help-text" key={warning}>{warning}</p>)}
+      <div className="tabs" aria-label="Icon component format">{(['react', 'vue', 'sprite'] as const).map(value => <button key={value} className={`tab ${tab === value ? 'active' : ''}`} aria-pressed={tab === value} onClick={() => setTab(value)}>{value === 'react' ? 'React TSX' : value === 'vue' ? 'Vue' : 'SVG sprite'}</button>)}</div>
+      <textarea className="code-editor" aria-label="Generated icon code" readOnly value={output} spellCheck={false} placeholder="Generated components appear here."/>
+      <div className="toolbar"><button className="button" disabled={!output} onClick={async () => setStatus(await copyText(output, TOOL, format) ? 'Code copied.' : 'Clipboard access denied. Copy the code manually.')}>Copy {format.toUpperCase()}</button><button className="button" disabled={!output} onClick={() => { downloadBlob(new Blob([output], { type: format === 'svg' ? 'image/svg+xml' : 'text/plain' }), tab === 'sprite' ? 'sprite.svg' : `${active?.componentName}.${format}`, TOOL, format); setStatus('Download started.') }}>Download {format.toUpperCase()}</button></div>
+      <p className="help-text">React 18+ and Vue 3.5+ components use useId() for independent instances, including repeated gradients and clipping. The ZIP includes a README, sanitized SVGs and the selected formats.</p><p className="help-text">Names beginning with digits, reserved names and duplicate filenames are normalized. Input files are processed locally.</p>
+    </div></div>
+  </div></section>
 }
